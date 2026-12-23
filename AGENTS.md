@@ -1,0 +1,48 @@
+# AGENTS.md — choiyongho-hub
+
+최용호의 통합 자기소개 허브 (`https://choiyongho.kr`). 작업 전 이 문서와 `README.md`를 읽으세요.
+
+## 절대 규칙 (공개 페이지)
+
+- **개인정보 금지**: 전화번호, 생년월일/DOB, 군 복무·부대·지역(철원), 이메일, 성적/평점, 주소, 회사·학교의 사적 정보. 이름 `최용호`와 공개 서비스 이름만 노출한다.
+- `중앙대학교`는 `CAU Major Pro` 카드 설명 안에서만 언급한다.
+- 공개 저장소(`choiyongho-git/choiyongho-hub`)이자 공개 페이지다. 커밋 메시지·README·OG 이미지에도 사적 정보를 남기지 않는다.
+
+## 구조
+
+- 빌드 없음. `index.html` 하나에 CSS·JS 인라인. 외부 폰트/CDN/라이브러리 요청 0건 (초고속).
+- 디자인: 토스풍 미니멀, 모바일 우선(390×844), 라이트 기본 + 다크 토글(`html[data-theme="dark"]`, `localStorage['choiyongho-theme']`).
+- 색·라운드·그림자 등 모든 토큰은 `:root` 와 `html[data-theme="dark"]`의 CSS 변수에만 정의한다.
+- 카드: `.projects` 안의 `a.card` (`.card--soon`은 준비 중인 비링크 카드).
+
+## 바꾸는 곳 (한 곳 원칙)
+
+| 바꿀 것 | 위치 |
+|---|---|
+| 서비스 URL (`place`, `cau`, …) | `index.html` 스크립트 맨 위 `LINKS` 상수 **한 곳**. 카드 `href`는 JS 미동작 폴백이므로 같이 맞춰 둔다. |
+| 프로젝트 카드 추가/수정 | `index.html` `.projects` 안의 카드 블록 + `LINKS` 한 줄 |
+| 소개 문구(이름·바이오·태그라인) | `index.html` `.hero` |
+| 색상·다크 테마 | `index.html` `<style>` 상단 CSS 변수 |
+| 메타·OG·canonical | `index.html` `<head>` (현재 `https://choiyongho.kr/` 기준) |
+
+## 현재 링크 (도메인 연결 전 임시 주소)
+
+- `place` → https://ganeunjung-cyh.vercel.app (도메인 연결 후 `https://place.choiyongho.kr`)
+- `cau` → https://caumajor-pro-cyh.vercel.app (도메인 연결 후 `https://cau.choiyongho.kr`)
+
+## 배포·검증
+
+- GitHub `choiyongho-git/choiyongho-hub` `main` 푸시 → Vercel 프로젝트 `choiyongho-hub` 자동 배포.
+- 수정 후에는 반드시 `tests/verify.py`로 라이브 페이지를 검증한다:
+  - 390×844 라이트/다크, 1280×800
+  - 콘솔 에러 0, 가로 overflow 0
+  - 테마 토글 동작·새로고침 유지
+  - 카드 링크 2개 정상(`href`), 준비 중 카드 비링크
+- 스크린샷 저장 위치: `/workspace/screenshots/choiyongho-hub/` (`mobile-light.png`, `mobile-dark.png`)
+
+## 도메인 연결 후 체크리스트
+
+1. `LINKS` 두 줄을 `https://place.choiyongho.kr`, `https://cau.choiyongho.kr`로 교체 (+ 카드 `href` 폴백).
+2. Vercel 각 프로젝트 Domains에 `choiyongho.kr`, `place.choiyongho.kr`, `cau.choiyongho.kr` 추가.
+3. DNS: apex `A 76.76.21.21`, `www`·`place`·`cau` `CNAME cname.vercel-dns.com` (Vercel 화면 값 우선).
+4. 세 도메인 모두 HTTP 200·HTTPS 인증서 발급 확인 후 푸시.
