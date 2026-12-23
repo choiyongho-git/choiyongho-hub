@@ -42,7 +42,14 @@
 
 ## 도메인 연결 후 체크리스트
 
-1. `LINKS` 두 줄을 `https://place.choiyongho.kr`, `https://cau.choiyongho.kr`로 교체 (+ 카드 `href` 폴백).
-2. Vercel 각 프로젝트 Domains에 `choiyongho.kr`, `place.choiyongho.kr`, `cau.choiyongho.kr` 추가.
-3. DNS: apex `A 76.76.21.21`, `www`·`place`·`cau` `CNAME cname.vercel-dns.com` (Vercel 화면 값 우선).
-4. 세 도메인 모두 HTTP 200·HTTPS 인증서 발급 확인 후 푸시.
+1. **DNS 레코드** (도메인 등록기관 설정 — Vercel 프로젝트별 실제 표시값):
+
+   | 호스트 | 타입 | 값 | 프로젝트 |
+   |---|---|---|---|
+   | `@` | `A` | `216.198.79.1` | `choiyongho-hub` (`choiyongho.kr`) |
+   | `place` | `CNAME` | `b3dc39a9e6416011.vercel-dns-017.com.` | `yongho` (`place.choiyongho.kr`) |
+   | `cau` | `CNAME` | `b2a9a9e15cb41c9e.vercel-dns-017.com.` | `caumajor-pro-cyh` (`cau.choiyongho.kr`) |
+
+   세 도메인은 이미 해당 Vercel 프로젝트의 Settings → Domains에 추가되어 있음(대기 상태 `Invalid Configuration`).
+2. `LINKS` 두 줄을 `https://place.choiyongho.kr`, `https://cau.choiyongho.kr`로 교체 (+ 카드 `href` 폴백).
+3. 세 도메인 모두 HTTP 200·HTTPS 인증서 발급 확인 후 푸시.

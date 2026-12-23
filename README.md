@@ -48,7 +48,20 @@
 
 ## 도메인(`choiyongho.kr`) 연결 후 할 일
 
-1. **`index.html`의 `LINKS` 두 줄 교체**
+도메인 3개는 Vercel 각 프로젝트의 **Settings → Domains**에 미리 추가해 두었습니다(현재 `Invalid Configuration` — DNS만 넣으면 바로 연결됨).
+
+1. **DNS 레코드 — 도메인 구매처(등록기관) DNS 설정에서 아래 3줄 입력**
+
+   | 호스트 | 타입 | 값 | 연결 프로젝트 |
+   |---|---|---|---|
+   | `@` (apex, 루트) | `A` | `216.198.79.1` | `choiyongho-hub` → 이 허브 `choiyongho.kr` |
+   | `place` | `CNAME` | `b3dc39a9e6416011.vercel-dns-017.com.` | `yongho` → 가는중인곳 `place.choiyongho.kr` |
+   | `cau` | `CNAME` | `b2a9a9e15cb41c9e.vercel-dns-017.com.` | `caumajor-pro-cyh` → CAU Major Pro `cau.choiyongho.kr` |
+
+   - 값은 Vercel 각 프로젝트의 **Settings → Domains → DNS Records**에 실제로 표시된 프로젝트 전용 값입니다. (마지막 `.`까지 그대로 입력)
+   - 기존에 `@`에 다른 `A`/`AAAA` 레코드가 있으면 지우고 위 `A`만 남깁니다.
+   - 반영 후 Vercel Domains 화면에서 **Refresh status** → `Valid Configuration`이 뜨면 완료(HTTPS 인증서 자동 발급).
+2. **`index.html`의 `LINKS` 두 줄 교체**
    ```js
    var LINKS = {
      place: 'https://place.choiyongho.kr',
@@ -56,21 +69,7 @@
    };
    ```
    (같은 파일 카드의 `href` 폴백 값도 같이 바꿔 두면 JS 없이도 동작합니다.)
-2. **Vercel 설정**
-   - `choiyongho-hub` 프로젝트 → Settings → Domains → `choiyongho.kr` 추가
-   - `yongho` 프로젝트 → Settings → Domains → `place.choiyongho.kr` 추가
-   - `caumajor-cyh` 프로젝트 → Settings → Domains → `cau.choiyongho.kr` 추가
-3. **DNS 레코드 (도메인 등록처에서 설정)**
-
-   | 호스트 | 타입 | 값 | 용도 |
-   |---|---|---|---|
-   | `@` (apex) | `A` | `76.76.21.21` | 이 허브 (`choiyongho.kr`) |
-   | `www` | `CNAME` | `cname.vercel-dns.com` | www 리다이렉트 |
-   | `place` | `CNAME` | `cname.vercel-dns.com` | 가는중인곳 |
-   | `cau` | `CNAME` | `cname.vercel-dns.com` | CAU Major Pro |
-
-   > Vercel Domains 화면에 표시되는 값이 위와 다르면 **화면에 표시된 값을 우선**하세요.
-   > DNS 반영 후 각 프로젝트 Domains 화면에서 `Valid Configuration`이 뜨면 완료입니다.
+3. 세 주소 모두 HTTPS로 열리는지 확인: `https://choiyongho.kr`, `https://place.choiyongho.kr`, `https://cau.choiyongho.kr`
 
 ## 배포
 
