@@ -6,7 +6,7 @@
   <title>최용호 · CYH — Build &amp; Make</title>
   <meta name="description" content="일상에서 필요한 걸 직접 만들고 있어요. 동네만 찍으면 코스·맛집·놀거리를 추천하는 가는중인곳, 중앙대 복수전공·전과 계산기 CAU Major Pro." />
   <meta name="author" content="최용호" />
-  <meta name="theme-color" id="themeColor" content="#F2F4F6" />
+  <meta name="theme-color" id="themeColor" content="#FFFFFF" />
   <link rel="canonical" href="https://choiyongho.kr/" />
 
   <!-- Open Graph / Twitter -->
@@ -38,58 +38,65 @@
   </script>
 
   <style>
+    /* ── 모노크롬(블랙 & 화이트) 디자인 토큰 ── */
     :root {
-      --bg: #F2F4F6;
-      --glow: rgba(49, 130, 246, 0.14);
+      --bg: #FFFFFF;
       --card: #FFFFFF;
-      --card-border: rgba(2, 32, 71, 0.05);
-      --card-shadow: 0 1px 2px rgba(25, 31, 40, 0.04), 0 10px 24px rgba(25, 31, 40, 0.05);
-      --card-shadow-hover: 0 2px 4px rgba(25, 31, 40, 0.05), 0 16px 32px rgba(25, 31, 40, 0.09);
-      --text: #191F28;
-      --text-sub: #6B7684;
-      --text-tertiary: #8B95A1;
-      --accent: #3182F6;
-      --accent-soft: #E8F3FF;
-      --violet-soft: #EFEDFF;
-      --green: #009E62;
-      --green-soft: #E6F7EF;
-      --soon-bg: rgba(255, 255, 255, 0.55);
-      --soon-border: rgba(25, 31, 40, 0.10);
-      --soon-soft: #E9ECF0;
-      --grey-soft: #ECEFF3;
-      --grey-text: #8B95A1;
+      --surface: #F5F5F5;
+      --surface-2: #FAFAFA;
+      --border: #E5E5E5;
+      --border-strong: #D4D4D4;
+      --text: #0A0A0A;
+      --text-sub: #525252;
+      --text-tertiary: #8A8A8A;
+      --avatar-bg: #0A0A0A;
+      --avatar-fg: #FFFFFF;
+      --icon-bg: #F5F5F5;
+      --icon-fg: #0A0A0A;
+      --pill-bg: #0A0A0A;
+      --pill-fg: #FFFFFF;
+      --soon-bg: #FAFAFA;
+      --soon-border: #E5E5E5;
+      --soon-pill-bg: #F0F0F0;
+      --soon-pill-fg: #737373;
+      --arrow: #0A0A0A;
       --toggle-bg: #FFFFFF;
-      --toggle-border: rgba(2, 32, 71, 0.06);
-      --toggle-icon: #4E5968;
-      --focus: rgba(49, 130, 246, 0.45);
-      --avatar-shadow: 0 10px 24px rgba(49, 130, 246, 0.30);
+      --toggle-border: #E5E5E5;
+      --toggle-icon: #0A0A0A;
+      --focus: rgba(10, 10, 10, 0.35);
+      --card-shadow: 0 1px 2px rgba(0, 0, 0, 0.03);
+      --card-shadow-hover: 0 12px 28px rgba(0, 0, 0, 0.08);
+      --avatar-ring: 0 0 0 1px rgba(10, 10, 10, 0.08);
     }
 
     html[data-theme="dark"] {
-      --bg: #0E1116;
-      --glow: rgba(49, 130, 246, 0.20);
-      --card: #171C24;
-      --card-border: rgba(255, 255, 255, 0.06);
-      --card-shadow: 0 1px 2px rgba(0, 0, 0, 0.30), 0 10px 24px rgba(0, 0, 0, 0.25);
-      --card-shadow-hover: 0 2px 4px rgba(0, 0, 0, 0.35), 0 16px 32px rgba(0, 0, 0, 0.40);
-      --text: #F2F4F6;
-      --text-sub: #9AA4B2;
-      --text-tertiary: #76808F;
-      --accent: #5AA2FF;
-      --accent-soft: rgba(74, 154, 255, 0.16);
-      --violet-soft: rgba(139, 125, 255, 0.16);
-      --green: #2BCB8A;
-      --green-soft: rgba(43, 203, 138, 0.14);
-      --soon-bg: rgba(255, 255, 255, 0.025);
-      --soon-border: rgba(255, 255, 255, 0.10);
-      --soon-soft: rgba(255, 255, 255, 0.07);
-      --grey-soft: rgba(255, 255, 255, 0.08);
-      --grey-text: #8B95A1;
-      --toggle-bg: #1C222B;
-      --toggle-border: rgba(255, 255, 255, 0.08);
-      --toggle-icon: #B8C2D0;
-      --focus: rgba(90, 162, 255, 0.55);
-      --avatar-shadow: 0 10px 24px rgba(0, 0, 0, 0.45);
+      --bg: #0A0A0A;
+      --card: #111111;
+      --surface: #171717;
+      --surface-2: #0E0E0E;
+      --border: #2A2A2A;
+      --border-strong: #3F3F3F;
+      --text: #FFFFFF;
+      --text-sub: #A3A3A3;
+      --text-tertiary: #737373;
+      --avatar-bg: #FFFFFF;
+      --avatar-fg: #0A0A0A;
+      --icon-bg: #171717;
+      --icon-fg: #FFFFFF;
+      --pill-bg: #FFFFFF;
+      --pill-fg: #0A0A0A;
+      --soon-bg: #0E0E0E;
+      --soon-border: #2A2A2A;
+      --soon-pill-bg: #171717;
+      --soon-pill-fg: #A3A3A3;
+      --arrow: #FFFFFF;
+      --toggle-bg: #141414;
+      --toggle-border: #2A2A2A;
+      --toggle-icon: #FFFFFF;
+      --focus: rgba(255, 255, 255, 0.45);
+      --card-shadow: none;
+      --card-shadow-hover: 0 14px 30px rgba(0, 0, 0, 0.55);
+      --avatar-ring: 0 0 0 1px rgba(255, 255, 255, 0.10);
     }
 
     *, *::before, *::after { box-sizing: border-box; }
@@ -106,10 +113,7 @@
     body {
       min-height: 100vh;
       min-height: 100dvh;
-      background:
-        radial-gradient(120% 46% at 50% -4%, var(--glow) 0%, rgba(0, 0, 0, 0) 70%),
-        var(--bg);
-      background-attachment: fixed;
+      background: var(--bg);
       color: var(--text);
       font-family: "Pretendard", -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo",
         "Noto Sans KR", "Noto Sans CJK KR", "Malgun Gothic", "Segoe UI", Roboto,
@@ -141,18 +145,17 @@
     .brand {
       display: inline-flex;
       align-items: center;
-      gap: 7px;
-      font-size: 13px;
+      gap: 8px;
+      font-size: 12.5px;
       font-weight: 700;
-      letter-spacing: -0.01em;
-      color: var(--text-tertiary);
+      letter-spacing: 0.02em;
+      color: var(--text-sub);
     }
     .brand-dot {
       width: 7px;
       height: 7px;
-      border-radius: 50%;
-      background: var(--accent);
-      box-shadow: 0 0 0 3px var(--accent-soft);
+      background: var(--text);
+      border-radius: 2px;
     }
 
     .theme-toggle {
@@ -165,15 +168,14 @@
       border: 1px solid var(--toggle-border);
       background: var(--toggle-bg);
       color: var(--toggle-icon);
-      box-shadow: var(--card-shadow);
       cursor: pointer;
       -webkit-tap-highlight-color: transparent;
       transition: background-color .25s ease, border-color .25s ease, color .25s ease,
-        box-shadow .25s ease, transform .12s ease;
+        transform .12s ease;
     }
-    .theme-toggle:hover { box-shadow: var(--card-shadow-hover); }
+    .theme-toggle:hover { border-color: var(--text); }
     .theme-toggle:active { transform: scale(0.94); }
-    .theme-toggle svg { width: 19px; height: 19px; display: block; }
+    .theme-toggle svg { width: 18px; height: 18px; display: block; }
     .theme-toggle .icon-sun { display: none; }
     html[data-theme="dark"] .theme-toggle .icon-sun { display: block; }
     html[data-theme="dark"] .theme-toggle .icon-moon { display: none; }
@@ -192,32 +194,33 @@
       flex-direction: column;
       align-items: center;
       text-align: center;
-      padding: 22px 0 26px;
+      padding: 26px 0 30px;
     }
     .avatar {
       width: 76px;
       height: 76px;
-      border-radius: 24px;
+      border-radius: 22px;
       display: grid;
       place-items: center;
-      background: linear-gradient(140deg, #4C9AFF 0%, #3182F6 45%, #1B64DA 100%);
-      color: #FFFFFF;
-      font-size: 24px;
+      background: var(--avatar-bg);
+      color: var(--avatar-fg);
+      box-shadow: var(--avatar-ring);
+      font-size: 23px;
       font-weight: 800;
-      letter-spacing: 0.04em;
-      box-shadow: var(--avatar-shadow);
+      letter-spacing: 0.06em;
       user-select: none;
+      transition: background-color .25s ease, color .25s ease;
     }
     .hero h1 {
-      margin: 16px 0 0;
+      margin: 18px 0 0;
       font-size: 30px;
       font-weight: 800;
-      letter-spacing: -0.025em;
+      letter-spacing: -0.02em;
       line-height: 1.25;
     }
     .bio {
-      margin: 7px 0 0;
-      font-size: 15.5px;
+      margin: 8px 0 0;
+      font-size: 15px;
       font-weight: 500;
       color: var(--text-sub);
       letter-spacing: -0.01em;
@@ -225,24 +228,37 @@
     .tagline {
       display: inline-flex;
       align-items: center;
-      margin-top: 14px;
-      padding: 6px 12px;
+      margin-top: 16px;
+      padding: 6px 13px;
       border-radius: 999px;
-      background: var(--accent-soft);
-      color: var(--accent);
-      font-size: 12.5px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      font-size: 11px;
       font-weight: 700;
-      letter-spacing: 0.01em;
-      transition: background-color .25s ease, color .25s ease;
+      letter-spacing: 0.10em;
+      transition: background-color .25s ease, color .25s ease, border-color .25s ease;
     }
 
     /* ── 프로젝트 카드 ───────────────────────── */
+    .section-head {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin: 0 2px 12px;
+    }
     .section-title {
-      margin: 0 4px 10px;
-      font-size: 13px;
-      font-weight: 700;
-      letter-spacing: -0.01em;
+      margin: 0;
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
       color: var(--text-tertiary);
+    }
+    .section-line {
+      flex: 1 1 auto;
+      height: 1px;
+      background: var(--border);
     }
     .projects { display: flex; flex-direction: column; gap: 12px; }
 
@@ -251,31 +267,33 @@
       align-items: center;
       gap: 14px;
       padding: 16px;
-      border-radius: 22px;
+      border-radius: 20px;
       background: var(--card);
-      border: 1px solid var(--card-border);
+      border: 1px solid var(--border);
       box-shadow: var(--card-shadow);
       -webkit-tap-highlight-color: transparent;
-      transition: background-color .25s ease, border-color .25s ease, box-shadow .18s ease,
+      transition: background-color .25s ease, border-color .18s ease, box-shadow .18s ease,
         transform .16s ease;
     }
-    a.card:hover { box-shadow: var(--card-shadow-hover); transform: translateY(-2px); }
+    a.card:hover {
+      border-color: var(--text);
+      box-shadow: var(--card-shadow-hover);
+      transform: translateY(-2px);
+    }
     a.card:active { transform: scale(0.985); }
 
     .icon-box {
       flex: 0 0 52px;
       width: 52px;
       height: 52px;
-      border-radius: 16px;
+      border-radius: 15px;
       display: grid;
       place-items: center;
-      font-size: 26px;
-      line-height: 1;
-      background: var(--accent-soft);
-      transition: background-color .25s ease;
+      background: var(--icon-bg);
+      color: var(--icon-fg);
+      transition: background-color .25s ease, color .25s ease;
     }
-    .icon-box--violet { background: var(--violet-soft); }
-    .icon-box--soon { background: var(--soon-soft); }
+    .icon-box svg { width: 25px; height: 25px; display: block; }
 
     .card-body { flex: 1 1 auto; min-width: 0; }
     .card-head {
@@ -304,24 +322,28 @@
       display: inline-flex;
       align-items: center;
       gap: 5px;
-      padding: 3px 8px;
+      padding: 3px 7px;
       border-radius: 999px;
-      font-size: 11px;
-      font-weight: 700;
-      letter-spacing: -0.01em;
-      line-height: 1.3;
+      font-size: 9.5px;
+      font-weight: 800;
+      letter-spacing: 0.12em;
+      line-height: 1.35;
       white-space: nowrap;
-      transition: background-color .25s ease, color .25s ease;
+      transition: background-color .25s ease, color .25s ease, border-color .25s ease;
     }
-    .pill--live { background: var(--green-soft); color: var(--green); }
+    .pill--live { background: var(--pill-bg); color: var(--pill-fg); }
     .pill--live::before {
       content: "";
-      width: 5px;
-      height: 5px;
+      width: 4px;
+      height: 4px;
       border-radius: 50%;
       background: currentColor;
     }
-    .pill--soon { background: var(--grey-soft); color: var(--grey-text); }
+    .pill--soon {
+      background: var(--soon-pill-bg);
+      color: var(--soon-pill-fg);
+      border: 1px solid var(--border);
+    }
 
     .arrow {
       flex: 0 0 auto;
@@ -329,11 +351,12 @@
       height: 28px;
       display: grid;
       place-items: center;
-      color: var(--text-tertiary);
-      transition: transform .16s ease, color .16s ease;
+      color: var(--arrow);
+      opacity: 0.72;
+      transition: transform .16s ease, opacity .16s ease;
     }
     .arrow svg { width: 18px; height: 18px; display: block; }
-    a.card:hover .arrow { transform: translateX(3px); color: var(--accent); }
+    a.card:hover .arrow { transform: translateX(3px); opacity: 1; }
 
     .card--soon {
       background: var(--soon-bg);
@@ -343,16 +366,19 @@
     }
     .card--soon .card-title { color: var(--text-sub); }
     .card--soon .card-sub { color: var(--text-tertiary); }
+    .card--soon .icon-box { background: var(--surface); color: var(--text-tertiary); }
     .card--soon .arrow { visibility: hidden; }
 
     /* ── 푸터 ───────────────────────────────── */
     .footer {
-      margin-top: 28px;
+      margin-top: 30px;
+      padding-top: 16px;
+      border-top: 1px solid var(--border);
       text-align: center;
-      font-size: 12px;
+      font-size: 11.5px;
       font-weight: 500;
       color: var(--text-tertiary);
-      letter-spacing: -0.01em;
+      letter-spacing: 0.02em;
     }
 
     /* ── 등장 애니메이션 ─────────────────────── */
@@ -371,8 +397,8 @@
     /* ── 데스크톱 ────────────────────────────── */
     @media (min-width: 768px) {
       .wrap { padding-top: 28px; padding-bottom: 48px; }
-      .hero { padding: 34px 0 34px; }
-      .avatar { width: 84px; height: 84px; border-radius: 26px; font-size: 26px; }
+      .hero { padding: 38px 0 38px; }
+      .avatar { width: 84px; height: 84px; border-radius: 24px; font-size: 25px; }
       .hero h1 { font-size: 32px; }
     }
   </style>
@@ -382,10 +408,10 @@
     <header class="topbar">
       <span class="brand"><span class="brand-dot" aria-hidden="true"></span>choiyongho.kr</span>
       <button class="theme-toggle" id="themeToggle" type="button" aria-label="다크 모드로 전환" aria-pressed="false">
-        <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
           <path d="M20.5 14.2A8.5 8.5 0 0 1 9.8 3.5a8.5 8.5 0 1 0 10.7 10.7Z" />
         </svg>
-        <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
           <circle cx="12" cy="12" r="4.2" />
           <path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M18.7 5.3l-1.6 1.6M6.9 17.1l-1.6 1.6" />
         </svg>
@@ -397,11 +423,14 @@
         <div class="avatar fade-up" aria-hidden="true">CYH</div>
         <h1 class="fade-up d1">최용호</h1>
         <p class="bio fade-up d1">일상에서 필요한 걸 직접 만들고 있어요.</p>
-        <span class="tagline fade-up d2">CYH · Build &amp; Make</span>
+        <span class="tagline fade-up d2">CYH · BUILD &amp; MAKE</span>
       </section>
 
       <section aria-labelledby="projectsTitle">
-        <h2 class="section-title fade-up d2" id="projectsTitle">Projects</h2>
+        <div class="section-head fade-up d2">
+          <h2 class="section-title" id="projectsTitle">Projects</h2>
+          <span class="section-line" aria-hidden="true"></span>
+        </div>
 
         <div class="projects">
           <!--
@@ -411,46 +440,62 @@
           <a class="card fade-up d2" data-link="place"
              href="https://ganeunjung-cyh.vercel.app" target="_blank" rel="noopener noreferrer"
              aria-label="가는중인곳 — 새 창에서 열기">
-            <div class="icon-box" aria-hidden="true">🧭</div>
+            <div class="icon-box" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="12" cy="12" r="9.5" />
+                <polygon points="16.2 7.8 14.1 14.1 7.8 16.2 9.9 9.9 16.2 7.8" />
+              </svg>
+            </div>
             <div class="card-body">
               <div class="card-head">
                 <span class="card-title">가는중인곳</span>
-                <span class="pill pill--live">운영 중</span>
+                <span class="pill pill--live">LIVE</span>
               </div>
               <p class="card-sub">동네만 찍으면 코스·맛집·놀거리 바로 추천</p>
             </div>
             <span class="arrow" aria-hidden="true">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 5 7 7-7 7" /></svg>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 5 7 7-7 7" /></svg>
             </span>
           </a>
 
           <a class="card fade-up d3" data-link="cau"
              href="https://caumajor-pro-cyh.vercel.app" target="_blank" rel="noopener noreferrer"
              aria-label="CAU Major Pro — 새 창에서 열기">
-            <div class="icon-box icon-box--violet" aria-hidden="true">🎓</div>
+            <div class="icon-box" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M21.42 10.92a1 1 0 0 0-.02-1.84L12.83 5.18a2 2 0 0 0-1.66 0L2.6 9.08a1 1 0 0 0 0 1.83l8.57 3.91a2 2 0 0 0 1.66 0z" />
+                <path d="M22 10v6" />
+                <path d="M6 12.5V16a6 3 0 0 0 12 0v-3.5" />
+              </svg>
+            </div>
             <div class="card-body">
               <div class="card-head">
                 <span class="card-title">CAU Major Pro</span>
-                <span class="pill pill--live">운영 중</span>
+                <span class="pill pill--live">LIVE</span>
               </div>
               <p class="card-sub">중앙대 복수전공·전과 학점·재수강·포기 계산기</p>
             </div>
             <span class="arrow" aria-hidden="true">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 5 7 7-7 7" /></svg>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 5 7 7-7 7" /></svg>
             </span>
           </a>
 
           <div class="card card--soon fade-up d4" aria-label="다음 프로젝트 준비 중">
-            <div class="icon-box icon-box--soon" aria-hidden="true">✨</div>
+            <div class="icon-box" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+                <path d="m12 3-1.9 5.8a2 2 0 0 1-1.29 1.29L3 12l5.8 1.9a2 2 0 0 1 1.29 1.29L12 21l1.9-5.8a2 2 0 0 1 1.29-1.29L21 12l-5.8-1.9a2 2 0 0 1-1.29-1.29Z" />
+                <path d="M5 3v4M3 5h4M19 17v4M17 19h4" />
+              </svg>
+            </div>
             <div class="card-body">
               <div class="card-head">
                 <span class="card-title">다음 프로젝트 준비 중</span>
-                <span class="pill pill--soon">준비 중</span>
+                <span class="pill pill--soon">SOON</span>
               </div>
               <p class="card-sub">곧 추가될 서비스</p>
             </div>
             <span class="arrow" aria-hidden="true">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 5 7 7-7 7" /></svg>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 5 7 7-7 7" /></svg>
             </span>
           </div>
         </div>
@@ -494,7 +539,7 @@
           btn.setAttribute('aria-pressed', String(isDark));
           btn.setAttribute('aria-label', isDark ? '라이트 모드로 전환' : '다크 모드로 전환');
         }
-        if (meta) meta.setAttribute('content', isDark ? '#0E1116' : '#F2F4F6');
+        if (meta) meta.setAttribute('content', isDark ? '#0A0A0A' : '#FFFFFF');
       }
 
       var saved = null;

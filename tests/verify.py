@@ -80,10 +80,36 @@ with sync_playwright() as p:
     check(m["theme"] == "light", "모바일 라이트: 기본 테마가 light")
     check(m["h1"].strip() == "최용호", f"h1 = {m['h1']!r}")
     check(m["avatar"].strip() == "CYH", f"아바타 모노그램 = {m['avatar']!r}")
-    for word in ["일상에서 필요한 걸 직접 만들고 있어요.", "CYH · Build & Make", "가는중인곳", "CAU Major Pro", "다음 프로젝트 준비 중", "운영 중", "준비 중", "동네만 찍으면 코스·맛집·놀거리 바로 추천", "중앙대 복수전공·전과 학점·재수강·포기 계산기", "곧 추가될 서비스"]:
+    for word in ["일상에서 필요한 걸 직접 만들고 있어요.", "CYH · BUILD & MAKE", "가는중인곳", "CAU Major Pro", "다음 프로젝트 준비 중", "LIVE", "SOON", "동네만 찍으면 코스·맛집·놀거리 바로 추천", "중앙대 복수전공·전과 학점·재수강·포기 계산기", "곧 추가될 서비스"]:
         check(word in m["text"], f"문구 노출: {word}")
     for bad in FORBIDDEN:
         check(bad not in m["text"], f"개인정보 미노출: {bad!r}")
+
+    # 모노크롬 확인: 배경·카드·아바타·아이콘·글자색 전부 무채색(R=G=B)
+    colors = page.evaluate(
+        """() => {
+            const g = (el, prop) => getComputedStyle(el)[prop];
+            const parse = s => (s.match(/\\d+(\\.\\d+)?/g) || []).slice(0, 3).map(Number);
+            const pick = sel => {
+                const el = document.querySelector(sel);
+                if (!el) return null;
+                return { bg: g(el, 'backgroundColor'), fg: g(el, 'color'), border: g(el, 'borderTopColor') };
+            };
+            return {
+                body: { bg: g(document.body, 'backgroundColor'), fg: g(document.body, 'color') },
+                avatar: pick('.avatar'), card: pick('a.card'), icon: pick('a.card .icon-box'),
+                pillLive: pick('.pill--live'), pillSoon: pick('.pill--soon'), tagline: pick('.tagline'), soon: pick('.card--soon')
+            };
+        }"""
+    )
+    def is_gray(c):
+        if c is None or c.startswith("rgba(0, 0, 0, 0)"):
+            return True
+        nums = [int(float(x)) for x in c.replace("rgba(", "").replace("rgb(", "").rstrip(")").split(",")[:3]]
+        return len(nums) == 3 and nums[0] == nums[1] == nums[2]
+    for name, entry in colors.items():
+        for prop, val in entry.items():
+            check(is_gray(val), f"모노크롬(라이트) {name}.{prop} = {val}")
 
     # 카드 링크 확인
     cards = page.evaluate(
@@ -102,8 +128,8 @@ with sync_playwright() as p:
           and cards[1]["target"] == "_blank" and "noopener" in (cards[1]["rel"] or ""),
           f"카드2 CAU Major Pro 링크 = {cards[1]['href']}")
     check(cards[2]["tag"] != "A" and cards[2]["href"] is None, "카드3 준비 중은 비링크")
-    check("운영 중" in (cards[0]["pill"] or "") and "운영 중" in (cards[1]["pill"] or "") and "준비 중" in (cards[2]["pill"] or ""),
-          "상태 pill: 운영 중 / 운영 중 / 준비 중")
+    check("LIVE" in (cards[0]["pill"] or "") and "LIVE" in (cards[1]["pill"] or "") and "SOON" in (cards[2]["pill"] or ""),
+          "상태 pill: LIVE / LIVE / SOON")
 
     light_bg = m["bg"]
     page.screenshot(path=os.path.join(SHOT_DIR, "mobile-light.png"), full_page=True)
@@ -112,11 +138,34 @@ with sync_playwright() as p:
     # ── 2) 다크 모드 토글 ───────────────────────────────
     page.click("#themeToggle")
     page.wait_for_timeout(450)
+    page.mouse.move(2, 420)
+    page.evaluate("document.activeElement && document.activeElement.blur && document.activeElement.blur()")
+    page.wait_for_timeout(120)
     d = audit(page, "mobile-dark")
     check(d["theme"] == "dark", "다크 토글: data-theme=dark")
     check(d["bg"] != light_bg, f"다크 토글: 배경색 변경 ({light_bg} → {d['bg']})")
     check(page.get_attribute("#themeToggle", "aria-pressed") == "true", "다크 토글: aria-pressed=true")
     check(d["scrollWidth"] <= d["innerWidth"], f"모바일 다크: 가로 overflow 없음 ({d['scrollWidth']} <= {d['innerWidth']})")
+    dark_colors = page.evaluate(
+        """() => {
+            const g = (el, prop) => getComputedStyle(el)[prop];
+            const pick = sel => {
+                const el = document.querySelector(sel);
+                if (!el) return null;
+                return { bg: g(el, 'backgroundColor'), fg: g(el, 'color'), border: g(el, 'borderTopColor') };
+            };
+            return {
+                body: { bg: g(document.body, 'backgroundColor'), fg: g(document.body, 'color') },
+                avatar: pick('.avatar'), card: pick('a.card'), icon: pick('a.card .icon-box'),
+                pillLive: pick('.pill--live'), pillSoon: pick('.pill--soon'), tagline: pick('.tagline'), soon: pick('.card--soon')
+            };
+        }"""
+    )
+    for name, entry in dark_colors.items():
+        for prop, val in entry.items():
+            check(is_gray(val), f"모노크롬(다크) {name}.{prop} = {val}")
+    check(light_bg == "rgb(255, 255, 255)", f"라이트 배경 = #FFFFFF ({light_bg})")
+    check(d["bg"] == "rgb(10, 10, 10)", f"다크 배경 = #0A0A0A ({d['bg']})")
     page.screenshot(path=os.path.join(SHOT_DIR, "mobile-dark.png"), full_page=True)
 
     # 새로고침 후 유지
@@ -151,6 +200,9 @@ with sync_playwright() as p:
     page2.screenshot(path=os.path.join(SHOT_DIR, "desktop-light.png"), full_page=True)
     page2.click("#themeToggle")
     page2.wait_for_timeout(450)
+    page2.mouse.move(2, 400)
+    page2.evaluate("document.activeElement && document.activeElement.blur && document.activeElement.blur()")
+    page2.wait_for_timeout(120)
     xd = audit(page2, "desktop-dark")
     check(xd["theme"] == "dark" and xd["scrollWidth"] <= xd["innerWidth"], "데스크톱 다크: 테마 전환 + overflow 없음")
     page2.screenshot(path=os.path.join(SHOT_DIR, "desktop-dark.png"), full_page=True)

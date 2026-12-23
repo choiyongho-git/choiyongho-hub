@@ -3,6 +3,8 @@
 최용호의 인스타그램 바이오·개인 소개용 **원페이지 허브**입니다.
 `가는중인곳`, `CAU Major Pro` 등 직접 만든 서비스를 한 곳에서 연결합니다.
 
+디자인은 **블랙 & 화이트 모노크롬**(라이트 `#FFFFFF`/`#0A0A0A`, 다크 `#0A0A0A`/`#FFFFFF`, 무채색 그레이만 사용)입니다.
+
 - **라이브**: https://choiyongho-hub.vercel.app (도메인 연결 후 https://choiyongho.kr)
 - **저장소**: https://github.com/choiyongho-git/choiyongho-hub
 - **구성**: 빌드 없는 단일 `index.html` (HTML + CSS + JS 인라인) + 정적 자산
@@ -12,7 +14,7 @@
 | 파일 | 역할 |
 |---|---|
 | `index.html` | 허브 전체 (스타일·스크립트·카드 마크업 모두 포함) |
-| `icon.svg` | 파비콘 / 애플 터치 아이콘 (CYH 모노그램) |
+| `icon.svg` | 파비콘 / 애플 터치 아이콘 (블랙 바탕 흰색 CYH 모노그램) |
 | `og.png` | SNS·인스타 링크 미리보기 이미지 (1200×630) |
 | `robots.txt` / `sitemap.xml` | 검색엔진용 (canonical `https://choiyongho.kr/`) |
 | `vercel.json` | 캐시 헤더 등 Vercel 정적 설정 |
@@ -41,7 +43,7 @@
 ```
 
 그다음 스크립트 맨 위의 `LINKS` 상수에 `myapp: 'https://myapp.example.com'` 한 줄을 추가합니다.
-(아이콘 색을 바꾸고 싶으면 `.icon-box--violet` / `.icon-box--blue` 같은 클래스를 붙입니다.)
+(아이콘은 `icon-box` 안의 인라인 SVG라 `currentColor`로 자동으로 흑/백을 따라갑니다. 크기만 25px 근처로 유지하세요.)
 
 > 🔒 **공개 안전 원칙** — 이 페이지는 공개 인터넷·인스타 바이오에 노출됩니다.
 > 전화번호, 생년월일, 군 복무/부대·지역, 이메일, 성적 등 사적인 정보는 절대 넣지 마세요.
