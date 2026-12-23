@@ -21,8 +21,8 @@ BASE = sys.argv[1].rstrip("/") if len(sys.argv) > 1 else "http://localhost:8080"
 SHOT_DIR = sys.argv[2] if len(sys.argv) > 2 else "/workspace/screenshots/choiyongho-hub"
 
 EXPECT_LINKS = {
-    "place": "https://ganeunjung-cyh.vercel.app",
-    "cau": "https://caumajor-pro-cyh.vercel.app",
+    "place": "https://place.choiyongho.kr",
+    "cau": "https://cau.choiyongho.kr",
 }
 FORBIDDEN = ["010-", "2423-6737", "2005-04-04", "2005.04.04", "철원", "@naver.com", "@gmail.com", "cyh050404"]
 

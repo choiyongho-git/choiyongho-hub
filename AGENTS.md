@@ -28,10 +28,10 @@
 | 색상·다크 테마 | `index.html` `<style>` 상단 CSS 변수 (무채색만 유지 — 컬러 값 넣지 말 것) |
 | 메타·OG·canonical | `index.html` `<head>` (현재 `https://choiyongho.kr/` 기준) |
 
-## 현재 링크 (도메인 연결 전 임시 주소)
+## 현재 링크 (커스텀 서브도메인 · 2026-12-23 연결 완료)
 
-- `place` → https://ganeunjung-cyh.vercel.app (도메인 연결 후 `https://place.choiyongho.kr`)
-- `cau` → https://caumajor-pro-cyh.vercel.app (도메인 연결 후 `https://cau.choiyongho.kr`)
+- `place` → https://place.choiyongho.kr
+- `cau` → https://cau.choiyongho.kr
 
 ## 배포·검증
 
@@ -43,9 +43,9 @@
   - 카드 링크 2개 정상(`href`), 준비 중 카드 비링크
 - 스크린샷 저장 위치: `/workspace/screenshots/choiyongho-hub/` (`mobile-light.png`, `mobile-dark.png`)
 
-## 도메인 연결 후 체크리스트
+## 도메인 연결 체크리스트 (2026-12-23 완료)
 
-1. **DNS 레코드** (도메인 등록기관 설정 — Vercel 프로젝트별 실제 표시값):
+1. **DNS 레코드** (가비아 DNS에 입력 완료 — Vercel 프로젝트별 실제 표시값):
 
    | 호스트 | 타입 | 값 | 프로젝트 |
    |---|---|---|---|
@@ -53,6 +53,6 @@
    | `place` | `CNAME` | `b3dc39a9e6416011.vercel-dns-017.com.` | `yongho` (`place.choiyongho.kr`) |
    | `cau` | `CNAME` | `b2a9a9e15cb41c9e.vercel-dns-017.com.` | `caumajor-pro-cyh` (`cau.choiyongho.kr`) |
 
-   세 도메인은 이미 해당 Vercel 프로젝트의 Settings → Domains에 추가되어 있음(대기 상태 `Invalid Configuration`).
-2. `LINKS` 두 줄을 `https://place.choiyongho.kr`, `https://cau.choiyongho.kr`로 교체 (+ 카드 `href` 폴백).
-3. 세 도메인 모두 HTTP 200·HTTPS 인증서 발급 확인 후 푸시.
+   세 도메인은 해당 Vercel 프로젝트의 Settings → Domains에 추가되어 있고 `Valid Configuration`·HTTPS 인증서 발급 완료.
+2. `LINKS` 두 줄을 `https://place.choiyongho.kr`, `https://cau.choiyongho.kr`로 교체 (+ 카드 `href` 폴백) — 완료.
+3. 세 도메인 모두 HTTP 200 확인 완료.

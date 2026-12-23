@@ -5,7 +5,7 @@
 
 디자인은 **블랙 & 화이트 모노크롬**(라이트 `#FFFFFF`/`#0A0A0A`, 다크 `#0A0A0A`/`#FFFFFF`, 무채색 그레이만 사용)입니다.
 
-- **라이브**: https://choiyongho-hub.vercel.app (도메인 연결 후 https://choiyongho.kr)
+- **라이브**: https://choiyongho.kr (구 주소 https://choiyongho-hub.vercel.app)
 - **저장소**: https://github.com/choiyongho-git/choiyongho-hub
 - **구성**: 빌드 없는 단일 `index.html` (HTML + CSS + JS 인라인) + 정적 자산
 
@@ -48,11 +48,11 @@
 > 🔒 **공개 안전 원칙** — 이 페이지는 공개 인터넷·인스타 바이오에 노출됩니다.
 > 전화번호, 생년월일, 군 복무/부대·지역, 이메일, 성적 등 사적인 정보는 절대 넣지 마세요.
 
-## 도메인(`choiyongho.kr`) 연결 후 할 일
+## 도메인(`choiyongho.kr`) 연결 (2026-12-23 완료)
 
-도메인 3개는 Vercel 각 프로젝트의 **Settings → Domains**에 미리 추가해 두었습니다(현재 `Invalid Configuration` — DNS만 넣으면 바로 연결됨).
+도메인 3개는 Vercel 각 프로젝트의 **Settings → Domains**에 추가되어 있고, 아래 DNS 레코드로 연결이 끝났습니다(가비아 DNS, HTTPS 인증서 발급됨).
 
-1. **DNS 레코드 — 도메인 구매처(등록기관) DNS 설정에서 아래 3줄 입력**
+1. **DNS 레코드 — 도메인 구매처(등록기관) DNS 설정에 입력한 3줄**
 
    | 호스트 | 타입 | 값 | 연결 프로젝트 |
    |---|---|---|---|
@@ -63,7 +63,7 @@
    - 값은 Vercel 각 프로젝트의 **Settings → Domains → DNS Records**에 실제로 표시된 프로젝트 전용 값입니다. (마지막 `.`까지 그대로 입력)
    - 기존에 `@`에 다른 `A`/`AAAA` 레코드가 있으면 지우고 위 `A`만 남깁니다.
    - 반영 후 Vercel Domains 화면에서 **Refresh status** → `Valid Configuration`이 뜨면 완료(HTTPS 인증서 자동 발급).
-2. **`index.html`의 `LINKS` 두 줄 교체**
+2. **`index.html`의 `LINKS` 두 줄 (교체 완료)**
    ```js
    var LINKS = {
      place: 'https://place.choiyongho.kr',
