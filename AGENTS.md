@@ -14,8 +14,9 @@
 - 디자인: **블랙 & 화이트 모노크롬** 미니멀(컬러 금지 — `#FFFFFF`/`#0A0A0A`/그레이만), 모바일 우선(390×844), 라이트 기본 + 다크 토글(`html[data-theme="dark"]`, `localStorage['choiyongho-theme']`).
 - 라이트: 배경 `#FFFFFF`, 텍스트·모노그램·강조 `#0A0A0A`, 서피스 `#F5F5F5`, 헤어라인 `#E5E5E5`.
 - 다크: 배경 `#0A0A0A`, 텍스트·모노그램·강조 `#FFFFFF`, 서피스 `#171717`, 헤어라인 `#2A2A2A`.
-- 아이콘은 이모지 대신 인라인 SVG(`currentColor`). 상태 필은 모노크롬 `LIVE`(반전) / `SOON`(아웃라인).
-- 색·라운드·그림자 등 모든 토큰은 `:root` 와 `html[data-theme="dark"]`의 CSS 변수에만 정의한다.
+- 아이콘은 이모지 대신 인라인 SVG(`currentColor`). 상태 필은 모노크롬 `LIVE`(반전)만 사용한다 (`SOON` 필·카드는 2026-12-24 제거).
+- 색·라운드·간격·글자 크기·그림자 등 모든 토큰은 `:root` 와 `html[data-theme="dark"]`의 CSS 변수에만 정의한다.
+- 파비콘 `icon.svg` + iOS 홈 화면용 `apple-touch-icon.png`(180×180), 공유 미리보기 `og.png`(1200×630). `<head>`에 JSON-LD(WebSite/Person) 포함.
 - **히어로**: `최용호` 제목(h1)만 두는 초미니멀 — 아바타·바이오·태그라인 배지 없음 (2026-12-24 정리).
 - 카드: `.projects` 안의 `a.card` 2개(가는중인곳 · CAU Major Pro, 모두 `LIVE`). 준비 중(`SOON`) 카드는 두지 않는다.
 - **리뷰 (`#reviewSection`)**: Projects 아래 모노크롬 카드. `★ 리뷰 남기기` 접이식 `#rvFold`가 **기본 접힘**(목록·평균은 펼치지 않아도 보임). 별점 1~5(★/☆), 닉네임(기본 익명), 프로젝트 선택(전체/가는중인곳/CAU Major Pro), 300자 리뷰. **공용 DB(Upstash Redis · `api/reviews.js`)** 에 저장해 모든 방문자가 실시간 공유: `GET/POST/DELETE /api/reviews` (키 `reviews:hub`, 최신 200개), `GET` 응답 필드는 `{ id, rating, nickname, project, text, createdAt }` 만(deleteToken·ipHash 비노출). 내가 남긴 리뷰의 `deleteToken` 은 `localStorage['choiyongho-review-tokens-v1']` 에만 저장해 **삭제 버튼은 내 리뷰에만** 표시. 안내 문구 `작성한 리뷰는 모든 방문자에게 함께 보여요` + `메일로 관리자께 보내기`(`mailto:cyh050404@naver.com`, 제목 `[choiyongho.kr 리뷰]`). 서버 env가 없는 환경(`mode:'local'`)에서만 `localStorage['choiyongho-reviews-v1']` 로 폴백.

@@ -97,15 +97,29 @@ function envConfig() {
   return { url: String(url).replace(/\/+$/, ''), token: String(token) };
 }
 
+var UPSTASH_TIMEOUT_MS = 5000;
+
 async function upstashFetch(cfg, path, cmds) {
-  var resp = await fetch(cfg.url + path, {
-    method: 'POST',
-    headers: {
-      'Authorization': 'Bearer ' + cfg.token,
-      'Content-Type': 'application/json'
-    },
-    body: JSON.stringify(cmds)
-  });
+  var ctrl = new AbortController();
+  var timer = setTimeout(function () { try { ctrl.abort(); } catch (e) {} }, UPSTASH_TIMEOUT_MS);
+  var resp;
+  try {
+    resp = await fetch(cfg.url + path, {
+      method: 'POST',
+      headers: {
+        'Authorization': 'Bearer ' + cfg.token,
+        'Content-Type': 'application/json'
+      },
+      body: JSON.stringify(cmds),
+      signal: ctrl.signal
+    });
+  } catch (e) {
+    var terr = new Error('Upstash timeout/network: ' + (e && e.message ? e.message : 'unknown'));
+    terr.storage = true;
+    throw terr;
+  } finally {
+    clearTimeout(timer);
+  }
   if (!resp.ok) {
     var t = '';
     try { t = await resp.text(); } catch (e) {}

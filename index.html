@@ -6,6 +6,7 @@
   <title>최용호 · choiyongho.kr</title>
   <meta name="description" content="최용호 — 가는중인곳(전국 놀거리·맛집 가이드), CAU Major Pro(중앙대 복수전공·전과 학점 계산기)." />
   <meta name="author" content="최용호" />
+  <meta name="robots" content="index,follow,max-image-preview:large" />
   <meta name="theme-color" id="themeColor" content="#FFFFFF" />
   <link rel="canonical" href="https://choiyongho.kr/" />
 
@@ -14,19 +15,75 @@
   <meta property="og:site_name" content="최용호" />
   <meta property="og:locale" content="ko_KR" />
   <meta property="og:title" content="최용호 · choiyongho.kr" />
-  <meta property="og:description" content="최용호 — 가는중인곳 · CAU Major Pro." />
+  <meta property="og:description" content="최용호 — 가는중인곳(전국 놀거리·맛집 가이드), CAU Major Pro(중앙대 복수전공·전과 학점 계산기)." />
   <meta property="og:url" content="https://choiyongho.kr/" />
   <meta property="og:image" content="https://choiyongho.kr/og.png" />
+  <meta property="og:image:type" content="image/png" />
   <meta property="og:image:width" content="1200" />
   <meta property="og:image:height" content="630" />
-  <meta property="og:image:alt" content="최용호 · choiyongho.kr" />
+  <meta property="og:image:alt" content="최용호 — 가는중인곳, CAU Major Pro" />
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" content="최용호 · choiyongho.kr" />
-  <meta name="twitter:description" content="최용호 — 가는중인곳 · CAU Major Pro." />
+  <meta name="twitter:description" content="최용호 — 가는중인곳(전국 놀거리·맛집 가이드), CAU Major Pro(중앙대 복수전공·전과 학점 계산기)." />
   <meta name="twitter:image" content="https://choiyongho.kr/og.png" />
+  <meta name="twitter:image:alt" content="최용호 — 가는중인곳, CAU Major Pro" />
 
-  <link rel="icon" type="image/svg+xml" href="/icon.svg" />
-  <link rel="apple-touch-icon" href="/icon.svg" />
+  <link rel="icon" type="image/svg+xml" href="/icon.svg" sizes="any" />
+  <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebSite",
+        "@id": "https://choiyongho.kr/#website",
+        "name": "최용호 · choiyongho.kr",
+        "url": "https://choiyongho.kr/",
+        "inLanguage": "ko-KR",
+        "author": { "@id": "https://choiyongho.kr/#person" }
+      },
+      {
+        "@type": "Person",
+        "@id": "https://choiyongho.kr/#person",
+        "name": "최용호",
+        "url": "https://choiyongho.kr/"
+      },
+      {
+        "@type": "ItemList",
+        "name": "프로젝트",
+        "itemListElement": [
+          {
+            "@type": "ListItem",
+            "position": 1,
+            "item": {
+              "@type": "WebApplication",
+              "name": "가는중인곳",
+              "description": "동네만 찍으면 코스·맛집·놀거리 바로 추천",
+              "url": "https://place.choiyongho.kr",
+              "applicationCategory": "TravelApplication",
+              "operatingSystem": "Web",
+              "inLanguage": "ko-KR"
+            }
+          },
+          {
+            "@type": "ListItem",
+            "position": 2,
+            "item": {
+              "@type": "WebApplication",
+              "name": "CAU Major Pro",
+              "description": "중앙대 복수전공·전과 학점·재수강·포기 계산기",
+              "url": "https://cau.choiyongho.kr",
+              "applicationCategory": "EducationalApplication",
+              "operatingSystem": "Web",
+              "inLanguage": "ko-KR"
+            }
+          }
+        ]
+      }
+    ]
+  }
+  </script>
 
   <!-- 저장된 테마를 첫 페인트 전에 적용 (깜빡임 방지) -->
   <script>
@@ -38,65 +95,78 @@
   </script>
 
   <style>
-    /* ── 모노크롬(블랙 & 화이트) 디자인 토큰 ── */
+    /* ── 모노크롬(블랙 & 화이트) 디자인 토큰 ──
+       색 · 라운드 · 간격 · 글자 크기 · 모션 값은 여기와 다크 테마 변수에만 정의한다. */
     :root {
+      /* 색 (무채색만 — 컬러 값 금지) */
       --bg: #FFFFFF;
       --card: #FFFFFF;
       --surface: #F5F5F5;
-      --surface-2: #FAFAFA;
       --border: #E5E5E5;
       --border-strong: #D4D4D4;
+      --control-border: #8A8A8A;   /* 입력·외곽 버튼 경계 (3:1 이상) */
       --text: #0A0A0A;
       --text-sub: #525252;
-      --text-tertiary: #8A8A8A;
-      --avatar-bg: #0A0A0A;
-      --avatar-fg: #FFFFFF;
+      --text-tertiary: #666666;    /* 본문 대비 4.5:1 이상 (흰 배경·#F5F5F5 모두) */
       --icon-bg: #F5F5F5;
       --icon-fg: #0A0A0A;
       --pill-bg: #0A0A0A;
       --pill-fg: #FFFFFF;
-      --soon-bg: #FAFAFA;
-      --soon-border: #E5E5E5;
-      --soon-pill-bg: #F0F0F0;
-      --soon-pill-fg: #737373;
       --arrow: #0A0A0A;
       --toggle-bg: #FFFFFF;
       --toggle-border: #E5E5E5;
       --toggle-icon: #0A0A0A;
-      --focus: rgba(10, 10, 10, 0.35);
+      --focus: #0A0A0A;
       --card-shadow: 0 1px 2px rgba(0, 0, 0, 0.03);
       --card-shadow-hover: 0 12px 28px rgba(0, 0, 0, 0.08);
-      --avatar-ring: 0 0 0 1px rgba(10, 10, 10, 0.08);
+      /* 모양 · 간격 */
+      --r-xs: 8px;
+      --r-sm: 12px;
+      --r-md: 14px;
+      --r-lg: 20px;
+      --r-pill: 999px;
+      --sp-1: 4px;
+      --sp-2: 8px;
+      --sp-3: 12px;
+      --sp-4: 16px;
+      --sp-5: 20px;
+      --sp-6: 26px;
+      --tap: 44px;                 /* 최소 터치 영역 */
+      /* 글자 크기 */
+      --fs-10: 10px;
+      --fs-11: 11px;
+      --fs-12: 12px;
+      --fs-13: 13px;
+      --fs-14: 14px;
+      --fs-16: 16px;
+      --fs-22: 22px;
+      --fs-34: 34px;
+      /* 모션 */
+      --dur-fast: .15s;
+      --dur: .25s;
     }
 
     html[data-theme="dark"] {
       --bg: #0A0A0A;
       --card: #111111;
       --surface: #171717;
-      --surface-2: #0E0E0E;
       --border: #2A2A2A;
       --border-strong: #3F3F3F;
+      --control-border: #787878;
       --text: #FFFFFF;
       --text-sub: #A3A3A3;
-      --text-tertiary: #737373;
-      --avatar-bg: #FFFFFF;
-      --avatar-fg: #0A0A0A;
+      --text-tertiary: #8E8E8E;
       --icon-bg: #171717;
       --icon-fg: #FFFFFF;
       --pill-bg: #FFFFFF;
       --pill-fg: #0A0A0A;
-      --soon-bg: #0E0E0E;
-      --soon-border: #2A2A2A;
-      --soon-pill-bg: #171717;
-      --soon-pill-fg: #A3A3A3;
       --arrow: #FFFFFF;
       --toggle-bg: #141414;
       --toggle-border: #2A2A2A;
       --toggle-icon: #FFFFFF;
-      --focus: rgba(255, 255, 255, 0.45);
+      --focus: #FFFFFF;
       --card-shadow: none;
       --card-shadow-hover: 0 14px 30px rgba(0, 0, 0, 0.55);
-      --avatar-ring: 0 0 0 1px rgba(255, 255, 255, 0.10);
     }
 
     *, *::before, *::after { box-sizing: border-box; }
@@ -122,17 +192,21 @@
       word-break: keep-all;
       -webkit-font-smoothing: antialiased;
       -moz-osx-font-smoothing: grayscale;
-      transition: background-color .25s ease, color .25s ease;
+      transition: background-color var(--dur) ease, color var(--dur) ease;
     }
 
     a { color: inherit; text-decoration: none; }
     button { font: inherit; }
+    button, a, summary { touch-action: manipulation; }
 
     .wrap {
       width: 100%;
       max-width: 520px;
       margin: 0 auto;
-      padding: max(16px, env(safe-area-inset-top)) 20px 36px;
+      padding: max(var(--sp-4), env(safe-area-inset-top))
+        max(var(--sp-5), env(safe-area-inset-right))
+        calc(36px + env(safe-area-inset-bottom))
+        max(var(--sp-5), env(safe-area-inset-left));
     }
 
     /* ── 상단 바 ─────────────────────────────── */
@@ -140,13 +214,13 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
-      height: 44px;
+      min-height: var(--tap);
     }
     .brand {
       display: inline-flex;
       align-items: center;
-      gap: 8px;
-      font-size: 12.5px;
+      gap: var(--sp-2);
+      font-size: var(--fs-13);
       font-weight: 700;
       letter-spacing: 0.02em;
       color: var(--text-sub);
@@ -159,8 +233,8 @@
     }
 
     .theme-toggle {
-      width: 40px;
-      height: 40px;
+      width: var(--tap);
+      height: var(--tap);
       display: inline-flex;
       align-items: center;
       justify-content: center;
@@ -170,7 +244,7 @@
       color: var(--toggle-icon);
       cursor: pointer;
       -webkit-tap-highlight-color: transparent;
-      transition: background-color .25s ease, border-color .25s ease, color .25s ease,
+      transition: background-color var(--dur) ease, border-color var(--dur) ease, color var(--dur) ease,
         transform .12s ease;
     }
     .theme-toggle:hover { border-color: var(--text); }
@@ -183,9 +257,7 @@
     :focus-visible {
       outline: 2px solid var(--focus);
       outline-offset: 2px;
-      border-radius: 14px;
     }
-    .theme-toggle:focus-visible { border-radius: 50%; }
     :focus:not(:focus-visible) { outline: none; }
 
     /* ── 히어로 ─────────────────────────────── */
@@ -198,7 +270,7 @@
     }
     .hero h1 {
       margin: 0;
-      font-size: 34px;
+      font-size: var(--fs-34);
       font-weight: 800;
       letter-spacing: -0.03em;
       line-height: 1.2;
@@ -208,12 +280,12 @@
     .section-head {
       display: flex;
       align-items: center;
-      gap: 12px;
-      margin: 0 2px 12px;
+      gap: var(--sp-3);
+      margin: 0 2px var(--sp-3);
     }
     .section-title {
       margin: 0;
-      font-size: 11px;
+      font-size: var(--fs-11);
       font-weight: 800;
       letter-spacing: 0.18em;
       text-transform: uppercase;
@@ -224,19 +296,19 @@
       height: 1px;
       background: var(--border);
     }
-    .projects { display: flex; flex-direction: column; gap: 12px; }
+    .projects { display: flex; flex-direction: column; gap: var(--sp-3); }
 
     .card {
       display: flex;
       align-items: center;
-      gap: 14px;
-      padding: 16px;
-      border-radius: 20px;
+      gap: var(--sp-3);
+      padding: var(--sp-4);
+      border-radius: var(--r-lg);
       background: var(--card);
       border: 1px solid var(--border);
       box-shadow: var(--card-shadow);
       -webkit-tap-highlight-color: transparent;
-      transition: background-color .25s ease, border-color .18s ease, box-shadow .18s ease,
+      transition: background-color var(--dur) ease, border-color .18s ease, box-shadow .18s ease,
         transform .16s ease;
     }
     a.card:hover {
@@ -250,12 +322,12 @@
       flex: 0 0 52px;
       width: 52px;
       height: 52px;
-      border-radius: 15px;
+      border-radius: var(--r-md);
       display: grid;
       place-items: center;
       background: var(--icon-bg);
       color: var(--icon-fg);
-      transition: background-color .25s ease, color .25s ease;
+      transition: background-color var(--dur) ease, color var(--dur) ease;
     }
     .icon-box svg { width: 25px; height: 25px; display: block; }
 
@@ -264,36 +336,37 @@
       display: flex;
       align-items: center;
       flex-wrap: wrap;
-      gap: 6px 8px;
+      gap: 6px var(--sp-2);
     }
     .card-title {
-      font-size: 16.5px;
+      font-size: var(--fs-16);
       font-weight: 700;
       letter-spacing: -0.015em;
       line-height: 1.35;
       color: var(--text);
     }
     .card-sub {
-      margin: 3px 0 0;
-      font-size: 13.5px;
+      margin: 4px 0 0;
+      font-size: var(--fs-14);
       font-weight: 500;
       color: var(--text-sub);
       letter-spacing: -0.01em;
       line-height: 1.45;
     }
 
+    /* 배지 (LIVE) */
     .pill {
       display: inline-flex;
       align-items: center;
       gap: 5px;
-      padding: 3px 7px;
-      border-radius: 999px;
-      font-size: 9.5px;
+      padding: 3px 8px;
+      border-radius: var(--r-pill);
+      font-size: var(--fs-10);
       font-weight: 800;
       letter-spacing: 0.12em;
       line-height: 1.35;
       white-space: nowrap;
-      transition: background-color .25s ease, color .25s ease, border-color .25s ease;
+      transition: background-color var(--dur) ease, color var(--dur) ease;
     }
     .pill--live { background: var(--pill-bg); color: var(--pill-fg); }
     .pill--live::before {
@@ -302,11 +375,6 @@
       height: 4px;
       border-radius: 50%;
       background: currentColor;
-    }
-    .pill--soon {
-      background: var(--soon-pill-bg);
-      color: var(--soon-pill-fg);
-      border: 1px solid var(--border);
     }
 
     .arrow {
@@ -322,27 +390,52 @@
     .arrow svg { width: 18px; height: 18px; display: block; }
     a.card:hover .arrow { transform: translateX(3px); opacity: 1; }
 
-    .card--soon {
-      background: var(--soon-bg);
-      border: 1px dashed var(--soon-border);
-      box-shadow: none;
-      cursor: default;
-    }
-    .card--soon .card-title { color: var(--text-sub); }
-    .card--soon .card-sub { color: var(--text-tertiary); }
-    .card--soon .icon-box { background: var(--surface); color: var(--text-tertiary); }
-    .card--soon .arrow { visibility: hidden; }
-
-    /* ── 리뷰 ───────────────────────────────── */
+    /* ── 카드 공통 (리뷰 · 문의) ─────────────── */
     .review-card,
     .contact-card {
       background: var(--card);
       border: 1px solid var(--border);
-      border-radius: 20px;
+      border-radius: var(--r-lg);
       box-shadow: var(--card-shadow);
-      padding: 16px;
-      transition: background-color .25s ease, border-color .25s ease;
+      padding: var(--sp-4);
+      transition: background-color var(--dur) ease, border-color var(--dur) ease;
     }
+
+    /* ── 버튼 공통 ──────────────────────────── */
+    .btn-primary,
+    .btn-subtle {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: var(--tap);
+      border-radius: var(--r-sm);
+      cursor: pointer;
+      -webkit-tap-highlight-color: transparent;
+      transition: border-color var(--dur-fast) ease, transform .12s ease, opacity var(--dur-fast) ease;
+    }
+    .btn-primary {
+      flex: 1 1 auto;
+      padding: 0 var(--sp-4);
+      border: 0;
+      background: var(--pill-bg);
+      color: var(--pill-fg);
+      font-size: var(--fs-14);
+      font-weight: 800;
+    }
+    .btn-primary:active { transform: scale(0.98); }
+    .btn-primary:disabled { opacity: 0.55; cursor: progress; }
+    .btn-subtle {
+      padding: 0 14px;
+      border: 1px solid var(--control-border);
+      background: var(--card);
+      color: var(--text);
+      font-size: var(--fs-13);
+      font-weight: 700;
+    }
+    .btn-subtle:hover { border-color: var(--text); }
+    .btn-subtle:active { transform: scale(0.98); }
+
+    /* ── 리뷰 ───────────────────────────────── */
     .rv-fold { margin: 0; }
     .rv-fold > summary {
       list-style: none;
@@ -350,58 +443,58 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 8px;
-      padding: 13px 14px;
-      border-radius: 14px;
+      gap: var(--sp-2);
+      padding: var(--sp-3) 14px;
+      border-radius: var(--r-md);
       border: 1px solid var(--border);
       background: var(--surface);
       color: var(--text);
-      font-size: 14px;
+      font-size: var(--fs-14);
       font-weight: 800;
       letter-spacing: -0.01em;
       -webkit-tap-highlight-color: transparent;
-      transition: background-color .25s ease, border-color .15s ease;
+      transition: background-color var(--dur) ease, border-color var(--dur-fast) ease;
     }
     .rv-fold > summary::-webkit-details-marker { display: none; }
     .rv-fold > summary::after {
       content: "▾";
-      font-size: 12px;
+      font-size: var(--fs-12);
       color: var(--text-tertiary);
       transition: transform .2s ease;
     }
     .rv-fold[open] > summary::after { transform: rotate(180deg); }
-    .rv-fold[open] > summary { background: var(--card); margin-bottom: 12px; }
+    .rv-fold[open] > summary { background: var(--card); margin-bottom: var(--sp-3); }
     .rv-fold[open] > summary:hover { border-color: var(--text); }
-    .rv-form { display: flex; flex-direction: column; gap: 10px; }
-    .rv-field { display: flex; flex-direction: column; gap: 5px; }
+    .rv-form { display: flex; flex-direction: column; gap: var(--sp-3); }
+    .rv-field { display: flex; flex-direction: column; gap: 6px; }
     .rv-label {
-      font-size: 11px;
+      font-size: var(--fs-11);
       font-weight: 800;
       letter-spacing: 0.04em;
       color: var(--text-tertiary);
     }
     .rv-stars { display: flex; align-items: center; flex-wrap: wrap; gap: 2px; }
     .rv-star {
-      width: 36px;
-      height: 36px;
+      width: var(--tap);
+      height: var(--tap);
       display: grid;
       place-items: center;
       padding: 0;
-      font-size: 23px;
+      font-size: var(--fs-22);
       line-height: 1;
       color: var(--text-tertiary);
       background: transparent;
       border: 0;
-      border-radius: 10px;
+      border-radius: var(--r-sm);
       cursor: pointer;
       -webkit-tap-highlight-color: transparent;
-      transition: color .15s ease, transform .12s ease;
+      transition: color var(--dur-fast) ease, transform .12s ease;
     }
     .rv-star.on { color: var(--text); }
     .rv-star:active { transform: scale(0.9); }
     .rv-stars-label {
       margin-left: 6px;
-      font-size: 12px;
+      font-size: var(--fs-12);
       font-weight: 700;
       color: var(--text-sub);
     }
@@ -410,15 +503,15 @@
     .rv-text {
       width: 100%;
       font: inherit;
-      font-size: 14px;
+      font-size: var(--fs-14);
       color: var(--text);
       background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 10px 12px;
-      min-height: 44px;
+      border: 1px solid var(--control-border);
+      border-radius: var(--r-sm);
+      padding: 10px var(--sp-3);
+      min-height: var(--tap);
       outline: none;
-      transition: border-color .15s ease, background-color .25s ease;
+      transition: border-color var(--dur-fast) ease, background-color var(--dur) ease;
     }
     .rv-input::placeholder,
     .rv-text::placeholder { color: var(--text-tertiary); opacity: 1; }
@@ -434,58 +527,25 @@
       background-repeat: no-repeat;
       background-position: right 12px center;
     }
-    .rv-text { min-height: 84px; resize: vertical; line-height: 1.5; }
-    .rv-row2 { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
-    .rv-count { margin: -4px 2px 0; text-align: right; font-size: 11px; font-weight: 600; color: var(--text-tertiary); }
-    .rv-error { margin: 0; font-size: 12px; font-weight: 700; color: var(--text); }
+    .rv-text { min-height: 88px; resize: vertical; line-height: 1.5; }
+    .rv-row2 { display: grid; grid-template-columns: 1fr 1fr; gap: var(--sp-2); }
+    .rv-count { margin: -4px 2px 0; text-align: right; font-size: var(--fs-11); font-weight: 600; color: var(--text-tertiary); }
+    .rv-error { margin: 0; font-size: var(--fs-12); font-weight: 700; color: var(--text); }
     .rv-error::before { content: "! "; }
     .rv-error[hidden] { display: none; }
-    .rv-actions { display: flex; gap: 8px; flex-wrap: wrap; }
-    .btn-primary {
-      flex: 1 1 auto;
-      min-height: 44px;
-      padding: 0 16px;
-      border-radius: 12px;
-      border: 0;
-      background: var(--pill-bg);
-      color: var(--pill-fg);
-      font-size: 14px;
-      font-weight: 800;
-      cursor: pointer;
-      -webkit-tap-highlight-color: transparent;
-      transition: transform .12s ease, opacity .15s ease;
-    }
-    .btn-primary:active { transform: scale(0.98); }
-    .btn-subtle {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      min-height: 40px;
-      padding: 0 14px;
-      border-radius: 12px;
-      border: 1px solid var(--border);
-      background: var(--card);
-      color: var(--text);
-      font-size: 12.5px;
-      font-weight: 700;
-      cursor: pointer;
-      -webkit-tap-highlight-color: transparent;
-      transition: border-color .15s ease, transform .12s ease;
-    }
-    .btn-subtle:hover { border-color: var(--text); }
-    .btn-subtle:active { transform: scale(0.98); }
+    .rv-actions { display: flex; gap: var(--sp-2); flex-wrap: wrap; }
     .rv-foot {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 8px 10px;
+      gap: var(--sp-2) 10px;
       flex-wrap: wrap;
-      margin-top: 12px;
+      margin-top: var(--sp-3);
     }
     .rv-note {
       margin: 0;
       flex: 1 1 150px;
-      font-size: 11.5px;
+      font-size: var(--fs-12);
       font-weight: 500;
       color: var(--text-tertiary);
       line-height: 1.5;
@@ -494,74 +554,81 @@
       display: flex;
       align-items: baseline;
       justify-content: space-between;
-      gap: 8px;
-      margin-top: 14px;
-      padding: 12px 2px 10px;
+      gap: var(--sp-2);
+      margin-top: var(--sp-4);
+      padding: var(--sp-3) 2px 10px;
       border-top: 1px solid var(--border);
     }
     .rv-avg { display: flex; align-items: baseline; gap: 6px; }
-    .rv-avg-score { font-size: 22px; font-weight: 800; letter-spacing: -0.02em; }
-    .rv-avg-stars { font-size: 13px; letter-spacing: 1px; color: var(--text); }
-    .rv-avg-count { font-size: 11.5px; font-weight: 600; color: var(--text-tertiary); }
-    .rv-list { display: flex; flex-direction: column; gap: 8px; }
-    .rv-item { background: var(--surface); border-radius: 14px; padding: 12px 13px; }
+    .rv-avg-score { font-size: var(--fs-22); font-weight: 800; letter-spacing: -0.02em; }
+    .rv-avg-stars { font-size: var(--fs-13); letter-spacing: 1px; color: var(--text); }
+    .rv-avg-count { font-size: var(--fs-12); font-weight: 600; color: var(--text-tertiary); }
+    .rv-list { display: flex; flex-direction: column; gap: var(--sp-2); }
+    .rv-item { background: var(--surface); border-radius: var(--r-md); padding: var(--sp-3); }
     .rv-item-top { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
-    .rv-item-stars { font-size: 13px; letter-spacing: 1px; color: var(--text); }
-    .rv-item-nick { font-size: 12.5px; font-weight: 800; }
+    .rv-item-stars { font-size: var(--fs-13); letter-spacing: 1px; color: var(--text); }
+    .rv-item-nick { font-size: var(--fs-13); font-weight: 800; overflow-wrap: anywhere; }
     .rv-item-tag {
-      font-size: 10px;
+      font-size: var(--fs-10);
       font-weight: 700;
       padding: 2px 7px;
-      border-radius: 999px;
+      border-radius: var(--r-pill);
       border: 1px solid var(--border);
       background: var(--card);
       color: var(--text-sub);
     }
-    .rv-item-meta { font-size: 11px; color: var(--text-tertiary); }
+    .rv-item-meta { font-size: var(--fs-11); color: var(--text-tertiary); }
     .rv-item-del {
-      margin-left: auto;
-      padding: 4px 6px;
-      font-size: 11px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-width: var(--tap);
+      min-height: var(--tap);
+      margin: -10px -6px -10px auto;
+      padding: 0 6px;
+      font-size: var(--fs-11);
       font-weight: 700;
       color: var(--text-tertiary);
       background: transparent;
       border: 0;
-      border-radius: 8px;
+      border-radius: var(--r-sm);
       cursor: pointer;
+      -webkit-tap-highlight-color: transparent;
     }
     .rv-item-del:hover { color: var(--text); }
+    .rv-item-del:disabled { opacity: 0.45; cursor: progress; }
     .rv-item-text {
       margin: 6px 0 0;
-      font-size: 13px;
+      font-size: var(--fs-13);
       line-height: 1.55;
       color: var(--text-sub);
       white-space: pre-wrap;
       overflow-wrap: anywhere;
     }
-    .rv-empty { margin: 0; padding: 4px 2px 2px; text-align: center; font-size: 12px; color: var(--text-tertiary); }
-    .rv-empty.rv-loading { padding: 12px 2px 6px; }
-    .rv-errstate { display: flex; flex-direction: column; align-items: center; gap: 8px; padding: 10px 2px 4px; }
-    .rv-retry { min-height: 36px; padding: 0 12px; font-size: 12px; }
+    .rv-empty { margin: 0; padding: var(--sp-1) 2px 2px; text-align: center; font-size: var(--fs-12); color: var(--text-tertiary); }
+    .rv-empty.rv-loading { padding: var(--sp-3) 2px 6px; }
+    .rv-errstate { display: flex; flex-direction: column; align-items: center; gap: var(--sp-2); padding: 10px 2px var(--sp-1); }
+    .rv-retry { padding: 0 var(--sp-3); font-size: var(--fs-12); }
     .rv-summary[hidden],
     .rv-error[hidden] { display: none; }
 
     /* ── 관리자 문의 ─────────────────────────── */
-    .contact-info { display: flex; flex-direction: column; gap: 4px; min-width: 0; }
-    .contact-mail { font-size: 16px; font-weight: 800; letter-spacing: -0.01em; overflow-wrap: anywhere; }
-    .contact-btns { display: grid; grid-template-columns: 1fr 1.3fr; gap: 8px; margin-top: 12px; }
+    .contact-info { display: flex; flex-direction: column; gap: var(--sp-1); min-width: 0; }
+    .contact-mail { font-size: var(--fs-16); font-weight: 800; letter-spacing: -0.01em; overflow-wrap: anywhere; }
+    .contact-btns { display: grid; grid-template-columns: 1fr 1.3fr; gap: var(--sp-2); margin-top: var(--sp-3); }
 
     /* ── 토스트 ─────────────────────────────── */
     .toast {
       position: fixed;
       left: 50%;
-      bottom: 24px;
+      bottom: calc(24px + env(safe-area-inset-bottom));
       transform: translate(-50%, 12px);
       background: var(--text);
       color: var(--bg);
-      font-size: 13px;
+      font-size: var(--fs-13);
       font-weight: 700;
-      padding: 10px 16px;
-      border-radius: 999px;
+      padding: 10px var(--sp-4);
+      border-radius: var(--r-pill);
       opacity: 0;
       pointer-events: none;
       transition: opacity .2s ease, transform .2s ease;
@@ -574,10 +641,10 @@
     /* ── 푸터 ───────────────────────────────── */
     .footer {
       margin-top: 30px;
-      padding-top: 16px;
+      padding-top: var(--sp-4);
       border-top: 1px solid var(--border);
       text-align: center;
-      font-size: 11.5px;
+      font-size: var(--fs-12);
       font-weight: 500;
       color: var(--text-tertiary);
       letter-spacing: 0.02em;
@@ -595,10 +662,22 @@
       .d3 { animation-delay: .15s; }
       .d4 { animation-delay: .20s; }
     }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+      }
+    }
+
+    /* ── 좁은 화면(≤359px) ───────────────────── */
+    @media (max-width: 359px) {
+      .rv-row2 { grid-template-columns: 1fr; }
+    }
 
     /* ── 데스크톱 ────────────────────────────── */
     @media (min-width: 768px) {
-      .wrap { padding-top: 28px; padding-bottom: 48px; }
+      .wrap { padding-top: 28px; padding-bottom: calc(48px + env(safe-area-inset-bottom)); }
       .hero { padding: 44px 0 36px; }
       .hero h1 { font-size: 38px; }
     }
@@ -693,13 +772,13 @@
             <summary>★ 리뷰 남기기</summary>
           <form class="rv-form" id="reviewForm" novalidate>
             <div class="rv-field">
-              <span class="rv-label">별점</span>
-              <div class="rv-stars" id="rvStars" role="radiogroup" aria-label="별점 (1~5점)">
-                <button type="button" class="rv-star" data-star="1" role="radio" aria-checked="false" aria-label="1점">☆</button>
-                <button type="button" class="rv-star" data-star="2" role="radio" aria-checked="false" aria-label="2점">☆</button>
-                <button type="button" class="rv-star" data-star="3" role="radio" aria-checked="false" aria-label="3점">☆</button>
-                <button type="button" class="rv-star" data-star="4" role="radio" aria-checked="false" aria-label="4점">☆</button>
-                <button type="button" class="rv-star" data-star="5" role="radio" aria-checked="false" aria-label="5점">☆</button>
+              <span class="rv-label" id="rvStarsLbl">별점</span>
+              <div class="rv-stars" id="rvStars" role="radiogroup" aria-labelledby="rvStarsLbl" aria-describedby="rvStarsLabel">
+                <button type="button" class="rv-star" data-star="1" role="radio" aria-checked="false" aria-label="1점" tabindex="0">☆</button>
+                <button type="button" class="rv-star" data-star="2" role="radio" aria-checked="false" aria-label="2점" tabindex="-1">☆</button>
+                <button type="button" class="rv-star" data-star="3" role="radio" aria-checked="false" aria-label="3점" tabindex="-1">☆</button>
+                <button type="button" class="rv-star" data-star="4" role="radio" aria-checked="false" aria-label="4점" tabindex="-1">☆</button>
+                <button type="button" class="rv-star" data-star="5" role="radio" aria-checked="false" aria-label="5점" tabindex="-1">☆</button>
                 <span class="rv-stars-label" id="rvStarsLabel">별점을 선택해 주세요</span>
               </div>
             </div>
@@ -721,7 +800,7 @@
 
             <div class="rv-field">
               <label class="rv-label" for="rvText">리뷰 내용</label>
-              <textarea class="rv-text" id="rvText" maxlength="300" placeholder="사용해 본 느낌을 자유롭게 남겨 주세요"></textarea>
+              <textarea class="rv-text" id="rvText" maxlength="300" placeholder="사용해 본 느낌을 자유롭게 남겨 주세요" aria-describedby="rvCount"></textarea>
               <p class="rv-count"><span id="rvCount">0</span> / 300</p>
             </div>
 
@@ -771,7 +850,7 @@
     <footer class="footer">© <span id="year">2026</span> 최용호 · choiyongho.kr</footer>
   </div>
 
-  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <div class="toast" id="toast" role="status" aria-live="polite" aria-atomic="true"></div>
 
   <script>
     (function () {
@@ -942,6 +1021,25 @@
         e.userMessage = msg;
         return e;
       }
+      var FETCH_TIMEOUT_MS = 9000;
+      function fetchWithTimeout(url, opts, ms) {
+        opts = opts || {};
+        var ctrl = (typeof AbortController === 'function') ? new AbortController() : null;
+        var timer = null;
+        if (ctrl) {
+          opts.signal = ctrl.signal;
+          timer = setTimeout(function () { try { ctrl.abort(); } catch (e) {} }, ms || FETCH_TIMEOUT_MS);
+        }
+        function clear() { if (timer) { clearTimeout(timer); timer = null; } }
+        return fetch(url, opts).then(function (res) {
+          clear();
+          return res;
+        }, function (err) {
+          clear();
+          if (err && err.name === 'AbortError') throw apiError('응답이 없어요. 연결을 확인하고 다시 시도해 주세요.');
+          throw apiError('연결이 불안정해요. 잠시 후 다시 시도해 주세요.');
+        });
+      }
       function readJsonSafe(res) {
         return res.json().catch(function () { return {}; }).then(function (data) { return { res: res, data: data || {} }; });
       }
@@ -951,12 +1049,14 @@
         if (!list) return;
         if (reviewMode === 'loading') {
           if (summary) summary.hidden = true;
+          list.setAttribute('aria-busy', 'true');
           list.innerHTML = '<p class="rv-empty rv-loading" role="status">리뷰를 불러오는 중…</p>';
           return;
         }
+        list.removeAttribute('aria-busy');
         if (reviewMode === 'error') {
           if (summary) summary.hidden = true;
-          list.innerHTML = '<div class="rv-empty rv-errstate" role="alert"><span>리뷰를 불러오지 못했어요.</span>' +
+          list.innerHTML = '<div class="rv-empty rv-errstate" role="alert"><span>리뷰를 불러오지 못했어요. 연결을 확인해 주세요.</span>' +
             '<button type="button" class="btn-subtle rv-retry" data-rv-retry aria-label="리뷰 다시 불러오기">다시 시도</button></div>';
           return;
         }
@@ -996,10 +1096,10 @@
       function loadSharedReviews(opts) {
         opts = opts || {};
         if (reviewMode === 'loading' && !opts.silent) renderReviews();
-        return fetch('/api/reviews', { headers: { 'Accept': 'application/json' }, cache: 'no-store' })
+        return fetchWithTimeout('/api/reviews', { headers: { 'Accept': 'application/json' }, cache: 'no-store' })
           .then(function (res) {
-            if (!res.ok) throw apiError('리뷰를 불러오지 못했어요.');
-            return res.json();
+            if (!res.ok) throw apiError(res.status === 429 ? '요청이 많아요. 잠시 후 다시 시도해 주세요.' : '리뷰를 불러오지 못했어요.');
+            return res.json().catch(function () { throw apiError('리뷰를 불러오지 못했어요.'); });
           })
           .then(function (data) {
             if (data && data.mode === 'shared' && Array.isArray(data.reviews)) {
@@ -1027,6 +1127,7 @@
           btn.classList.toggle('on', on);
           btn.textContent = on ? '★' : '☆';
           btn.setAttribute('aria-checked', String(i + 1 === selectedRating));
+          btn.setAttribute('tabindex', (selectedRating ? (i + 1 === selectedRating) : i === 0) ? '0' : '-1');
         });
         var label = document.getElementById('rvStarsLabel');
         if (label) label.textContent = selectedRating ? ('별점 ' + selectedRating + '점') : '별점을 선택해 주세요';
@@ -1098,12 +1199,29 @@
           if (!btn) return;
           setRating(Number(btn.getAttribute('data-star')));
         });
+        /* radiogroup 키보드: 방향키·Home·End 로 별점 선택 이동 */
+        starWrap.addEventListener('keydown', function (e) {
+          var stars = Array.prototype.slice.call(starWrap.querySelectorAll('.rv-star'));
+          var idx = stars.indexOf(document.activeElement);
+          if (idx < 0) return;
+          var step = (e.key === 'ArrowRight' || e.key === 'ArrowUp') ? 1
+            : (e.key === 'ArrowLeft' || e.key === 'ArrowDown') ? -1 : 0;
+          var next = -1;
+          if (step) next = (idx + step + stars.length) % stars.length;
+          else if (e.key === 'Home') next = 0;
+          else if (e.key === 'End') next = stars.length - 1;
+          else return;
+          e.preventDefault();
+          setRating(Number(stars[next].getAttribute('data-star')));
+          var focused = starWrap.querySelectorAll('.rv-star')[next];
+          if (focused) focused.focus();
+        });
       }
 
       var nickEl = document.getElementById('rvNick');
-      if (nickEl) nickEl.addEventListener('input', updateReviewMailto);
+      if (nickEl) nickEl.addEventListener('input', function () { hideReviewError(); updateReviewMailto(); });
       var projEl = document.getElementById('rvProject');
-      if (projEl) projEl.addEventListener('change', updateReviewMailto);
+      if (projEl) projEl.addEventListener('change', function () { hideReviewError(); updateReviewMailto(); });
       var textEl = document.getElementById('rvText');
       if (textEl) {
         textEl.addEventListener('input', function () {
@@ -1135,6 +1253,10 @@
       function showReviewError(msg) {
         var errEl = document.getElementById('rvError');
         if (errEl) { errEl.textContent = msg; errEl.hidden = false; }
+      }
+      function hideReviewError() {
+        var errEl = document.getElementById('rvError');
+        if (errEl) errEl.hidden = true;
       }
 
       var form = document.getElementById('reviewForm');
@@ -1176,11 +1298,11 @@
           }
 
           setSubmitBusy(true);
-          fetch('/api/reviews', {
+          fetchWithTimeout('/api/reviews', {
             method: 'POST',
             headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
             body: JSON.stringify({ rating: selectedRating, text: text, nickname: nick, project: project })
-          })
+          }, 12000)
             .then(readJsonSafe)
             .then(function (out) {
               if (!out.res.ok) {
@@ -1197,6 +1319,7 @@
               renderReviews();
               resetReviewForm();
               showToast('리뷰가 남겨졌어요');
+              loadSharedReviews({ silent: true });
             })
             .catch(function (err) {
               showReviewError((err && err.userMessage) || '리뷰를 저장하지 못했어요. 잠시 후 다시 시도해 주세요.');
@@ -1230,10 +1353,10 @@
           var token = getToken(id);
           if (!token) return; // 내가 남긴 리뷰(이 브라우저에 토큰이 있는 리뷰)만 삭제 가능
           del.disabled = true;
-          fetch('/api/reviews?id=' + encodeURIComponent(id), {
+          fetchWithTimeout('/api/reviews?id=' + encodeURIComponent(id), {
             method: 'DELETE',
             headers: { 'X-Delete-Token': token }
-          })
+          }, 12000)
             .then(readJsonSafe)
             .then(function (out) {
               if (!out.res.ok && out.res.status !== 404) {
@@ -1260,6 +1383,13 @@
       }
       document.addEventListener('visibilitychange', function () {
         if (!document.hidden && reviewMode !== 'loading' && reviewMode !== 'local') loadSharedReviews({ silent: true });
+      });
+      window.addEventListener('online', function () {
+        if (reviewMode === 'error') {
+          reviewMode = 'loading';
+          renderReviews();
+          loadSharedReviews();
+        }
       });
 
       var copyBtn = document.getElementById('copyEmail');

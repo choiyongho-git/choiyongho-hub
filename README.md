@@ -20,8 +20,9 @@
 | 파일 | 역할 |
 |---|---|
 | `index.html` | 허브 전체 (스타일·스크립트·카드 마크업 모두 포함) |
-| `icon.svg` | 파비콘 / 애플 터치 아이콘 (블랙 바탕 흰색 CYH 모노그램) |
-| `og.png` | SNS·인스타 링크 미리보기 이미지 (1200×630) |
+| `icon.svg` | 파비콘 (블랙 바탕 흰색 CYH 모노그램) |
+| `apple-touch-icon.png` | iOS 홈 화면 추가용 터치 아이콘 (180×180, `icon.svg`와 동일 디자인) |
+| `og.png` | SNS·인스타 링크 미리보기 이미지 (1200×630, 히어로 `최용호` + LIVE 카드 2개) |
 | `robots.txt` / `sitemap.xml` | 검색엔진용 (canonical `https://choiyongho.kr/`) |
 | `vercel.json` | 캐시 헤더 등 Vercel 정적 설정 |
 | `tests/verify.py` | Playwright 라이브 검증 스크립트 (390×844 · 1280×800, 콘솔 에러·가로 넘침·테마 토글·모노크롬·리뷰/관리자 문의) |
@@ -34,11 +35,13 @@
 <a class="card fade-up d4" data-link="myapp"
    href="https://myapp.example.com" target="_blank" rel="noopener noreferrer"
    aria-label="서비스 이름 — 새 창에서 열기">
-  <div class="icon-box" aria-hidden="true">🚀</div>
+  <div class="icon-box" aria-hidden="true">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v18M3 12h18" /></svg>
+  </div>
   <div class="card-body">
     <div class="card-head">
       <span class="card-title">서비스 이름</span>
-      <span class="pill pill--live">운영 중</span>
+      <span class="pill pill--live">LIVE</span>
     </div>
     <p class="card-sub">한 줄로 끝나는 설명</p>
   </div>
