@@ -178,7 +178,7 @@
     }
     html[data-theme="dark"] { color-scheme: dark; }
 
-    html, body { margin: 0; padding: 0; }
+    html, body { margin: 0; padding: 0; overflow-x: clip; overscroll-behavior-x: none; }
 
     body {
       min-height: 100vh;
@@ -680,6 +680,16 @@
       .wrap { padding-top: 28px; padding-bottom: calc(48px + env(safe-area-inset-bottom)); }
       .hero { padding: 44px 0 36px; }
       .hero h1 { font-size: 38px; }
+    }
+
+    /* ── iOS Safari 포커스 자동 확대·가로 밀림 방지 (모바일 전용, 데스크톱 글자 크기 유지) ── */
+    @media (max-width: 768px) {
+      input:not([type=checkbox]):not([type=radio]):not([type=hidden]),
+      select,
+      textarea { font-size: 16px !important; }
+      .rv-input,
+      .rv-select,
+      .rv-text { min-height: var(--tap); }
     }
   </style>
 </head>
