@@ -11,7 +11,8 @@
 
 ## 하단 리뷰 · 관리자 문의
 
-- **Review** (기본 접힘 `★ 리뷰 남기기`): 별점(1~5)·닉네임(선택, 기본 `익명`)·프로젝트 선택·300자 리뷰를 `localStorage['choiyongho-reviews-v1']` 에 저장하고 평균·개수·최신순 목록(본인 리뷰 삭제 가능)을 보여 줍니다. 서버 DB가 없어 `작성한 리뷰는 현재 이 브라우저에 저장돼요` 안내와 함께 `메일로 관리자께 보내기`(`mailto:cyh050404@naver.com`, 제목 `[choiyongho.kr 리뷰]`)를 제공합니다.
+- **Review** (기본 접힘 `★ 리뷰 남기기`): 별점(1~5)·닉네임(선택, 기본 `익명`)·프로젝트 선택·300자 리뷰를 **공용 DB(Upstash Redis, `api/reviews.js`)** 에 저장해 모든 방문자가 실시간으로 함께 봅니다. `GET/POST/DELETE /api/reviews` (키 `reviews:hub`, 최신 200개), `GET` 은 `{ id, rating, nickname, project, text, createdAt }` 만 내려줍니다(deleteToken·ipHash 비노출). 내가 남긴 리뷰의 deleteToken 은 `localStorage['choiyongho-review-tokens-v1']` 에만 저장해 삭제 버튼이 내 리뷰에만 보입니다. 안내 `작성한 리뷰는 모든 방문자에게 함께 보여요` + `메일로 관리자께 보내기`(`mailto:cyh050404@naver.com`, 제목 `[choiyongho.kr 리뷰]`). 서버 env가 없을 때(`mode:'local'`)만 `localStorage['choiyongho-reviews-v1']` 로 폴백합니다.
+- **리뷰 API env** (Vercel Upstash 연동이 자동 주입): `KV_REST_API_URL`, `KV_REST_API_TOKEN` / 선택 알림 훅: `NOTIFY_WEBHOOK_URL`(새 리뷰 JSON POST) 또는 `RESEND_API_KEY`(`NOTIFY_TO_EMAIL`, 기본 `cyh050404@naver.com`).
 - **Contact**: `cyh050404@naver.com` 표시 + `복사`(클립보드·`복사됨` 토스트) + `메일 보내기`(`mailto:`).
 
 ## 파일 구성

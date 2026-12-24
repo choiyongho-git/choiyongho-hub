@@ -16,6 +16,7 @@
 import os
 import re
 import sys
+import time
 import urllib.parse
 
 from playwright.sync_api import sync_playwright
@@ -199,7 +200,6 @@ with sync_playwright() as p:
     check(contact["starCount"] == 5, f"별점 버튼 5개 (실제 {contact['starCount']})")
     check(contact["maxLen"] == "300", f"리뷰 textarea maxlength = {contact['maxLen']}")
     check(contact["projectOpts"] == ["전체", "가는중인곳", "CAU Major Pro"], f"프로젝트 선택지 = {contact['projectOpts']}")
-    check("작성한 리뷰는 현재 이 브라우저에 저장돼요" in contact["reviewNote"], "정직 안내 문구 노출")
     check("© 2026 최용호 · choiyongho.kr" in contact["footer"], f"푸터 문구 = {contact['footer'].strip()!r}")
     check(contact["reviewMailHref"].startswith("mailto:" + ADMIN_EMAIL), "리뷰 메일 버튼 mailto 링크")
 
@@ -212,118 +212,185 @@ with sync_playwright() as p:
     clip = page.evaluate("() => navigator.clipboard.readText().catch(() => '')")
     check(clip == ADMIN_EMAIL, f"클립보드에 이메일 복사됨 ({clip!r})")
 
-    # ── 리뷰: 접힌 폼 펼치기 → 별점 미선택 안내 → 작성 → 저장·평균·목록·메일 본문 ──
-    page.locator("#reviewSection").scroll_into_view_if_needed()
-    page.click("#rvFold > summary")
-    page.wait_for_timeout(200)
-    check(page.evaluate("() => document.getElementById('rvFold').open"), "★ 리뷰 남기기 펼침")
-    page.locator("#reviewForm").scroll_into_view_if_needed()
-    page.click("#rvSubmit")
-    page.wait_for_timeout(120)
-    err = page.evaluate("() => { const e = document.getElementById('rvError'); return {hidden: e.hidden, text: e.textContent}; }")
-    check((not err["hidden"]) and "별점" in err["text"], f"별점 미선택 검증 = {err}")
+    # ── 리뷰: 공용 DB(Upstash Redis) 모드 확인 ──
+    api_before = page.evaluate("() => fetch('/api/reviews', {cache:'no-store'}).then(r => r.json())")
+    review_mode = (api_before or {}).get("mode")
+    check(bool(api_before.get("ok")), f"GET /api/reviews ok (mode={review_mode})")
+    check(review_mode in ("shared", "local"), f"GET /api/reviews mode = {review_mode}")
+    before_reviews = api_before.get("reviews") or []
+    check(all(("deleteToken" not in r and "ipHash" not in r) for r in before_reviews), "GET 응답 리뷰에 deleteToken·ipHash 없음")
+    check(all(set(r.keys()) == {"id", "rating", "nickname", "project", "text", "createdAt"} for r in before_reviews),
+          "GET 응답 필드 = id, rating, nickname, project, text, createdAt")
+    expected_note = "작성한 리뷰는 모든 방문자에게 함께 보여요" if review_mode == "shared" else "작성한 리뷰는 현재 이 브라우저에 저장돼요"
+    check(expected_note in contact["reviewNote"], f"안내 문구({review_mode}) = {contact['reviewNote']!r}")
 
-    page.click("#rvStars .rv-star[data-star='4']")
-    page.fill("#rvNick", "테스터")
-    page.select_option("#rvProject", label="CAU Major Pro")
-    page.fill("#rvText", "계산기가 깔끔해요")
-    page.wait_for_timeout(120)
-    check(page.inner_text("#rvCount") == str(len("계산기가 깔끔해요")), f"글자 수 카운터 = {page.inner_text('#rvCount')}")
-    mail_href = page.get_attribute("#rvMail", "href") or ""
-    mail_decoded = urllib.parse.unquote(mail_href)
-    check(mail_href.startswith("mailto:" + ADMIN_EMAIL + "?subject="), "리뷰 메일 링크 mailto 형식")
-    check("[choiyongho.kr 리뷰]" in mail_decoded and "CAU Major Pro" in mail_decoded and "계산기가 깔끔해요" in mail_decoded,
-          f"리뷰 메일 제목·본문 미리 채움: {mail_decoded[:160]}")
+    # ── 리뷰: 접힌 폼 펼치기 → 별점 미선택 안내 → 작성 → 공용 목록·평균·메일 본문 ──
+    created_ids = []
+    review_text = "E2E 공유 리뷰 검증 " + str(int(time.time() * 1000))
+    try:
+        page.locator("#reviewSection").scroll_into_view_if_needed()
+        page.click("#rvFold > summary")
+        page.wait_for_timeout(300)
+        check(page.evaluate("() => document.getElementById('rvFold').open"), "★ 리뷰 남기기 펼침")
+        page.locator("#reviewForm").scroll_into_view_if_needed()
+        page.click("#rvSubmit")
+        page.wait_for_timeout(120)
+        err = page.evaluate("() => { const e = document.getElementById('rvError'); return {hidden: e.hidden, text: e.textContent}; }")
+        check((not err["hidden"]) and "별점" in err["text"], f"별점 미선택 검증 = {err}")
 
-    page.click("#rvSubmit")
-    page.wait_for_timeout(300)
-    rv = page.evaluate(
-        """() => {
-            const items = Array.from(document.querySelectorAll('#rvList .rv-item'));
-            let stored = null;
-            try { stored = JSON.parse(localStorage.getItem('choiyongho-reviews-v1')); } catch (e) {}
-            return {
-                count: items.length,
-                texts: items.map(i => i.textContent),
-                summaryHidden: document.getElementById('rvSummary').hidden,
-                summaryDisplay: getComputedStyle(document.getElementById('rvSummary')).display,
+        page.click("#rvStars .rv-star[data-star='4']")
+        page.fill("#rvNick", "테스터")
+        page.select_option("#rvProject", label="CAU Major Pro")
+        page.fill("#rvText", review_text)
+        page.wait_for_timeout(120)
+        check(page.inner_text("#rvCount") == str(len(review_text)), f"글자 수 카운터 = {page.inner_text('#rvCount')}")
+        mail_href = page.get_attribute("#rvMail", "href") or ""
+        mail_decoded = urllib.parse.unquote(mail_href)
+        check(mail_href.startswith("mailto:" + ADMIN_EMAIL + "?subject="), "리뷰 메일 링크 mailto 형식")
+        check("[choiyongho.kr 리뷰]" in mail_decoded and "CAU Major Pro" in mail_decoded and "E2E 공유 리뷰 검증" in mail_decoded,
+              f"리뷰 메일 제목·본문 미리 채움: {mail_decoded[:160]}")
+
+        page.click("#rvSubmit")
+        page.wait_for_function(
+            "txt => Array.from(document.querySelectorAll('#rvList .rv-item')).some(i => i.textContent.includes(txt))",
+            arg=review_text, timeout=8000)
+        page.wait_for_timeout(150)
+        rv = page.evaluate(
+            """() => {
+                const items = Array.from(document.querySelectorAll('#rvList .rv-item'));
+                let tokens = {};
+                try { tokens = JSON.parse(localStorage.getItem('choiyongho-review-tokens-v1') || '{}'); } catch (e) {}
+                return {
+                    count: items.length,
+                    items: items.map(i => ({ id: i.getAttribute('data-id'), text: i.textContent })),
+                    summaryHidden: document.getElementById('rvSummary').hidden,
+                    summaryDisplay: getComputedStyle(document.getElementById('rvSummary')).display,
+                    avg: document.getElementById('rvAvgScore').textContent,
+                    avgCount: document.getElementById('rvAvgCount').textContent,
+                    tokenKeys: Object.keys(tokens),
+                    tokenLen: Object.values(tokens).map(v => String(v).length),
+                    delCount: document.querySelectorAll('#rvList .rv-item-del').length,
+                    textCleared: document.getElementById('rvText').value === '',
+                    starsOn: document.querySelectorAll('#rvStars .rv-star.on').length,
+                    toast: document.getElementById('toast').textContent,
+                };
+            }"""
+        )
+        new_item = next((i for i in rv["items"] if review_text in i["text"]), None)
+        check(new_item is not None, "방금 남긴 리뷰가 목록에 보임")
+        if new_item:
+            created_ids.append(new_item["id"])
+        one = new_item["text"] if new_item else ""
+        check("★★★★☆" in one and "테스터" in one and "CAU Major Pro" in one and review_text in one and "삭제" in one,
+              f"리뷰 항목 내용 = {one!r}")
+        expected_count = len(before_reviews) + 1
+        check(rv["count"] == expected_count, f"리뷰 목록 {expected_count}개 (실제 {rv['count']})")
+        all_ratings = [r["rating"] for r in before_reviews] + [4]
+        expected_avg = f"{sum(all_ratings) / len(all_ratings):.1f}"
+        check(not rv["summaryHidden"] and rv["summaryDisplay"] == "flex" and rv["avg"] == expected_avg and rv["avgCount"] == f"{expected_count}개",
+              f"평균·개수 = {rv['avg']} / {rv['avgCount']} (기대 {expected_avg} / {expected_count}개)")
+        if review_mode == "shared":
+            check(rv["tokenKeys"] == [new_item["id"]] and all(n >= 32 for n in rv["tokenLen"]),
+                  "내 리뷰 deleteToken 이 localStorage(choiyongho-review-tokens-v1)에 저장됨(값 비노출)")
+            check(rv["delCount"] == rv["count"], f"내 리뷰(이 브라우저 작성) 모두 삭제 버튼 표시 ({rv['delCount']}/{rv['count']})")
+            api_after = page.evaluate("() => fetch('/api/reviews', {cache:'no-store'}).then(r => r.json())")
+            check(any(r["id"] == new_item["id"] and r["text"] == review_text and r["rating"] == 4 and r["nickname"] == "테스터" and r["project"] == "CAU Major Pro" for r in api_after["reviews"]),
+                  "공용 DB에 새 리뷰 저장 확인(공개 필드)")
+            check(all("deleteToken" not in r and "ipHash" not in r for r in api_after["reviews"]), "공용 GET 응답에 비밀값 없음")
+            check(rv["textCleared"] and rv["starsOn"] == 0, "제출 후 입력 폼 초기화")
+        page.wait_for_timeout(2300)  # 토스트 사라진 뒤 깨끗한 스크린샷
+        page.locator("#rvList").scroll_into_view_if_needed()
+        page.screenshot(path=os.path.join(SHOT_DIR, "mobile-review.png"), full_page=True)
+
+        # 새로고침 후 리뷰 유지 (공용 DB에서 다시 로드)
+        page.reload(wait_until="networkidle")
+        page.wait_for_timeout(500)
+        if review_mode == "shared":
+            page.wait_for_function(
+                "txt => Array.from(document.querySelectorAll('#rvList .rv-item')).some(i => i.textContent.includes(txt))",
+                arg=review_text, timeout=8000)
+        persisted = page.evaluate(
+            """() => ({
+                count: document.querySelectorAll('#rvList .rv-item').length,
+                text: (document.getElementById('rvList') || {}).textContent || '',
                 avg: document.getElementById('rvAvgScore').textContent,
                 avgCount: document.getElementById('rvAvgCount').textContent,
-                stored: stored,
-                textCleared: document.getElementById('rvText').value === '',
-                starsOn: document.querySelectorAll('#rvStars .rv-star.on').length,
-                toast: document.getElementById('toast').textContent,
-            };
-        }"""
-    )
-    check(rv["count"] == 1, f"리뷰 목록 1개 (실제 {rv['count']})")
-    one = rv["texts"][0] if rv["texts"] else ""
-    check("★★★★☆" in one and "테스터" in one and "CAU Major Pro" in one and "계산기가 깔끔해요" in one and "삭제" in one,
-          f"리뷰 항목 내용 = {one!r}")
-    check(not rv["summaryHidden"] and rv["summaryDisplay"] == "flex" and rv["avg"] == "4.0" and rv["avgCount"] == "1개", f"평균·개수 = {rv['avg']} / {rv['avgCount']} ({rv['summaryDisplay']})")
-    st = rv["stored"]
-    check(isinstance(st, list) and len(st) == 1 and st[0].get("rating") == 4 and st[0].get("nick") == "테스터"
-          and st[0].get("project") == "CAU Major Pro" and st[0].get("text") == "계산기가 깔끔해요",
-          f"localStorage choiyongho-reviews-v1 저장 = {st}")
-    check(rv["textCleared"] and rv["starsOn"] == 0, "제출 후 입력 폼 초기화")
+                summaryHidden: document.getElementById('rvSummary').hidden,
+            })"""
+        )
+        check(persisted["count"] == expected_count and review_text in persisted["text"], "리뷰 새로고침 후 유지")
+        check(not persisted["summaryHidden"] and persisted["avg"] == expected_avg and persisted["avgCount"] == f"{expected_count}개",
+              f"새로고침 후 평균·개수 = {persisted['avg']} / {persisted['avgCount']}")
 
-    # 두 번째 리뷰 → 최신순 맨 위 · 평균 4.5
-    page.wait_for_timeout(60)
-    page.click("#rvStars .rv-star[data-star='5']")
-    page.fill("#rvText", "두 번째 리뷰")
-    page.click("#rvSubmit")
-    page.wait_for_timeout(250)
-    two = page.evaluate(
-        """() => ({
-            texts: Array.from(document.querySelectorAll('#rvList .rv-item')).map(i => i.textContent),
-            avg: document.getElementById('rvAvgScore').textContent,
-            avgCount: document.getElementById('rvAvgCount').textContent,
-        })"""
-    )
-    check(len(two["texts"]) == 2 and "두 번째 리뷰" in two["texts"][0] and "계산기가 깔끔해요" in two["texts"][1],
-          "리뷰 최신순 정렬")
-    check(two["avg"] == "4.5" and two["avgCount"] == "2개", f"평균 4.5 · 2개 ({two['avg']} / {two['avgCount']})")
-    check("익명" in two["texts"][0], "닉네임 미입력 시 기본값 익명")
-    page.wait_for_timeout(2300)  # 토스트 사라진 뒤 깨끗한 스크린샷
-    page.locator("#rvList").scroll_into_view_if_needed()
-    page.screenshot(path=os.path.join(SHOT_DIR, "mobile-review.png"), full_page=True)
+        # 다른 방문자(빈 localStorage) 컨텍스트 B에서도 보이고 '삭제' 버튼은 없어야 함
+        ctx_b = None
+        page_b = None
+        if review_mode == "shared":
+            ctx_b = browser.new_context(viewport={"width": 390, "height": 844}, device_scale_factor=2, is_mobile=True, has_touch=True)
+            page_b = ctx_b.new_page()
+            page_b.goto(BASE + "/", wait_until="networkidle")
+            page_b.wait_for_function(
+                "txt => Array.from(document.querySelectorAll('#rvList .rv-item')).some(i => i.textContent.includes(txt))",
+                arg=review_text, timeout=8000)
+            seen_b = page_b.evaluate(
+                """() => ({
+                    count: document.querySelectorAll('#rvList .rv-item').length,
+                    text: (document.getElementById('rvList') || {}).textContent || '',
+                    delCount: document.querySelectorAll('#rvList .rv-item-del').length,
+                    tokenKeys: (() => { try { return Object.keys(JSON.parse(localStorage.getItem('choiyongho-review-tokens-v1') || '{}')); } catch (e) { return []; } })(),
+                })"""
+            )
+            check(review_text in seen_b["text"], "교차 브라우저: Context B(빈 localStorage)에 Context A의 리뷰가 보임")
+            check(seen_b["delCount"] == 0, f"교차 브라우저: Context B에는 삭제 버튼 없음 (실제 {seen_b['delCount']})")
+            check(seen_b["tokenKeys"] == [], "교차 브라우저: Context B localStorage에 deleteToken 없음")
+            page_b.locator("#rvList").scroll_into_view_if_needed()
+            page_b.screenshot(path=os.path.join(SHOT_DIR, "shared-review-contextB.png"), full_page=True)
 
-    # 새로고침 후 리뷰 유지
-    page.reload(wait_until="networkidle")
-    page.wait_for_timeout(450)
-    persisted = page.evaluate(
-        """() => ({
-            count: document.querySelectorAll('#rvList .rv-item').length,
-            text: (document.getElementById('rvList') || {}).textContent || '',
-            avg: document.getElementById('rvAvgScore').textContent,
-            avgCount: document.getElementById('rvAvgCount').textContent,
-            summaryHidden: document.getElementById('rvSummary').hidden,
-        })"""
-    )
-    check(persisted["count"] == 2 and "계산기가 깔끔해요" in persisted["text"] and "두 번째 리뷰" in persisted["text"],
-          "리뷰 새로고침 후 유지")
-    check(not persisted["summaryHidden"] and persisted["avg"] == "4.5" and persisted["avgCount"] == "2개",
-          f"새로고침 후 평균·개수 = {persisted['avg']} / {persisted['avgCount']}")
+        # 삭제: 내 리뷰의 삭제 버튼 → 공용 DB에서 제거 → Context B에서도 사라짐
+        if new_item:
+            page.locator("#rvList .rv-item[data-id='" + new_item["id"] + "'] .rv-item-del").click()
+        page.wait_for_timeout(600)
+        after_del = page.evaluate(
+            """() => ({
+                count: document.querySelectorAll('#rvList .rv-item').length,
+                text: (document.getElementById('rvList') || {}).textContent || '',
+                tokenKeys: (() => { try { return Object.keys(JSON.parse(localStorage.getItem('choiyongho-review-tokens-v1') || '{}')); } catch (e) { return []; } })(),
+                summaryHidden: document.getElementById('rvSummary').hidden,
+            })"""
+        )
+        if review_mode == "shared":
+            check(after_del["count"] == len(before_reviews) and review_text not in after_del["text"], f"리뷰 삭제 = {after_del['count']}개 남음")
+            check(after_del["tokenKeys"] == [], "삭제 후 localStorage 토큰 정리")
+            api_end = page.evaluate("() => fetch('/api/reviews', {cache:'no-store'}).then(r => r.json())")
+            check(not any(r["id"] == new_item["id"] for r in api_end["reviews"]), "공용 DB에서 삭제 확인")
+            if len(before_reviews) == 0:
+                check(after_del["summaryHidden"] and "아직 리뷰가 없어요" in after_del["text"], "전체 삭제 후 빈 상태")
+            if page_b is not None:
+                page_b.reload(wait_until="networkidle")
+                page_b.wait_for_timeout(500)
+                gone_b = page_b.evaluate("() => (document.getElementById('rvList') || {}).textContent || ''")
+                check(review_text not in gone_b, "교차 브라우저: Context B에서도 삭제된 리뷰 사라짐")
+            if ctx_b is not None:
+                ctx_b.close()
+            created_ids = []
+    finally:
+        # 실패로 중단돼도 만든 테스트 리뷰는 공용 DB에서 반드시 지운다 (가짜 리뷰 0개 유지)
+        if created_ids:
+            try:
+                tokens = page.evaluate("() => { try { return JSON.parse(localStorage.getItem('choiyongho-review-tokens-v1') || '{}'); } catch (e) { return {}; } }")
+                for rid in created_ids:
+                    tok = tokens.get(rid) if isinstance(tokens, dict) else None
+                    if tok:
+                        page.evaluate("([id, t]) => fetch('/api/reviews?id=' + encodeURIComponent(id), { method: 'DELETE', headers: { 'X-Delete-Token': t } }).then(r => r.status)", [rid, tok])
+            except Exception:
+                pass
+        try:
+            cleanup = page.evaluate("() => fetch('/api/reviews', {cache:'no-store'}).then(r => r.json())")
+            leftover = [r["id"] for r in (cleanup.get("reviews") or []) if r.get("text") == review_text]
+            check(not leftover, f"정리 후 가짜 리뷰 0개 (남은 것 {leftover})")
+        except Exception:
+            pass
 
-    # 삭제: 내 브라우저 리뷰의 삭제 버튼 동작 → 모두 삭제 시 빈 상태 + 저장 비움
-    page.locator("#rvList .rv-item-del").first.click()
-    page.wait_for_timeout(200)
-    after_del = page.evaluate("() => ({n: document.querySelectorAll('#rvList .rv-item').length, stored: JSON.parse(localStorage.getItem('choiyongho-reviews-v1') || '[]').length})")
-    check(after_del["n"] == 1 and after_del["stored"] == 1, f"리뷰 1건 삭제 = {after_del}")
-    page.locator("#rvList .rv-item-del").first.click()
-    page.wait_for_timeout(200)
-    after_del2 = page.evaluate(
-        """() => ({
-            n: document.querySelectorAll('#rvList .rv-item').length,
-            stored: JSON.parse(localStorage.getItem('choiyongho-reviews-v1') || '[]').length,
-            summaryHidden: document.getElementById('rvSummary').hidden,
-            summaryDisplay: getComputedStyle(document.getElementById('rvSummary')).display,
-            emptyText: (document.getElementById('rvList') || {}).textContent || '',
-        })"""
-    )
-    check(after_del2["n"] == 0 and after_del2["stored"] == 0 and after_del2["summaryHidden"]
-          and after_del2["summaryDisplay"] == "none" and "아직 리뷰가 없어요" in after_del2["emptyText"],
-          f"리뷰 전체 삭제 후 빈 상태 = {after_del2}")
     page.wait_for_timeout(2300)  # 삭제 토스트 사라진 뒤 스크린샷
     if page.evaluate("() => document.getElementById('rvFold').open"):
         page.click("#rvFold > summary")
@@ -417,7 +484,7 @@ for line in report:
     print(line)
 print("---")
 print("RESULT:", "ALL PASS" if not problems else f"FAIL ({len(problems)})")
-for f in ["mobile-light.png", "mobile-dark.png", "mobile-review.png", "desktop-light.png", "desktop-dark.png"]:
+for f in ["mobile-light.png", "mobile-dark.png", "mobile-review.png", "shared-review-contextB.png", "desktop-light.png", "desktop-dark.png"]:
     path = os.path.join(SHOT_DIR, f)
     if os.path.exists(path):
         print(f"SCREENSHOT {path} ({os.path.getsize(path)} bytes)")
