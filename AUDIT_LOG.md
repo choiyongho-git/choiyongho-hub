@@ -1,6 +1,7 @@
 # AUDIT_LOG — choiyongho.kr 6단계 전수 감사 · 추가 단계(UI 단순화) · 자동 수정
 
 > 작업 브랜치: `nightly-audit` (origin/nightly-audit에 푸시) → 모든 검증 통과 후 `main`에 머지·배포
+> 라이브 배포 커밋: `main` `aa628f8` (`nightly-audit` `a156890` → `aa628f8`) · 배포 후 라이브 검증 ALL PASS
 > 작업 기준 시각: 2026-12-24 (Asia/Seoul)
 
 ## 아침 요약 (Morning Summary)
@@ -149,7 +150,10 @@
 
 ### 6단계 — 최종 검증 · 배포
 
-(아래 "검증 기록"·"배포 기록"에 라이브 결과로 채움)
+- 로컬 검증(단위 테스트 16/16, mock verify ALL PASS, 버그헌트 39/39) 통과 후 `nightly-audit` 커밋 → `origin/nightly-audit` 푸시.
+- 이어서 `main`에 fast-forward 머지·푸시 → Vercel `choiyongho-hub` 프로덕션 자동 배포 확인.
+- 라이브(`https://choiyongho.kr`)에서 `tests/verify.py` **ALL PASS**, 라이브 안전 감사 33/33 PASS, 자산 6종 HTTP 200, Redis `count:0`(테스트 리뷰 0개) 확인.
+- 스크린샷: `/workspace/screenshots/choiyongho-audit/` (git 미포함 — `mobile-light.png`, `mobile-dark.png`, `mobile-review.png`, `shared-review-contextB.png`, `desktop-light.png`, `desktop-dark.png`, `375-review-open.png`, `live-390-dark-review-open.png`)
 
 ---
 
@@ -199,14 +203,22 @@
 - `tests/verify.py http://127.0.0.1:8091` → **ALL PASS**
 - 인터랙션 버그헌트(375/390/430 overflow·터치·대비, 키보드, reduced-motion, 에러·재시도·429·중복제출·삭제실패·클립보드·mailto·테마) → **39/39 PASS**
 
-### 라이브 (`https://choiyongho.kr`, 배포 후)
-- (6단계에서 기록)
+### 라이브 (`https://choiyongho.kr`, 배포 후 · 최종 `main` = `aa628f8`)
+- `python3 tests/verify.py https://choiyongho.kr` → **RESULT: ALL PASS** (390×844 라이트/다크, 1280×800, 콘솔·페이지·요청 에러 0, 가로 overflow 0, 모노크롬, 리뷰 작성→공용 DB 반영→다른 브라우저 확인→삭제→정리, 관리자 문의 복사·mailto)
+- 라이브 안전 감사(375/390/430 overflow·터치 44px·대비, 메타·JSON-LD·자산 200·og 1200×630·apple-touch-icon 180×180, GET 500 에러 화면→다시 시도 복구, POST 429(라우트 가로채기, DB 미기록), 테마·클립보드·별점 키보드) → **33 PASS / 0 FAIL**
+- 자산: `/` 200 · `/og.png` 200(31,782B, 1200×630) · `/icon.svg` 200 · `/apple-touch-icon.png` 200(2,373B, 180×180) · `/robots.txt` 200 · `/sitemap.xml` 200(`lastmod 2026-12-24`)
+- 응답 헤더: `X-Content-Type-Options: nosniff`, `Referrer-Policy: strict-origin-when-cross-origin`, `Permissions-Policy: camera=(), microphone=(), geolocation=()`, `/` `Cache-Control: public, max-age=0, must-revalidate`, `/api/reviews` `Cache-Control: no-store`
+- 테스트 후 `GET /api/reviews` → `{"ok":true,"mode":"shared","site":"choiyongho.kr","count":0,"reviews":[]}` (남은 테스트 리뷰 0개)
 
 ---
 
 ## 배포 기록
 
 - 브랜치: `nightly-audit` → `origin/nightly-audit` 푸시 완료
-- `main` 머지 커밋: (6단계에서 기록)
-- 라이브 반영: Vercel `choiyongho-hub` 프로덕션 자동 배포(푸시 트리거)
+  - `a156890` — 6단계 감사 + 추가 단계(UI 단순화·접근성·오류처리) 본체 수정 (`origin/nightly-audit`, 2026-12-24)
+  - `aa628f8` — 빈 리뷰 상태 상단 여백 보정(디자인 최종본)
+- `main` 머지: `7565184..a156890` fast-forward → 이어서 `aa628f8` fast-forward 머지·푸시 (모두 `origin/main` 반영)
+  - **라이브 배포 기준 `main` 커밋: `aa628f8fcaea5dcfcb042db6eab0efe48c633be8`** (검증 통과한 수정만 머지)
+  - 이 `AUDIT_LOG.md`를 최종 갱신하는 문서 전용 커밋이 `aa628f8` 바로 뒤에 `main`·`nightly-audit`에 추가됨(코드 변경 없음 → 라이브 동작 동일)
+- 라이브 반영: Vercel `choiyongho-hub` 프로덕션 자동 배포(푸시 트리거), 배포 후 위 라이브 검증 재실행 완료
 - 커밋에 비밀값·개인정보·스크린샷 포함 없음(스크린샷은 `/workspace/screenshots/choiyongho-audit/`, `.gitignore` 밖)
