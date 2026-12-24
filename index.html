@@ -3,26 +3,26 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-  <title>최용호 · CYH — Build &amp; Make</title>
-  <meta name="description" content="일상에서 필요한 걸 직접 만들고 있어요. 동네만 찍으면 코스·맛집·놀거리를 추천하는 가는중인곳, 중앙대 복수전공·전과 계산기 CAU Major Pro." />
+  <title>최용호 · choiyongho.kr</title>
+  <meta name="description" content="최용호 — 가는중인곳(전국 놀거리·맛집 가이드), CAU Major Pro(중앙대 복수전공·전과 학점 계산기)." />
   <meta name="author" content="최용호" />
   <meta name="theme-color" id="themeColor" content="#FFFFFF" />
   <link rel="canonical" href="https://choiyongho.kr/" />
 
   <!-- Open Graph / Twitter -->
   <meta property="og:type" content="website" />
-  <meta property="og:site_name" content="최용호 · CYH" />
+  <meta property="og:site_name" content="최용호" />
   <meta property="og:locale" content="ko_KR" />
-  <meta property="og:title" content="최용호 · CYH — Build &amp; Make" />
-  <meta property="og:description" content="일상에서 필요한 걸 직접 만들고 있어요. 가는중인곳 · CAU Major Pro." />
+  <meta property="og:title" content="최용호 · choiyongho.kr" />
+  <meta property="og:description" content="최용호 — 가는중인곳 · CAU Major Pro." />
   <meta property="og:url" content="https://choiyongho.kr/" />
   <meta property="og:image" content="https://choiyongho.kr/og.png" />
   <meta property="og:image:width" content="1200" />
   <meta property="og:image:height" content="630" />
-  <meta property="og:image:alt" content="최용호 · CYH — Build & Make" />
+  <meta property="og:image:alt" content="최용호 · choiyongho.kr" />
   <meta name="twitter:card" content="summary_large_image" />
-  <meta name="twitter:title" content="최용호 · CYH — Build &amp; Make" />
-  <meta name="twitter:description" content="일상에서 필요한 걸 직접 만들고 있어요. 가는중인곳 · CAU Major Pro." />
+  <meta name="twitter:title" content="최용호 · choiyongho.kr" />
+  <meta name="twitter:description" content="최용호 — 가는중인곳 · CAU Major Pro." />
   <meta name="twitter:image" content="https://choiyongho.kr/og.png" />
 
   <link rel="icon" type="image/svg+xml" href="/icon.svg" />
@@ -191,53 +191,17 @@
     /* ── 히어로 ─────────────────────────────── */
     .hero {
       display: flex;
-      flex-direction: column;
       align-items: center;
+      justify-content: center;
       text-align: center;
-      padding: 26px 0 30px;
-    }
-    .avatar {
-      width: 76px;
-      height: 76px;
-      border-radius: 22px;
-      display: grid;
-      place-items: center;
-      background: var(--avatar-bg);
-      color: var(--avatar-fg);
-      box-shadow: var(--avatar-ring);
-      font-size: 23px;
-      font-weight: 800;
-      letter-spacing: 0.06em;
-      user-select: none;
-      transition: background-color .25s ease, color .25s ease;
+      padding: 34px 0 30px;
     }
     .hero h1 {
-      margin: 18px 0 0;
-      font-size: 30px;
+      margin: 0;
+      font-size: 34px;
       font-weight: 800;
-      letter-spacing: -0.02em;
-      line-height: 1.25;
-    }
-    .bio {
-      margin: 8px 0 0;
-      font-size: 15px;
-      font-weight: 500;
-      color: var(--text-sub);
-      letter-spacing: -0.01em;
-    }
-    .tagline {
-      display: inline-flex;
-      align-items: center;
-      margin-top: 16px;
-      padding: 6px 13px;
-      border-radius: 999px;
-      border: 1px solid var(--border);
-      background: var(--surface);
-      color: var(--text);
-      font-size: 11px;
-      font-weight: 700;
-      letter-spacing: 0.10em;
-      transition: background-color .25s ease, color .25s ease, border-color .25s ease;
+      letter-spacing: -0.03em;
+      line-height: 1.2;
     }
 
     /* ── 프로젝트 카드 ───────────────────────── */
@@ -369,6 +333,241 @@
     .card--soon .icon-box { background: var(--surface); color: var(--text-tertiary); }
     .card--soon .arrow { visibility: hidden; }
 
+    /* ── 리뷰 ───────────────────────────────── */
+    .review-card,
+    .contact-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      box-shadow: var(--card-shadow);
+      padding: 16px;
+      transition: background-color .25s ease, border-color .25s ease;
+    }
+    .rv-fold { margin: 0; }
+    .rv-fold > summary {
+      list-style: none;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 13px 14px;
+      border-radius: 14px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      font-size: 14px;
+      font-weight: 800;
+      letter-spacing: -0.01em;
+      -webkit-tap-highlight-color: transparent;
+      transition: background-color .25s ease, border-color .15s ease;
+    }
+    .rv-fold > summary::-webkit-details-marker { display: none; }
+    .rv-fold > summary::after {
+      content: "▾";
+      font-size: 12px;
+      color: var(--text-tertiary);
+      transition: transform .2s ease;
+    }
+    .rv-fold[open] > summary::after { transform: rotate(180deg); }
+    .rv-fold[open] > summary { background: var(--card); margin-bottom: 12px; }
+    .rv-fold[open] > summary:hover { border-color: var(--text); }
+    .rv-form { display: flex; flex-direction: column; gap: 10px; }
+    .rv-field { display: flex; flex-direction: column; gap: 5px; }
+    .rv-label {
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: 0.04em;
+      color: var(--text-tertiary);
+    }
+    .rv-stars { display: flex; align-items: center; flex-wrap: wrap; gap: 2px; }
+    .rv-star {
+      width: 36px;
+      height: 36px;
+      display: grid;
+      place-items: center;
+      padding: 0;
+      font-size: 23px;
+      line-height: 1;
+      color: var(--text-tertiary);
+      background: transparent;
+      border: 0;
+      border-radius: 10px;
+      cursor: pointer;
+      -webkit-tap-highlight-color: transparent;
+      transition: color .15s ease, transform .12s ease;
+    }
+    .rv-star.on { color: var(--text); }
+    .rv-star:active { transform: scale(0.9); }
+    .rv-stars-label {
+      margin-left: 6px;
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--text-sub);
+    }
+    .rv-input,
+    .rv-select,
+    .rv-text {
+      width: 100%;
+      font: inherit;
+      font-size: 14px;
+      color: var(--text);
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 10px 12px;
+      min-height: 44px;
+      outline: none;
+      transition: border-color .15s ease, background-color .25s ease;
+    }
+    .rv-input::placeholder,
+    .rv-text::placeholder { color: var(--text-tertiary); opacity: 1; }
+    .rv-input:focus,
+    .rv-select:focus,
+    .rv-text:focus { border-color: var(--text); background: var(--card); }
+    .rv-select {
+      appearance: none;
+      -webkit-appearance: none;
+      padding-right: 34px;
+      cursor: pointer;
+      background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='14' height='14' viewBox='0 0 24 24' fill='none' stroke='%23525252' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'><path d='M6 9l6 6 6-6'/></svg>");
+      background-repeat: no-repeat;
+      background-position: right 12px center;
+    }
+    .rv-text { min-height: 84px; resize: vertical; line-height: 1.5; }
+    .rv-row2 { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+    .rv-count { margin: -4px 2px 0; text-align: right; font-size: 11px; font-weight: 600; color: var(--text-tertiary); }
+    .rv-error { margin: 0; font-size: 12px; font-weight: 700; color: var(--text); }
+    .rv-error::before { content: "! "; }
+    .rv-error[hidden] { display: none; }
+    .rv-actions { display: flex; gap: 8px; flex-wrap: wrap; }
+    .btn-primary {
+      flex: 1 1 auto;
+      min-height: 44px;
+      padding: 0 16px;
+      border-radius: 12px;
+      border: 0;
+      background: var(--pill-bg);
+      color: var(--pill-fg);
+      font-size: 14px;
+      font-weight: 800;
+      cursor: pointer;
+      -webkit-tap-highlight-color: transparent;
+      transition: transform .12s ease, opacity .15s ease;
+    }
+    .btn-primary:active { transform: scale(0.98); }
+    .btn-subtle {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 40px;
+      padding: 0 14px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: var(--card);
+      color: var(--text);
+      font-size: 12.5px;
+      font-weight: 700;
+      cursor: pointer;
+      -webkit-tap-highlight-color: transparent;
+      transition: border-color .15s ease, transform .12s ease;
+    }
+    .btn-subtle:hover { border-color: var(--text); }
+    .btn-subtle:active { transform: scale(0.98); }
+    .rv-foot {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px 10px;
+      flex-wrap: wrap;
+      margin-top: 12px;
+    }
+    .rv-note {
+      margin: 0;
+      flex: 1 1 150px;
+      font-size: 11.5px;
+      font-weight: 500;
+      color: var(--text-tertiary);
+      line-height: 1.5;
+    }
+    .rv-summary {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 8px;
+      margin-top: 14px;
+      padding: 12px 2px 10px;
+      border-top: 1px solid var(--border);
+    }
+    .rv-avg { display: flex; align-items: baseline; gap: 6px; }
+    .rv-avg-score { font-size: 22px; font-weight: 800; letter-spacing: -0.02em; }
+    .rv-avg-stars { font-size: 13px; letter-spacing: 1px; color: var(--text); }
+    .rv-avg-count { font-size: 11.5px; font-weight: 600; color: var(--text-tertiary); }
+    .rv-list { display: flex; flex-direction: column; gap: 8px; }
+    .rv-item { background: var(--surface); border-radius: 14px; padding: 12px 13px; }
+    .rv-item-top { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+    .rv-item-stars { font-size: 13px; letter-spacing: 1px; color: var(--text); }
+    .rv-item-nick { font-size: 12.5px; font-weight: 800; }
+    .rv-item-tag {
+      font-size: 10px;
+      font-weight: 700;
+      padding: 2px 7px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--card);
+      color: var(--text-sub);
+    }
+    .rv-item-meta { font-size: 11px; color: var(--text-tertiary); }
+    .rv-item-del {
+      margin-left: auto;
+      padding: 4px 6px;
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--text-tertiary);
+      background: transparent;
+      border: 0;
+      border-radius: 8px;
+      cursor: pointer;
+    }
+    .rv-item-del:hover { color: var(--text); }
+    .rv-item-text {
+      margin: 6px 0 0;
+      font-size: 13px;
+      line-height: 1.55;
+      color: var(--text-sub);
+      white-space: pre-wrap;
+      overflow-wrap: anywhere;
+    }
+    .rv-empty { margin: 0; padding: 4px 2px 2px; text-align: center; font-size: 12px; color: var(--text-tertiary); }
+    .rv-summary[hidden],
+    .rv-error[hidden] { display: none; }
+
+    /* ── 관리자 문의 ─────────────────────────── */
+    .contact-info { display: flex; flex-direction: column; gap: 4px; min-width: 0; }
+    .contact-mail { font-size: 16px; font-weight: 800; letter-spacing: -0.01em; overflow-wrap: anywhere; }
+    .contact-btns { display: grid; grid-template-columns: 1fr 1.3fr; gap: 8px; margin-top: 12px; }
+
+    /* ── 토스트 ─────────────────────────────── */
+    .toast {
+      position: fixed;
+      left: 50%;
+      bottom: 24px;
+      transform: translate(-50%, 12px);
+      background: var(--text);
+      color: var(--bg);
+      font-size: 13px;
+      font-weight: 700;
+      padding: 10px 16px;
+      border-radius: 999px;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity .2s ease, transform .2s ease;
+      z-index: 50;
+      max-width: calc(100vw - 40px);
+      text-align: center;
+    }
+    .toast.show { opacity: 1; transform: translate(-50%, 0); }
+
     /* ── 푸터 ───────────────────────────────── */
     .footer {
       margin-top: 30px;
@@ -397,9 +596,8 @@
     /* ── 데스크톱 ────────────────────────────── */
     @media (min-width: 768px) {
       .wrap { padding-top: 28px; padding-bottom: 48px; }
-      .hero { padding: 38px 0 38px; }
-      .avatar { width: 84px; height: 84px; border-radius: 24px; font-size: 25px; }
-      .hero h1 { font-size: 32px; }
+      .hero { padding: 44px 0 36px; }
+      .hero h1 { font-size: 38px; }
     }
   </style>
 </head>
@@ -420,10 +618,7 @@
 
     <main>
       <section class="hero" aria-label="소개">
-        <div class="avatar fade-up" aria-hidden="true">CYH</div>
-        <h1 class="fade-up d1">최용호</h1>
-        <p class="bio fade-up d1">일상에서 필요한 걸 직접 만들고 있어요.</p>
-        <span class="tagline fade-up d2">CYH · BUILD &amp; MAKE</span>
+        <h1 class="fade-up">최용호</h1>
       </section>
 
       <section aria-labelledby="projectsTitle">
@@ -480,23 +675,91 @@
             </span>
           </a>
 
-          <div class="card card--soon fade-up d4" aria-label="다음 프로젝트 준비 중">
-            <div class="icon-box" aria-hidden="true">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
-                <path d="m12 3-1.9 5.8a2 2 0 0 1-1.29 1.29L3 12l5.8 1.9a2 2 0 0 1 1.29 1.29L12 21l1.9-5.8a2 2 0 0 1 1.29-1.29L21 12l-5.8-1.9a2 2 0 0 1-1.29-1.29Z" />
-                <path d="M5 3v4M3 5h4M19 17v4M17 19h4" />
-              </svg>
-            </div>
-            <div class="card-body">
-              <div class="card-head">
-                <span class="card-title">다음 프로젝트 준비 중</span>
-                <span class="pill pill--soon">SOON</span>
+        </div>
+      </section>
+
+      <!-- ── 리뷰 ─────────────────────────────── -->
+      <section aria-labelledby="reviewTitle" id="reviewSection" style="margin-top: 26px">
+        <div class="section-head fade-up d4">
+          <h2 class="section-title" id="reviewTitle">Review</h2>
+          <span class="section-line" aria-hidden="true"></span>
+        </div>
+
+        <div class="review-card fade-up d4">
+          <details class="rv-fold" id="rvFold">
+            <summary>★ 리뷰 남기기</summary>
+          <form class="rv-form" id="reviewForm" novalidate>
+            <div class="rv-field">
+              <span class="rv-label">별점</span>
+              <div class="rv-stars" id="rvStars" role="radiogroup" aria-label="별점 (1~5점)">
+                <button type="button" class="rv-star" data-star="1" role="radio" aria-checked="false" aria-label="1점">☆</button>
+                <button type="button" class="rv-star" data-star="2" role="radio" aria-checked="false" aria-label="2점">☆</button>
+                <button type="button" class="rv-star" data-star="3" role="radio" aria-checked="false" aria-label="3점">☆</button>
+                <button type="button" class="rv-star" data-star="4" role="radio" aria-checked="false" aria-label="4점">☆</button>
+                <button type="button" class="rv-star" data-star="5" role="radio" aria-checked="false" aria-label="5점">☆</button>
+                <span class="rv-stars-label" id="rvStarsLabel">별점을 선택해 주세요</span>
               </div>
-              <p class="card-sub">곧 추가될 서비스</p>
             </div>
-            <span class="arrow" aria-hidden="true">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 5 7 7-7 7" /></svg>
-            </span>
+
+            <div class="rv-row2">
+              <div class="rv-field">
+                <label class="rv-label" for="rvNick">닉네임 (선택)</label>
+                <input class="rv-input" id="rvNick" type="text" maxlength="20" placeholder="익명" autocomplete="nickname" />
+              </div>
+              <div class="rv-field">
+                <label class="rv-label" for="rvProject">프로젝트</label>
+                <select class="rv-select" id="rvProject">
+                  <option value="전체">전체</option>
+                  <option value="가는중인곳">가는중인곳</option>
+                  <option value="CAU Major Pro">CAU Major Pro</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="rv-field">
+              <label class="rv-label" for="rvText">리뷰 내용</label>
+              <textarea class="rv-text" id="rvText" maxlength="300" placeholder="사용해 본 느낌을 자유롭게 남겨 주세요"></textarea>
+              <p class="rv-count"><span id="rvCount">0</span> / 300</p>
+            </div>
+
+            <p class="rv-error" id="rvError" role="alert" hidden></p>
+
+            <div class="rv-actions">
+              <button type="submit" class="btn-primary" id="rvSubmit">리뷰 남기기</button>
+            </div>
+          </form>
+
+          <div class="rv-foot">
+            <p class="rv-note">작성한 리뷰는 현재 이 브라우저에 저장돼요</p>
+            <a class="btn-subtle" id="rvMail" href="mailto:cyh050404@naver.com">메일로 관리자께 보내기</a>
+          </div>
+          </details>
+
+          <div class="rv-summary" id="rvSummary" hidden>
+            <div class="rv-avg">
+              <span class="rv-avg-score" id="rvAvgScore">0.0</span>
+              <span class="rv-avg-stars" id="rvAvgStars" aria-hidden="true">☆☆☆☆☆</span>
+              <span class="rv-avg-count" id="rvAvgCount">0개</span>
+            </div>
+          </div>
+          <div class="rv-list" id="rvList" aria-live="polite"></div>
+        </div>
+      </section>
+
+      <!-- ── 관리자 문의 ───────────────────────── -->
+      <section aria-labelledby="contactTitle" id="contactSection" style="margin-top: 26px">
+        <div class="section-head fade-up d4">
+          <h2 class="section-title" id="contactTitle">Contact</h2>
+          <span class="section-line" aria-hidden="true"></span>
+        </div>
+        <div class="contact-card fade-up d4">
+          <div class="contact-info">
+            <span class="rv-label">관리자 문의</span>
+            <span class="contact-mail" id="contactEmail">cyh050404@naver.com</span>
+          </div>
+          <div class="contact-btns">
+            <button type="button" class="btn-subtle" id="copyEmail" aria-label="관리자 이메일 복사">복사</button>
+            <a class="btn-subtle" id="contactMail" href="mailto:cyh050404@naver.com">메일 보내기</a>
           </div>
         </div>
       </section>
@@ -504,6 +767,8 @@
 
     <footer class="footer">© <span id="year">2026</span> 최용호 · choiyongho.kr</footer>
   </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
   <script>
     (function () {
@@ -553,6 +818,253 @@
           try { localStorage.setItem(THEME_KEY, next); } catch (e) {}
         });
       }
+
+      /* ══════════════════════════════════════════════════════════
+         ⭐ 리뷰 · 관리자 문의
+         리뷰는 정적 사이트라 이 브라우저(localStorage)에만 저장하고,
+         보내고 싶은 리뷰는 메일로 관리자에게 바로 보낼 수 있어요.
+         ══════════════════════════════════════════════════════════ */
+      var ADMIN_EMAIL = 'cyh050404@naver.com';
+      var REVIEW_KEY = 'choiyongho-reviews-v1';
+      var PROJECTS = ['전체', '가는중인곳', 'CAU Major Pro'];
+      var reviews = [];
+      var selectedRating = 0;
+      var toastTimer = null;
+
+      function esc(s) {
+        return String(s == null ? '' : s)
+          .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;').replace(/'/g, '&#39;');
+      }
+      function starStr(n) {
+        n = Math.max(0, Math.min(5, Math.round(Number(n) || 0)));
+        return '★★★★★'.slice(0, n) + '☆☆☆☆☆'.slice(0, 5 - n);
+      }
+      function fmtDate(ts) {
+        var d = new Date(ts);
+        if (isNaN(d.getTime())) return '';
+        var mm = String(d.getMonth() + 1);
+        var dd = String(d.getDate());
+        return d.getFullYear() + '.' + (mm.length < 2 ? '0' + mm : mm) + '.' + (dd.length < 2 ? '0' + dd : dd);
+      }
+      function showToast(msg) {
+        var el = document.getElementById('toast');
+        if (!el) return;
+        el.textContent = msg;
+        el.classList.add('show');
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(function () { el.classList.remove('show'); }, 2200);
+      }
+      function loadReviews() {
+        var raw = null;
+        try { raw = localStorage.getItem(REVIEW_KEY); } catch (e) {}
+        if (!raw) return [];
+        var arr;
+        try { arr = JSON.parse(raw); } catch (e) { return []; }
+        if (!Array.isArray(arr)) return [];
+        return arr.filter(function (r) { return r && typeof r === 'object'; }).map(function (r) {
+          var rating = Math.round(Number(r.rating) || 0);
+          var project = String(r.project || '전체');
+          return {
+            id: String(r.id || ('r' + Date.now().toString(36) + Math.random().toString(36).slice(2, 7))),
+            rating: rating,
+            nick: String(r.nick || '익명').slice(0, 20),
+            project: PROJECTS.indexOf(project) >= 0 ? project : '전체',
+            text: String(r.text || '').slice(0, 300),
+            ts: Number(r.ts) || 0
+          };
+        }).filter(function (r) { return r.rating >= 1 && r.rating <= 5 && r.text; })
+          .sort(function (a, b) { return b.ts - a.ts; });
+      }
+      function saveReviews() {
+        try { localStorage.setItem(REVIEW_KEY, JSON.stringify(reviews)); } catch (e) {}
+      }
+      function renderReviews() {
+        var list = document.getElementById('rvList');
+        var summary = document.getElementById('rvSummary');
+        if (!list) return;
+        reviews.sort(function (a, b) { return b.ts - a.ts; });
+        if (!reviews.length) {
+          if (summary) summary.hidden = true;
+          list.innerHTML = '<p class="rv-empty">아직 리뷰가 없어요. 첫 리뷰를 남겨 주세요.</p>';
+          return;
+        }
+        var total = 0;
+        reviews.forEach(function (r) { total += r.rating; });
+        var avg = total / reviews.length;
+        if (summary) summary.hidden = false;
+        var scoreEl = document.getElementById('rvAvgScore');
+        var starsEl = document.getElementById('rvAvgStars');
+        var countEl = document.getElementById('rvAvgCount');
+        if (scoreEl) scoreEl.textContent = avg.toFixed(1);
+        if (starsEl) starsEl.textContent = starStr(avg);
+        if (countEl) countEl.textContent = reviews.length + '개';
+        list.innerHTML = reviews.map(function (r) {
+          var tag = r.project !== '전체' ? '<span class="rv-item-tag">' + esc(r.project) + '</span>' : '';
+          return '<article class="rv-item" data-id="' + esc(r.id) + '">' +
+            '<div class="rv-item-top">' +
+              '<span class="rv-item-stars" aria-label="별점 ' + r.rating + '점">' + starStr(r.rating) + '</span>' +
+              '<span class="rv-item-nick">' + esc(r.nick) + '</span>' +
+              tag +
+              '<span class="rv-item-meta">' + esc(fmtDate(r.ts)) + '</span>' +
+              '<button type="button" class="rv-item-del" data-del="' + esc(r.id) + '" aria-label="내 리뷰 삭제">삭제</button>' +
+            '</div>' +
+            '<p class="rv-item-text">' + esc(r.text) + '</p>' +
+          '</article>';
+        }).join('');
+      }
+      function setRating(n) {
+        selectedRating = Math.max(0, Math.min(5, Math.round(Number(n) || 0)));
+        var stars = document.querySelectorAll('#rvStars .rv-star');
+        stars.forEach(function (btn, i) {
+          var on = i < selectedRating;
+          btn.classList.toggle('on', on);
+          btn.textContent = on ? '★' : '☆';
+          btn.setAttribute('aria-checked', String(i + 1 === selectedRating));
+        });
+        var label = document.getElementById('rvStarsLabel');
+        if (label) label.textContent = selectedRating ? ('별점 ' + selectedRating + '점') : '별점을 선택해 주세요';
+        var err = document.getElementById('rvError');
+        if (err) err.hidden = true;
+        updateReviewMailto();
+      }
+      function updateReviewMailto() {
+        var a = document.getElementById('rvMail');
+        if (!a) return;
+        var projectEl = document.getElementById('rvProject');
+        var nickEl = document.getElementById('rvNick');
+        var textEl = document.getElementById('rvText');
+        var project = projectEl ? projectEl.value : '전체';
+        var nick = nickEl && nickEl.value.trim() ? nickEl.value.trim().slice(0, 20) : '익명';
+        var text = textEl ? textEl.value.trim().slice(0, 300) : '';
+        var subject = '[choiyongho.kr 리뷰]';
+        if (project && project !== '전체') subject += ' ' + project;
+        if (selectedRating) subject += ' ★' + selectedRating;
+        var body = [
+          '별점: ' + (selectedRating ? starStr(selectedRating) + ' (' + selectedRating + '/5)' : '(미선택)'),
+          '닉네임: ' + nick,
+          '프로젝트: ' + project,
+          '',
+          '리뷰 내용:',
+          text || '(내용 없음)',
+          '',
+          '— choiyongho.kr에서 보냄'
+        ].join('\n');
+        a.href = 'mailto:' + ADMIN_EMAIL + '?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(body);
+      }
+      function copyEmail() {
+        var ok = function () { showToast('복사됨'); };
+        var fallback = function () {
+          try {
+            var ta = document.createElement('textarea');
+            ta.value = ADMIN_EMAIL;
+            ta.setAttribute('readonly', '');
+            ta.style.position = 'fixed';
+            ta.style.top = '-1000px';
+            ta.style.opacity = '0';
+            document.body.appendChild(ta);
+            ta.select();
+            ta.setSelectionRange(0, ta.value.length);
+            var done = document.execCommand('copy');
+            document.body.removeChild(ta);
+            if (done) ok();
+            else showToast('복사가 안 돼요 — 이메일을 길게 눌러 복사해 주세요');
+          } catch (e) {
+            showToast('복사가 안 돼요 — 이메일을 길게 눌러 복사해 주세요');
+          }
+        };
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(ADMIN_EMAIL).then(ok, fallback);
+        } else {
+          fallback();
+        }
+      }
+
+      reviews = loadReviews();
+      renderReviews();
+
+      var starWrap = document.getElementById('rvStars');
+      if (starWrap) {
+        starWrap.addEventListener('click', function (e) {
+          var btn = e.target.closest ? e.target.closest('.rv-star') : null;
+          if (!btn) return;
+          setRating(Number(btn.getAttribute('data-star')));
+        });
+      }
+
+      var nickEl = document.getElementById('rvNick');
+      if (nickEl) nickEl.addEventListener('input', updateReviewMailto);
+      var projEl = document.getElementById('rvProject');
+      if (projEl) projEl.addEventListener('change', updateReviewMailto);
+      var textEl = document.getElementById('rvText');
+      if (textEl) {
+        textEl.addEventListener('input', function () {
+          var countEl = document.getElementById('rvCount');
+          if (countEl) countEl.textContent = String(textEl.value.length);
+          var err = document.getElementById('rvError');
+          if (err) err.hidden = true;
+          updateReviewMailto();
+        });
+      }
+      var mailEl = document.getElementById('rvMail');
+      if (mailEl) mailEl.addEventListener('click', updateReviewMailto);
+
+      var form = document.getElementById('reviewForm');
+      if (form) {
+        form.addEventListener('submit', function (e) {
+          e.preventDefault();
+          var errEl = document.getElementById('rvError');
+          var text = textEl ? textEl.value.trim().slice(0, 300) : '';
+          if (!selectedRating) {
+            if (errEl) { errEl.textContent = '별점을 먼저 선택해 주세요'; errEl.hidden = false; }
+            return;
+          }
+          if (!text) {
+            if (errEl) { errEl.textContent = '리뷰 내용을 입력해 주세요'; errEl.hidden = false; }
+            if (textEl) textEl.focus();
+            return;
+          }
+          if (errEl) errEl.hidden = true;
+          var nick = nickEl && nickEl.value.trim() ? nickEl.value.trim().slice(0, 20) : '익명';
+          var project = projEl ? projEl.value : '전체';
+          if (PROJECTS.indexOf(project) < 0) project = '전체';
+          reviews.unshift({
+            id: 'r' + Date.now().toString(36) + Math.random().toString(36).slice(2, 7),
+            rating: selectedRating,
+            nick: nick,
+            project: project,
+            text: text,
+            ts: Date.now()
+          });
+          saveReviews();
+          renderReviews();
+          if (textEl) textEl.value = '';
+          if (nickEl) nickEl.value = '';
+          if (projEl) projEl.value = '전체';
+          var countEl = document.getElementById('rvCount');
+          if (countEl) countEl.textContent = '0';
+          setRating(0);
+          showToast('리뷰가 저장됐어요');
+        });
+      }
+
+      var listEl = document.getElementById('rvList');
+      if (listEl) {
+        listEl.addEventListener('click', function (e) {
+          var del = e.target.closest ? e.target.closest('[data-del]') : null;
+          if (!del) return;
+          var id = del.getAttribute('data-del');
+          reviews = reviews.filter(function (r) { return r.id !== id; });
+          saveReviews();
+          renderReviews();
+          showToast('리뷰를 삭제했어요');
+        });
+      }
+
+      var copyBtn = document.getElementById('copyEmail');
+      if (copyBtn) copyBtn.addEventListener('click', copyEmail);
+
+      updateReviewMailto();
 
       var yearEl = document.getElementById('year');
       if (yearEl) yearEl.textContent = String(new Date().getFullYear());

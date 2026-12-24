@@ -4,7 +4,7 @@
 
 ## 절대 규칙 (공개 페이지)
 
-- **개인정보 금지**: 전화번호, 생년월일/DOB, 군 복무·부대·지역(철원), 이메일, 성적/평점, 주소, 회사·학교의 사적 정보. 이름 `최용호`와 공개 서비스 이름만 노출한다.
+- **개인정보 금지**: 전화번호, 생년월일/DOB, 군 복무·부대·지역(철원), 개인 이메일, 성적/평점, 주소, 회사·학교의 사적 정보. 이름 `최용호`와 공개 서비스 이름만 노출한다. **예외 1개**: 하단 관리자 문의로 공개하기로 한 `cyh050404@naver.com` 만 노출 허용(다른 이메일·연락처는 금지).
 - `중앙대학교`는 `CAU Major Pro` 카드 설명 안에서만 언급한다.
 - 공개 저장소(`choiyongho-git/choiyongho-hub`)이자 공개 페이지다. 커밋 메시지·README·OG 이미지에도 사적 정보를 남기지 않는다.
 
@@ -16,7 +16,10 @@
 - 다크: 배경 `#0A0A0A`, 텍스트·모노그램·강조 `#FFFFFF`, 서피스 `#171717`, 헤어라인 `#2A2A2A`.
 - 아이콘은 이모지 대신 인라인 SVG(`currentColor`). 상태 필은 모노크롬 `LIVE`(반전) / `SOON`(아웃라인).
 - 색·라운드·그림자 등 모든 토큰은 `:root` 와 `html[data-theme="dark"]`의 CSS 변수에만 정의한다.
-- 카드: `.projects` 안의 `a.card` (`.card--soon`은 준비 중인 비링크 카드).
+- **히어로**: `최용호` 제목(h1)만 두는 초미니멀 — 아바타·바이오·태그라인 배지 없음 (2026-12-24 정리).
+- 카드: `.projects` 안의 `a.card` 2개(가는중인곳 · CAU Major Pro, 모두 `LIVE`). 준비 중(`SOON`) 카드는 두지 않는다.
+- **리뷰 (`#reviewSection`)**: Projects 아래 모노크롬 카드. `★ 리뷰 남기기` 접이식 `#rvFold`가 **기본 접힘**(목록·평균은 펼치지 않아도 보임). 별점 1~5(★/☆), 닉네임(기본 익명), 프로젝트 선택(전체/가는중인곳/CAU Major Pro), 300자 리뷰. `localStorage['choiyongho-reviews-v1']` 에만 저장(서버 DB 없음)하고 평균·개수와 최신순 목록(삭제 버튼)을 표시. `작성한 리뷰는 현재 이 브라우저에 저장돼요` 안내 + `메일로 관리자께 보내기`(`mailto:cyh050404@naver.com`, 제목 `[choiyongho.kr 리뷰]`).
+- **관리자 문의 (`#contactSection`)**: Review 아래·푸터 위 카드. `cyh050404@naver.com` + `복사`(토스트 `복사됨`) / `메일 보내기`(`mailto:`).
 
 ## 바꾸는 곳 (한 곳 원칙)
 
@@ -24,7 +27,7 @@
 |---|---|
 | 서비스 URL (`place`, `cau`, …) | `index.html` 스크립트 맨 위 `LINKS` 상수 **한 곳**. 카드 `href`는 JS 미동작 폴백이므로 같이 맞춰 둔다. |
 | 프로젝트 카드 추가/수정 | `index.html` `.projects` 안의 카드 블록 + `LINKS` 한 줄 |
-| 소개 문구(이름·바이오·태그라인) | `index.html` `.hero` |
+| 히어로·메타 문구 | `index.html` `.hero` (h1 `최용호`만) · `<head>` title/description/OG/Twitter |
 | 색상·다크 테마 | `index.html` `<style>` 상단 CSS 변수 (무채색만 유지 — 컬러 값 넣지 말 것) |
 | 메타·OG·canonical | `index.html` `<head>` (현재 `https://choiyongho.kr/` 기준) |
 
@@ -41,6 +44,7 @@
   - 콘솔 에러 0, 가로 overflow 0, 모든 색이 무채색(R=G=B)인지 확인
   - 테마 토글 동작·새로고침 유지
   - 카드 링크 2개 정상(`href`), 준비 중 카드 비링크
+  - 리뷰 제출·localStorage 저장·새로고침 유지·최신순·평균·삭제, 관리자 문의 복사/토스트·mailto, 노출 이메일이 관리자 문의 1개뿐인지
 - 스크린샷 저장 위치: `/workspace/screenshots/choiyongho-hub/` (`mobile-light.png`, `mobile-dark.png`)
 
 ## 도메인 연결 체크리스트 (2026-12-23 완료)
