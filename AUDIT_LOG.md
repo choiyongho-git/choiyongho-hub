@@ -222,3 +222,9 @@
   - 이 `AUDIT_LOG.md`를 최종 갱신하는 문서 전용 커밋이 `aa628f8` 바로 뒤에 `main`·`nightly-audit`에 추가됨(코드 변경 없음 → 라이브 동작 동일)
 - 라이브 반영: Vercel `choiyongho-hub` 프로덕션 자동 배포(푸시 트리거), 배포 후 위 라이브 검증 재실행 완료
 - 커밋에 비밀값·개인정보·스크린샷 포함 없음(스크린샷은 `/workspace/screenshots/choiyongho-audit/`, `.gitignore` 밖)
+
+---
+
+## 🤖 robots.txt — Google-Extended 허용 (2026-12-26)
+
+- `robots.txt`에 `User-agent: Google-Extended` / `Allow: /` 블록 추가(기존 `User-agent: *`·`Sitemap: https://choiyongho.kr/sitemap.xml` 유지, 용호님 승인 · 다른 코드는 그대로) — 라이브 `https://choiyongho.kr/robots.txt` HTTP 200 · `Google-Extended` 포함 확인.
