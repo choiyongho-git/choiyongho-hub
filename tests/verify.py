@@ -327,7 +327,9 @@ with sync_playwright() as p:
         if review_mode == "shared":
             check(rv["tokenKeys"] == [new_item["id"]] and all(n >= 32 for n in rv["tokenLen"]),
                   "내 리뷰 deleteToken 이 localStorage(choiyongho-review-tokens-v1)에 저장됨(값 비노출)")
-            check(rv["delCount"] == rv["count"], f"내 리뷰(이 브라우저 작성) 모두 삭제 버튼 표시 ({rv['delCount']}/{rv['count']})")
+            # 삭제 버튼은 이 브라우저에서 남긴 리뷰(deleteToken 이 있는 리뷰)에만 — 다른 방문자가 남긴 기존 리뷰에는 없음
+            check(rv["delCount"] == len(rv["tokenKeys"]) and new_item is not None and new_item["id"] in rv["tokenKeys"],
+                  f"삭제 버튼은 이 브라우저가 남긴 리뷰에만 표시 ({rv['delCount']}/{rv['count']}, 토큰 {len(rv['tokenKeys'])}개)")
             api_after = page.evaluate("() => fetch('/api/reviews', {cache:'no-store'}).then(r => r.json())")
             check(any(r["id"] == new_item["id"] and r["text"] == review_text and r["rating"] == 4 and r["nickname"] == "테스터" and r["project"] == "거르삼" for r in api_after["reviews"]),
                   "공용 DB에 새 리뷰 저장 확인(공개 필드)")
