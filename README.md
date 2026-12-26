@@ -1,7 +1,7 @@
 # choiyongho.kr — 최용호 통합 자기소개 허브
 
 최용호의 인스타그램 바이오·개인 소개용 **원페이지 허브**입니다.
-히어로는 이름 **`최용호`** 만 두고, `거르삼`, `CAU Major Pro` 두 실제 서비스 카드를 연결합니다. (2026-12-26 `가는중인곳` → `거르삼` 교체)
+히어로는 이름 **`최용호`** 와 바로 아래 한 줄 소개 **`일상의 불편함을 작고 빠른 웹으로 만듭니다.`**, `거르삼`, `CAU Major Pro` 두 실제 서비스 카드를 연결합니다. (2026-12-26 `가는중인곳` → `거르삼` 교체 · 한 줄 소개·섹션 제목 `프로젝트`/`리뷰`/`연락처` 통일)
 
 디자인은 **블랙 & 화이트 모노크롬**(라이트 `#FFFFFF`/`#0A0A0A`, 다크 `#0A0A0A`/`#FFFFFF`, 무채색 그레이만 사용)입니다.
 
@@ -11,9 +11,9 @@
 
 ## 하단 리뷰 · 관리자 문의
 
-- **Review** (기본 접힘 `★ 리뷰 남기기`): 별점(1~5)·닉네임(선택, 기본 `익명`)·프로젝트 선택·300자 리뷰를 **공용 DB(Upstash Redis, `api/reviews.js`)** 에 저장해 모든 방문자가 실시간으로 함께 봅니다. `GET/POST/DELETE /api/reviews` (키 `reviews:hub`, 최신 200개), `GET` 은 `{ id, rating, nickname, project, text, createdAt }` 만 내려줍니다(deleteToken·ipHash 비노출). 내가 남긴 리뷰의 deleteToken 은 `localStorage['choiyongho-review-tokens-v1']` 에만 저장해 삭제 버튼이 내 리뷰에만 보입니다. 안내 `작성한 리뷰는 모든 방문자에게 함께 보여요` + `메일로 관리자께 보내기`(`mailto:cyh050404@naver.com`, 제목 `[choiyongho.kr 리뷰]`). 서버 env가 없을 때(`mode:'local'`)만 `localStorage['choiyongho-reviews-v1']` 로 폴백합니다.
+- **리뷰** (기본 접힘 `★ 리뷰 남기기`): 별점(1~5)·닉네임(선택, 기본 `익명`)·프로젝트 선택·300자 리뷰를 **공용 DB(Upstash Redis, `api/reviews.js`)** 에 저장해 모든 방문자가 실시간으로 함께 봅니다. `GET/POST/DELETE /api/reviews` (키 `reviews:hub`, 최신 200개), `GET` 은 `{ id, rating, nickname, project, text, createdAt }` 만 내려줍니다(deleteToken·ipHash 비노출). 내가 남긴 리뷰의 deleteToken 은 `localStorage['choiyongho-review-tokens-v1']` 에만 저장해 삭제 버튼이 내 리뷰에만 보입니다. 안내 `작성한 리뷰는 모든 방문자에게 함께 보여요` + `메일로 관리자께 보내기`(제목 `[choiyongho.kr 리뷰]`). 서버 env가 없을 때(`mode:'local'`)만 `localStorage['choiyongho-reviews-v1']` 로 폴백합니다. **리뷰 0개면 평균 요약을 숨기고 `첫 번째 피드백을 남겨주세요.` 만 표시**하고, 1개부터 평균 별점·개수를 보여줍니다. 제출 전 공백만·2자 미만·링크 3개 이상·같은 글자 10회 이상 반복은 차단합니다.
 - **리뷰 API env** (Vercel Upstash 연동이 자동 주입): `KV_REST_API_URL`, `KV_REST_API_TOKEN` / 선택 알림 훅: `NOTIFY_WEBHOOK_URL`(새 리뷰 JSON POST) 또는 `RESEND_API_KEY`(`NOTIFY_TO_EMAIL`, 기본 `cyh050404@naver.com`).
-- **Contact**: `cyh050404@naver.com` 표시 + `복사`(클립보드·`복사됨` 토스트) + `메일 보내기`(`mailto:`).
+- **연락처**: 정적 HTML에 이메일 평문 없이 `#contactCard` 의 `data-u` + `data-d` 조합을 JS가 합쳐 표시 + `복사`(클립보드·`복사됨` 토스트) + `메일 보내기`(`mailto:`).
 
 ## 파일 구성
 

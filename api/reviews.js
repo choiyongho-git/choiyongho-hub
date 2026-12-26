@@ -153,6 +153,7 @@ async function redisMulti(cfg, cmds) {
 function cleanText(v) {
   var s = String(v == null ? '' : v).replace(/\r\n?/g, '\n');
   s = s.replace(/[\u0000-\u0008\u000B\u000C\u000E-\u001F\u007F]/g, '').replace(/\t/g, ' ');
+  s = s.replace(/[\u200B-\u200D\uFEFF]/g, ''); // 제로폭 공백 제거 (공백만 입력·빈 글 우회 방지)
   s = s.replace(/\n{3,}/g, '\n\n').trim();
   var chars = Array.from(s);
   if (chars.length > TEXT_MAX) s = chars.slice(0, TEXT_MAX).join('').trim();
@@ -356,8 +357,13 @@ async function handlePost(req, res) {
   }
 
   var text = cleanText(body.text);
-  if (!text) {
-    send(res, 400, { ok: false, reason: 'invalid_text', message: '리뷰 내용을 1~300자로 입력해 주세요' });
+  if (!text || Array.from(text.replace(/\s+/g, ' ').trim()).length < 2) {
+    send(res, 400, { ok: false, reason: 'invalid_text', message: '리뷰 내용을 2~300자로 입력해 주세요' });
+    return;
+  }
+  var links = text.match(/(?:https?:\/\/|www\.)\S+/gi);
+  if (links && links.length > 2) {
+    send(res, 400, { ok: false, reason: 'too_many_links', message: '링크는 2개까지 넣을 수 있어요' });
     return;
   }
 

@@ -121,6 +121,29 @@ test('POST 검증: 빈 내용 400, 300자 초과는 잘라서 저장', async () 
   assert.equal(r.json.review.nickname.length, 20);
 });
 
+test('POST 검증(스팸 최소 방어): 2자 미만·제로폭 공백만 400, 링크 3개 이상 400 · 링크 2개는 허용', async () => {
+  setEnv();
+  const store = makeStore();
+  installFetch(store);
+
+  const one = await call('POST', { rating: 5, text: '굿' });
+  assert.equal(one.status, 400);
+  assert.equal(one.json.reason, 'invalid_text');
+
+  const zw = await call('POST', { rating: 5, text: '\u200B\u200B \uFEFF' });
+  assert.equal(zw.status, 400);
+  assert.equal(zw.json.reason, 'invalid_text');
+
+  const three = await call('POST', { rating: 5, text: 'https://a.example https://b.example www.c.example 좋아요' });
+  assert.equal(three.status, 400);
+  assert.equal(three.json.reason, 'too_many_links');
+  assert.equal(store.rows.length, 0);
+
+  const two = await call('POST', { rating: 5, text: 'https://a.example https://b.example 좋아요' });
+  assert.equal(two.status, 201);
+  assert.equal(store.rows.length, 1);
+});
+
 test('POST 성공: 201 + deleteToken 1회 반환, 저장 레코드에 ipHash·deleteToken 포함, 클라이언트 응답엔 비노출', async () => {
   setEnv();
   const store = makeStore();
