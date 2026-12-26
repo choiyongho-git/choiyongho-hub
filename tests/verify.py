@@ -209,9 +209,10 @@ with sync_playwright() as p:
     page.wait_for_timeout(200)
 
 
-    # ── 노출 이메일은 관리자 문의 1개뿐 ─────────────────────
+    # ── 초기 화면·HTML 소스에 이메일 평문 0건 (버튼 클릭 시에만 JS 조합) ──
     emails = sorted(set(EMAIL_RE.findall(m["text"])))
-    check(emails == [ADMIN_EMAIL], f"노출 이메일 = {ADMIN_EMAIL} 하나뿐 (실제 {emails})")
+    check(emails == [], f"초기 화면 노출 이메일 0건 (실제 {emails})")
+    check(ADMIN_EMAIL not in page.content(), "DOM에 이메일 평문 없음")
 
     # ── 섹션 순서: Projects → Review → Contact → Footer ──
     pos = page.evaluate(
@@ -228,8 +229,12 @@ with sync_playwright() as p:
             email: (document.getElementById('contactEmail') || {}).textContent || '',
             mailto: (document.getElementById('contactMail') || {}).getAttribute('href') || '',
             hasCopy: !!document.getElementById('copyEmail'),
+            copyLabel: (document.getElementById('copyEmail') || {}).textContent || '',
+            hasMail: !!document.getElementById('contactMail'),
+            mailLabel: (document.getElementById('contactMail') || {}).textContent || '',
             reviewNote: (document.querySelector('.rv-note') || {}).textContent || '',
             reviewMailHref: (document.getElementById('rvMail') || {}).getAttribute('href') || '',
+            reviewMailTag: (document.getElementById('rvMail') || {}).tagName || '',
             maxLen: (document.getElementById('rvText') || {}).getAttribute('maxlength'),
             projectOpts: Array.from(document.querySelectorAll('#rvProject option')).map(o => o.textContent.trim()),
             headings: Array.from(document.querySelectorAll('.section-title')).map(h => h.textContent.trim()),
@@ -237,22 +242,23 @@ with sync_playwright() as p:
             starCount: document.querySelectorAll('#rvStars .rv-star').length,
         })"""
     )
-    check(contact["email"].strip() == ADMIN_EMAIL, f"관리자 문의 이메일 = {contact['email'].strip()!r}")
-    check(contact["mailto"] == "mailto:" + ADMIN_EMAIL, f"관리자 문의 메일 보내기 = {contact['mailto']!r}")
-    check(contact["hasCopy"], "관리자 문의 복사 버튼 존재")
+    check(contact["email"].strip() == "", f"관리자 문의 이메일 텍스트 미노출 = {contact['email'].strip()!r}")
+    check(contact["mailto"] == "", f"관리자 문의 메일 버튼 href 평문 없음 = {contact['mailto']!r}")
+    check(contact["hasCopy"] and contact["copyLabel"].strip() == "이메일 복사", f"관리자 문의 이메일 복사 버튼 = {contact['copyLabel']!r}")
+    check(contact["hasMail"] and contact["mailLabel"].strip() == "메일 보내기", f"관리자 문의 메일 보내기 버튼 = {contact['mailLabel']!r}")
     check(contact["headings"] == ["프로젝트", "리뷰", "연락처"], f"섹션 제목 = {contact['headings']}")
     check(contact["starCount"] == 5, f"별점 버튼 5개 (실제 {contact['starCount']})")
     check(contact["maxLen"] == "300", f"리뷰 textarea maxlength = {contact['maxLen']}")
     check(contact["projectOpts"] == ["전체", "거르삼", "CAU Major Pro"], f"프로젝트 선택지 = {contact['projectOpts']}")
     check("© 2026 최용호 · choiyongho.kr" in contact["footer"], f"푸터 문구 = {contact['footer'].strip()!r}")
-    check(contact["reviewMailHref"].startswith("mailto:" + ADMIN_EMAIL), "리뷰 메일 버튼 mailto 링크")
+    check(contact["reviewMailHref"] == "" and contact["reviewMailTag"] == "BUTTON", "리뷰 메일 버튼은 클릭 시에만 mailto 조합(href 평문 없음)")
 
-    # ── 관리자 문의: 복사 버튼 → 토스트 '복사됨' + 클립보드 ──
+    # ── 관리자 문의: 복사 버튼 → 토스트 '복사했어요' + 클립보드 ──
     page.locator("#copyEmail").scroll_into_view_if_needed()
     page.click("#copyEmail")
     page.wait_for_timeout(250)
     toast = page.evaluate("() => ({text: document.getElementById('toast').textContent, show: document.getElementById('toast').classList.contains('show')})")
-    check(toast["show"] and toast["text"] == "복사됨", f"복사 토스트 = {toast}")
+    check(toast["show"] and toast["text"] == "복사했어요", f"복사 토스트 = {toast}")
     clip = page.evaluate("() => navigator.clipboard.readText().catch(() => '')")
     check(clip == ADMIN_EMAIL, f"클립보드에 이메일 복사됨 ({clip!r})")
 
@@ -289,10 +295,8 @@ with sync_playwright() as p:
         page.wait_for_timeout(120)
         check(page.inner_text("#rvCount") == str(len(review_text)), f"글자 수 카운터 = {page.inner_text('#rvCount')}")
         mail_href = page.get_attribute("#rvMail", "href") or ""
-        mail_decoded = urllib.parse.unquote(mail_href)
-        check(mail_href.startswith("mailto:" + ADMIN_EMAIL + "?subject="), "리뷰 메일 링크 mailto 형식")
-        check("[choiyongho.kr 리뷰]" in mail_decoded and "거르삼" in mail_decoded and "E2E 공유 리뷰 검증" in mail_decoded,
-              f"리뷰 메일 제목·본문 미리 채움: {mail_decoded[:160]}")
+        check(mail_href == "" and page.evaluate("() => document.getElementById('rvMail').tagName") == "BUTTON", "리뷰 메일 버튼은 클릭 시에만 mailto 조합(href 평문 없음)")
+        check(ADMIN_EMAIL not in page.content(), "리뷰 폼 DOM에 이메일 평문 없음")
 
         page.click("#rvSubmit")
         page.wait_for_function(
@@ -311,6 +315,7 @@ with sync_playwright() as p:
                     summaryDisplay: getComputedStyle(document.getElementById('rvSummary')).display,
                     avg: document.getElementById('rvAvgScore').textContent,
                     avgCount: document.getElementById('rvAvgCount').textContent,
+                    listText: document.getElementById('rvList').textContent,
                     tokenKeys: Object.keys(tokens),
                     tokenLen: Object.values(tokens).map(v => String(v).length),
                     delCount: document.querySelectorAll('#rvList .rv-item-del').length,
@@ -331,8 +336,13 @@ with sync_playwright() as p:
         check(rv["count"] == expected_count, f"리뷰 목록 {expected_count}개 (실제 {rv['count']})")
         all_ratings = [r["rating"] for r in before_reviews] + [4]
         expected_avg = f"{sum(all_ratings) / len(all_ratings):.1f}"
-        check(not rv["summaryHidden"] and rv["summaryDisplay"] == "flex" and rv["avg"] == expected_avg and rv["avgCount"] == f"{expected_count}개",
-              f"평균·개수 = {rv['avg']} / {rv['avgCount']} (기대 {expected_avg} / {expected_count}개)")
+        if expected_count >= 3:
+            check(not rv["summaryHidden"] and rv["summaryDisplay"] == "flex" and rv["avg"] == expected_avg and rv["avgCount"] == f"{expected_count}개",
+                  f"평균·개수 = {rv['avg']} / {rv['avgCount']} (기대 {expected_avg} / {expected_count}개)")
+        else:
+            check(rv["summaryHidden"] and rv["summaryDisplay"] == "none" and rv["avg"] == "" and rv["avgCount"] == ""
+                  and "소중한 피드백을 기다리고 있어요." in rv["listText"],
+                  f"리뷰 {expected_count}개(<3): 평균·개수 숨김 + 안내 문구")
         if review_mode == "shared":
             check(rv["tokenKeys"] == [new_item["id"]] and all(n >= 32 for n in rv["tokenLen"]),
                   "내 리뷰 deleteToken 이 localStorage(choiyongho-review-tokens-v1)에 저장됨(값 비노출)")
@@ -365,8 +375,12 @@ with sync_playwright() as p:
             })"""
         )
         check(persisted["count"] == expected_count and review_text in persisted["text"], "리뷰 새로고침 후 유지")
-        check(not persisted["summaryHidden"] and persisted["avg"] == expected_avg and persisted["avgCount"] == f"{expected_count}개",
-              f"새로고침 후 평균·개수 = {persisted['avg']} / {persisted['avgCount']}")
+        if expected_count >= 3:
+            check(not persisted["summaryHidden"] and persisted["avg"] == expected_avg and persisted["avgCount"] == f"{expected_count}개",
+                  f"새로고침 후 평균·개수 = {persisted['avg']} / {persisted['avgCount']}")
+        else:
+            check(persisted["summaryHidden"] and "소중한 피드백을 기다리고 있어요." in persisted["text"],
+                  f"새로고침 후 {expected_count}개(<3): 평균·개수 숨김 + 안내 문구")
 
         # 다른 방문자(빈 localStorage) 컨텍스트 B에서도 보이고 '삭제' 버튼은 없어야 함
         ctx_b = None
@@ -409,8 +423,9 @@ with sync_playwright() as p:
             check(after_del["tokenKeys"] == [], "삭제 후 localStorage 토큰 정리")
             api_end = page.evaluate("() => fetch('/api/reviews', {cache:'no-store'}).then(r => r.json())")
             check(not any(r["id"] == new_item["id"] for r in api_end["reviews"]), "공용 DB에서 삭제 확인")
-            if len(before_reviews) == 0:
-                check(after_del["summaryHidden"] and "첫 번째 피드백을 남겨주세요." in after_del["text"] and "0.0" not in after_del["text"], "전체 삭제 후 빈 상태")
+            if len(before_reviews) < 3:
+                check(after_del["summaryHidden"] and "소중한 피드백을 기다리고 있어요." in after_del["text"] and "0.0" not in after_del["text"],
+                      f"삭제 후 {len(before_reviews)}개(<3): 평균·개수 숨김 + 안내 문구")
             if page_b is not None:
                 page_b.reload(wait_until="networkidle")
                 page_b.wait_for_timeout(500)

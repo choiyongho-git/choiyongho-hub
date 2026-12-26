@@ -840,7 +840,7 @@
 
           <div class="rv-foot">
             <p class="rv-note" id="rvNote">작성한 리뷰는 모든 방문자에게 함께 보여요</p>
-            <a class="btn-subtle" id="rvMail" href="#reviewSection">메일로 관리자께 보내기</a>
+            <button type="button" class="btn-subtle" id="rvMail">메일로 관리자께 보내기</button>
           </div>
           </details>
 
@@ -861,15 +861,13 @@
           <h2 class="section-title" id="contactTitle">연락처</h2>
           <span class="section-line" aria-hidden="true"></span>
         </div>
-        <div class="contact-card fade-up d4" id="contactCard" data-u="cyh050404" data-d="naver.com">
+        <div class="contact-card fade-up d4" id="contactCard">
           <div class="contact-info">
             <span class="rv-label">관리자 문의</span>
-            <span class="contact-mail" id="contactEmail"></span>
-            <noscript><p class="contact-noscript">이메일: cyh050404 (골뱅이) naver.com</p></noscript>
           </div>
           <div class="contact-btns">
-            <button type="button" class="btn-subtle" id="copyEmail" aria-label="관리자 이메일 복사">복사</button>
-            <a class="btn-subtle" id="contactMail" href="#contactSection">메일 보내기</a>
+            <button type="button" class="btn-subtle" id="copyEmail" aria-label="관리자 이메일 복사">이메일 복사</button>
+            <button type="button" class="btn-subtle" id="contactMail">메일 보내기</button>
           </div>
         </div>
       </section>
@@ -936,20 +934,17 @@
          에서만 예전처럼 localStorage에 저장하고,
          보내고 싶은 리뷰는 언제든 메일로 관리자에게 바로 보낼 수 있어요.
          ══════════════════════════════════════════════════════════ */
-      /* 관리자 이메일은 정적 HTML에 평문으로 두지 않고 #contactCard의 data-u + data-d 조합으로 JS에서 합쳐요.
-         (봇의 이메일 수집을 줄이면서 복사·mailto 동작은 그대로 유지) */
-      function adminEmailFromDom() {
-        var card = document.getElementById('contactCard');
-        var u = card ? String(card.getAttribute('data-u') || '').trim() : '';
-        var d = card ? String(card.getAttribute('data-d') || '').trim() : '';
-        return (u && d) ? (u + '@' + d) : '';
+      /* 관리자 이메일은 HTML·화면에 평문으로 두지 않고, 버튼을 눌렀을 때만 JS에서 조합해요.
+         (봇의 이메일 수집 방지 — 이메일 복사·메일 보내기 동작은 그대로) */
+      function adminEmail() {
+        return ['cyh050404', 'naver.com'].join('@');
       }
-      var ADMIN_EMAIL = adminEmailFromDom();
       var REVIEW_KEY = 'choiyongho-reviews-v1';              // 로컬 폴백(서버 DB 없을 때)만 사용
       var REVIEW_TOKENS_KEY = 'choiyongho-review-tokens-v1'; // 내가 남긴 리뷰의 deleteToken { id: token }
       var PROJECTS = ['전체', '거르삼', 'CAU Major Pro'];
       var SHARED_NOTE = '작성한 리뷰는 모든 방문자에게 함께 보여요';
-      var EMPTY_REVIEW_TEXT = '첫 번째 피드백을 남겨주세요.';
+      var EMPTY_REVIEW_TEXT = '소중한 피드백을 기다리고 있어요.';
+      var REVIEW_SUMMARY_MIN = 3; // 리뷰 3개 이상일 때만 평균 별점·개수 노출
       var LOCAL_NOTE = '작성한 리뷰는 현재 이 브라우저에 저장돼요';
       var reviews = [];
       var reviewMode = 'loading'; // loading | shared | local | error
@@ -1098,23 +1093,7 @@
           return;
         }
         reviews.sort(function (a, b) { return b.ts - a.ts; });
-        if (!reviews.length) {
-          /* 리뷰 0개: 0.0 ☆☆☆☆☆ 0개 대신 담백한 안내 한 줄만 */
-          if (summary) summary.hidden = true;
-          list.innerHTML = '<p class="rv-empty rv-empty-first">' + EMPTY_REVIEW_TEXT + '</p>';
-          return;
-        }
-        var total = 0;
-        reviews.forEach(function (r) { total += r.rating; });
-        var avg = total / reviews.length;
-        if (summary) summary.hidden = false;
-        var scoreEl = document.getElementById('rvAvgScore');
-        var starsEl = document.getElementById('rvAvgStars');
-        var countEl = document.getElementById('rvAvgCount');
-        if (scoreEl) scoreEl.textContent = avg.toFixed(1);
-        if (starsEl) starsEl.textContent = starStr(avg);
-        if (countEl) countEl.textContent = reviews.length + '개';
-        list.innerHTML = reviews.map(function (r) {
+        var itemsHtml = reviews.map(function (r) {
           var tag = r.project !== '전체' ? '<span class="rv-item-tag">' + esc(r.project) + '</span>' : '';
           var del = canDeleteReview(r)
             ? '<button type="button" class="rv-item-del" data-del="' + esc(r.id) + '" aria-label="내 리뷰 삭제">삭제</button>'
@@ -1130,6 +1109,26 @@
             '<p class="rv-item-text">' + esc(r.text) + '</p>' +
           '</article>';
         }).join('');
+        var scoreEl = document.getElementById('rvAvgScore');
+        var starsEl = document.getElementById('rvAvgStars');
+        var countEl = document.getElementById('rvAvgCount');
+        if (reviews.length < REVIEW_SUMMARY_MIN) {
+          /* 리뷰 3개 미만: 평균 별점·개수는 숨기고 안내 문구 + 등록된 리뷰 목록만 */
+          if (summary) summary.hidden = true;
+          if (scoreEl) scoreEl.textContent = '';
+          if (starsEl) starsEl.textContent = '';
+          if (countEl) countEl.textContent = '';
+          list.innerHTML = '<p class="rv-empty rv-empty-first">' + EMPTY_REVIEW_TEXT + '</p>' + itemsHtml;
+          return;
+        }
+        var total = 0;
+        reviews.forEach(function (r) { total += r.rating; });
+        var avg = total / reviews.length;
+        if (summary) summary.hidden = false;
+        if (scoreEl) scoreEl.textContent = avg.toFixed(1);
+        if (starsEl) starsEl.textContent = starStr(avg);
+        if (countEl) countEl.textContent = reviews.length + '개';
+        list.innerHTML = itemsHtml;
       }
       function loadSharedReviews(opts) {
         opts = opts || {};
@@ -1171,11 +1170,9 @@
         if (label) label.textContent = selectedRating ? ('별점 ' + selectedRating + '점') : '별점을 선택해 주세요';
         var err = document.getElementById('rvError');
         if (err) err.hidden = true;
-        updateReviewMailto();
       }
-      function updateReviewMailto() {
-        var a = document.getElementById('rvMail');
-        if (!a) return;
+      /* 메일 링크는 클릭할 때만 주소를 조합해요 (HTML·화면에 이메일 평문 미노출) */
+      function reviewMailtoUrl() {
         var projectEl = document.getElementById('rvProject');
         var nickEl = document.getElementById('rvNick');
         var textEl = document.getElementById('rvText');
@@ -1195,24 +1192,23 @@
           '',
           '— choiyongho.kr에서 보냄'
         ].join('\n');
-        a.href = 'mailto:' + ADMIN_EMAIL + '?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(body);
+        return 'mailto:' + adminEmail() + '?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(body);
       }
-      /* 첫 로드: data-u + data-d로 관리자 이메일을 화면에 렌더 (정적 소스 노출 0) */
-      function initContact() {
-        if (!ADMIN_EMAIL) return;
-        var show = document.getElementById('contactEmail');
-        if (show) show.textContent = ADMIN_EMAIL;
-        var mailBtn = document.getElementById('contactMail');
-        if (mailBtn) mailBtn.setAttribute('href', 'mailto:' + ADMIN_EMAIL);
+      function openContactMail() {
+        location.href = 'mailto:' + adminEmail();
+      }
+      function openReviewMail(e) {
+        if (e && e.preventDefault) e.preventDefault();
+        location.href = reviewMailtoUrl();
       }
 
       function copyEmail() {
-        if (!ADMIN_EMAIL) return;
-        var ok = function () { showToast('복사됨'); };
+        var addr = adminEmail();
+        var ok = function () { showToast('복사했어요'); };
         var fallback = function () {
           try {
             var ta = document.createElement('textarea');
-            ta.value = ADMIN_EMAIL;
+            ta.value = addr;
             ta.setAttribute('readonly', '');
             ta.style.position = 'fixed';
             ta.style.top = '-1000px';
@@ -1229,14 +1225,13 @@
           }
         };
         if (navigator.clipboard && navigator.clipboard.writeText) {
-          navigator.clipboard.writeText(ADMIN_EMAIL).then(ok, fallback);
+          navigator.clipboard.writeText(addr).then(ok, fallback);
         } else {
           fallback();
         }
       }
 
-      /* 첫 로드: 관리자 이메일 렌더 + 공용 DB에서 리뷰 불러오기 (mode:'local'이면 브라우저 저장으로 폴백) */
-      initContact();
+      /* 첫 로드: 공용 DB에서 리뷰 불러오기 (mode:'local'이면 브라우저 저장으로 폴백) */
       applyModeNote();
       renderReviews();
       loadSharedReviews();
@@ -1268,9 +1263,9 @@
       }
 
       var nickEl = document.getElementById('rvNick');
-      if (nickEl) nickEl.addEventListener('input', function () { hideReviewError(); updateReviewMailto(); });
+      if (nickEl) nickEl.addEventListener('input', hideReviewError);
       var projEl = document.getElementById('rvProject');
-      if (projEl) projEl.addEventListener('change', function () { hideReviewError(); updateReviewMailto(); });
+      if (projEl) projEl.addEventListener('change', hideReviewError);
       var textEl = document.getElementById('rvText');
       if (textEl) {
         textEl.addEventListener('input', function () {
@@ -1278,11 +1273,10 @@
           if (countEl) countEl.textContent = String(textEl.value.length);
           var err = document.getElementById('rvError');
           if (err) err.hidden = true;
-          updateReviewMailto();
         });
       }
       var mailEl = document.getElementById('rvMail');
-      if (mailEl) mailEl.addEventListener('click', updateReviewMailto);
+      if (mailEl) mailEl.addEventListener('click', openReviewMail);
 
       var submitBtn = document.getElementById('rvSubmit');
       function setSubmitBusy(busy) {
@@ -1457,8 +1451,8 @@
 
       var copyBtn = document.getElementById('copyEmail');
       if (copyBtn) copyBtn.addEventListener('click', copyEmail);
-
-      updateReviewMailto();
+      var contactMailBtn = document.getElementById('contactMail');
+      if (contactMailBtn) contactMailBtn.addEventListener('click', openContactMail);
 
       var yearEl = document.getElementById('year');
       if (yearEl) yearEl.textContent = String(new Date().getFullYear());
