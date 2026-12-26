@@ -1,7 +1,7 @@
 # choiyongho.kr — 최용호 통합 자기소개 허브
 
 최용호의 인스타그램 바이오·개인 소개용 **원페이지 허브**입니다.
-히어로는 이름 **`최용호`** 만 두고, `가는중인곳`, `CAU Major Pro` 두 실제 서비스 카드를 연결합니다.
+히어로는 이름 **`최용호`** 만 두고, `거르삼`, `CAU Major Pro` 두 실제 서비스 카드를 연결합니다. (2026-12-26 `가는중인곳` → `거르삼` 교체)
 
 디자인은 **블랙 & 화이트 모노크롬**(라이트 `#FFFFFF`/`#0A0A0A`, 다크 `#0A0A0A`/`#FFFFFF`, 무채색 그레이만 사용)입니다.
 
@@ -67,8 +67,9 @@
    | 호스트 | 타입 | 값 | 연결 프로젝트 |
    |---|---|---|---|
    | `@` (apex, 루트) | `A` | `216.198.79.1` | `choiyongho-hub` → 이 허브 `choiyongho.kr` |
-   | `place` | `CNAME` | `b3dc39a9e6416011.vercel-dns-017.com.` | `yongho` → 가는중인곳 `place.choiyongho.kr` |
+   | `place` | `CNAME` | `b3dc39a9e6416011.vercel-dns-017.com.` | `yongho` → 가는중인곳 `place.choiyongho.kr` (허브에서는 2026-12-26부터 거르삼으로 교체) |
    | `cau` | `CNAME` | `b2a9a9e15cb41c9e.vercel-dns-017.com.` | `caumajor-pro-cyh` → CAU Major Pro `cau.choiyongho.kr` |
+   | `rjfm3` | `CNAME` | GitHub Pages (`top3-eats` 저장소 `CNAME`) | 거르삼 `rjfm3.choiyongho.kr` (2026-12-26 연결) |
 
    - 값은 Vercel 각 프로젝트의 **Settings → Domains → DNS Records**에 실제로 표시된 프로젝트 전용 값입니다. (마지막 `.`까지 그대로 입력)
    - 기존에 `@`에 다른 `A`/`AAAA` 레코드가 있으면 지우고 위 `A`만 남깁니다.
@@ -76,12 +77,12 @@
 2. **`index.html`의 `LINKS` 두 줄 (교체 완료)**
    ```js
    var LINKS = {
-     place: 'https://place.choiyongho.kr',
-     cau:   'https://cau.choiyongho.kr'
+     georeusam: 'https://rjfm3.choiyongho.kr',
+     cau:       'https://cau.choiyongho.kr'
    };
    ```
    (같은 파일 카드의 `href` 폴백 값도 같이 바꿔 두면 JS 없이도 동작합니다.)
-3. 세 주소 모두 HTTPS로 열리는지 확인: `https://choiyongho.kr`, `https://place.choiyongho.kr`, `https://cau.choiyongho.kr`
+3. 주소 모두 HTTPS로 열리는지 확인: `https://choiyongho.kr`, `https://rjfm3.choiyongho.kr`, `https://cau.choiyongho.kr`
 
 ## 배포
 

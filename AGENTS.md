@@ -18,8 +18,8 @@
 - 색·라운드·간격·글자 크기·그림자 등 모든 토큰은 `:root` 와 `html[data-theme="dark"]`의 CSS 변수에만 정의한다.
 - 파비콘 `icon.svg` + iOS 홈 화면용 `apple-touch-icon.png`(180×180), 공유 미리보기 `og.png`(1200×630). `<head>`에 JSON-LD(WebSite/Person) 포함.
 - **히어로**: `최용호` 제목(h1)만 두는 초미니멀 — 아바타·바이오·태그라인 배지 없음 (2026-12-24 정리).
-- 카드: `.projects` 안의 `a.card` 2개(가는중인곳 · CAU Major Pro, 모두 `LIVE`). 준비 중(`SOON`) 카드는 두지 않는다.
-- **리뷰 (`#reviewSection`)**: Projects 아래 모노크롬 카드. `★ 리뷰 남기기` 접이식 `#rvFold`가 **기본 접힘**(목록·평균은 펼치지 않아도 보임). 별점 1~5(★/☆), 닉네임(기본 익명), 프로젝트 선택(전체/가는중인곳/CAU Major Pro), 300자 리뷰. **공용 DB(Upstash Redis · `api/reviews.js`)** 에 저장해 모든 방문자가 실시간 공유: `GET/POST/DELETE /api/reviews` (키 `reviews:hub`, 최신 200개), `GET` 응답 필드는 `{ id, rating, nickname, project, text, createdAt }` 만(deleteToken·ipHash 비노출). 내가 남긴 리뷰의 `deleteToken` 은 `localStorage['choiyongho-review-tokens-v1']` 에만 저장해 **삭제 버튼은 내 리뷰에만** 표시. 안내 문구 `작성한 리뷰는 모든 방문자에게 함께 보여요` + `메일로 관리자께 보내기`(`mailto:cyh050404@naver.com`, 제목 `[choiyongho.kr 리뷰]`). 서버 env가 없는 환경(`mode:'local'`)에서만 `localStorage['choiyongho-reviews-v1']` 로 폴백.
+- 카드: `.projects` 안의 `a.card` 2개(거르삼 · CAU Major Pro, 모두 `LIVE`). 준비 중(`SOON`) 카드는 두지 않는다.
+- **리뷰 (`#reviewSection`)**: Projects 아래 모노크롬 카드. `★ 리뷰 남기기` 접이식 `#rvFold`가 **기본 접힘**(목록·평균은 펼치지 않아도 보임). 별점 1~5(★/☆), 닉네임(기본 익명), 프로젝트 선택(전체/거르삼/CAU Major Pro), 300자 리뷰. **공용 DB(Upstash Redis · `api/reviews.js`)** 에 저장해 모든 방문자가 실시간 공유: `GET/POST/DELETE /api/reviews` (키 `reviews:hub`, 최신 200개), `GET` 응답 필드는 `{ id, rating, nickname, project, text, createdAt }` 만(deleteToken·ipHash 비노출). 내가 남긴 리뷰의 `deleteToken` 은 `localStorage['choiyongho-review-tokens-v1']` 에만 저장해 **삭제 버튼은 내 리뷰에만** 표시. 안내 문구 `작성한 리뷰는 모든 방문자에게 함께 보여요` + `메일로 관리자께 보내기`(`mailto:cyh050404@naver.com`, 제목 `[choiyongho.kr 리뷰]`). 서버 env가 없는 환경(`mode:'local'`)에서만 `localStorage['choiyongho-reviews-v1']` 로 폴백.
 - **리뷰 API (`api/reviews.js`)**: Vercel Serverless Function(의존성 0, `fetch`로 Upstash REST). env `KV_REST_API_URL`·`KV_REST_API_TOKEN`(Vercel Upstash 연동 자동 주입, DB `yongho-reviews-db` 공용) / 선택 알림 훅 `NOTIFY_WEBHOOK_URL`(새 리뷰 JSON POST) 또는 `RESEND_API_KEY`(→ `NOTIFY_TO_EMAIL`, 기본 `cyh050404@naver.com` 로 메일). IP 해시 기준 10초에 1개·1시간에 10개 제한, `X-Delete-Token` 검증 후 삭제.
 - **관리자 문의 (`#contactSection`)**: Review 아래·푸터 위 카드. `cyh050404@naver.com` + `복사`(토스트 `복사됨`) / `메일 보내기`(`mailto:`).
 
@@ -27,16 +27,17 @@
 
 | 바꿀 것 | 위치 |
 |---|---|
-| 서비스 URL (`place`, `cau`, …) | `index.html` 스크립트 맨 위 `LINKS` 상수 **한 곳**. 카드 `href`는 JS 미동작 폴백이므로 같이 맞춰 둔다. |
+| 서비스 URL (`georeusam`, `cau`, …) | `index.html` 스크립트 맨 위 `LINKS` 상수 **한 곳**. 카드 `href`는 JS 미동작 폴백이므로 같이 맞춰 둔다. |
 | 프로젝트 카드 추가/수정 | `index.html` `.projects` 안의 카드 블록 + `LINKS` 한 줄 |
 | 히어로·메타 문구 | `index.html` `.hero` (h1 `최용호`만) · `<head>` title/description/OG/Twitter |
 | 색상·다크 테마 | `index.html` `<style>` 상단 CSS 변수 (무채색만 유지 — 컬러 값 넣지 말 것) |
 | 메타·OG·canonical | `index.html` `<head>` (현재 `https://choiyongho.kr/` 기준) |
 
-## 현재 링크 (커스텀 서브도메인 · 2026-12-23 연결 완료)
+## 현재 링크 (커스텀 서브도메인 · 2026-12-26 기준)
 
-- `place` → https://place.choiyongho.kr
-- `cau` → https://cau.choiyongho.kr
+- `georeusam` → https://rjfm3.choiyongho.kr (거르삼 · GitHub Pages `top3-eats`)
+- `cau` → https://cau.choiyongho.kr (CAU Major Pro)
+- 참고: `https://place.choiyongho.kr`(가는중인곳 · `yongho`)는 허브에서 2026-12-26 `거르삼`으로 교체됐다. 리뷰 프로젝트 값도 `거르삼`이고, 옛 `가는중인곳` 값은 API·프론트에서 `거르삼`으로 읽힌다.
 
 ## 배포·검증
 
@@ -48,7 +49,7 @@
   - 카드 링크 2개 정상(`href`), 준비 중 카드 비링크
   - 리뷰: `GET /api/reviews` mode·필드 스키마, 작성→공용 목록·평균·새로고침 유지, **빈 localStorage 컨텍스트 B에서 보임+삭제 버튼 없음**, 내 컨텍스트 A에서 삭제→DB·컨텍스트 B에서 사라짐·가짜 리뷰 0개 정리, 관리자 문의 복사/토스트·mailto, 노출 이메일이 관리자 문의 1개뿐인지
   - 핸들러 단위 테스트: `node --test tests/reviews-handler.test.js`
-- 스크린샷 저장 위치: `/workspace/screenshots/choiyongho-hub/` (`mobile-light.png`, `mobile-dark.png`)
+- 스크린샷 저장 위치: `/workspace/screenshots/choiyongho-hub/` (`mobile-light.png`, `mobile-dark.png`) · 거르삼 교체 검증은 `choiyongho-hub-georeusam/`
 
 ## 도메인 연결 체크리스트 (2026-12-23 완료)
 
@@ -61,5 +62,5 @@
    | `cau` | `CNAME` | `b2a9a9e15cb41c9e.vercel-dns-017.com.` | `caumajor-pro-cyh` (`cau.choiyongho.kr`) |
 
    세 도메인은 해당 Vercel 프로젝트의 Settings → Domains에 추가되어 있고 `Valid Configuration`·HTTPS 인증서 발급 완료.
-2. `LINKS` 두 줄을 `https://place.choiyongho.kr`, `https://cau.choiyongho.kr`로 교체 (+ 카드 `href` 폴백) — 완료.
+2. `LINKS` 두 줄을 `https://rjfm3.choiyongho.kr`(거르삼), `https://cau.choiyongho.kr`로 교체 (+ 카드 `href` 폴백) — 완료 (2026-12-26 가는중인곳 → 거르삼).
 3. 세 도메인 모두 HTTP 200 확인 완료.

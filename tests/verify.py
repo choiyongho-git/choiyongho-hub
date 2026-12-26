@@ -25,7 +25,7 @@ BASE = sys.argv[1].rstrip("/") if len(sys.argv) > 1 else "http://localhost:8080"
 SHOT_DIR = sys.argv[2] if len(sys.argv) > 2 else "/workspace/screenshots/choiyongho-hub"
 
 EXPECT_LINKS = {
-    "place": "https://place.choiyongho.kr",
+    "georeusam": "https://rjfm3.choiyongho.kr",
     "cau": "https://cau.choiyongho.kr",
 }
 # 공개가 허용된 유일한 이메일은 관리자 문의(cyh050404@naver.com)뿐 — 그 외 연락처·개인정보는 금지
@@ -87,9 +87,10 @@ with sync_playwright() as p:
           f"모바일 라이트: 가로 overflow 없음 (scrollWidth {m['scrollWidth']} <= {m['innerWidth']})")
     check(m["theme"] == "light", "모바일 라이트: 기본 테마가 light")
     check(m["h1"].strip() == "최용호", f"h1 = {m['h1']!r}")
-    for word in ["가는중인곳", "CAU Major Pro", "LIVE", "동네만 찍으면 코스·맛집·놀거리 바로 추천", "중앙대 복수전공·전과 학점·재수강·포기 계산기"]:
+    for word in ["거르삼", "광고 없이 거른 맛집 3곳", "CAU Major Pro", "LIVE", "중앙대 복수전공·전과 학점·재수강·포기 계산기"]:
         check(word in m["text"], f"문구 노출: {word}")
-    for gone in ["일상에서 필요한 걸 직접 만들고 있어요.", "CYH · BUILD & MAKE", "다음 프로젝트 준비 중", "SOON", "곧 추가될 서비스"]:
+    for gone in ["일상에서 필요한 걸 직접 만들고 있어요.", "CYH · BUILD & MAKE", "다음 프로젝트 준비 중", "SOON", "곧 추가될 서비스",
+                 "가는중인곳", "동네만 찍으면 코스·맛집·놀거리 바로 추천", "place.choiyongho.kr"]:
         check(gone not in m["text"], f"제거된 문구 미노출: {gone!r}")
     for bad in FORBIDDEN:
         check(bad not in m["text"], f"개인정보 미노출: {bad!r}")
@@ -112,13 +113,30 @@ with sync_playwright() as p:
     )
     check(meta["title"] == "최용호 · choiyongho.kr", f"title = {meta['title']!r}")
     for key in ["desc", "og", "tw"]:
-        check("일상에서 필요한 걸 직접 만들고 있어요" not in meta[key] and "가는중인곳" in meta[key] and "CAU Major Pro" in meta[key]
+        check("일상에서 필요한 걸 직접 만들고 있어요" not in meta[key] and "거르삼" in meta[key] and "CAU Major Pro" in meta[key]
+              and "가는중인곳" not in meta[key] and "place.choiyongho.kr" not in meta[key]
               and meta[key].startswith("최용호"), f"메타 {key} 정리 = {meta[key]!r}")
     check("CYH" not in meta["ogTitle"] and "Build" not in meta["ogTitle"] and "최용호" in meta["ogTitle"], f"og:title = {meta['ogTitle']!r}")
     check("CYH" not in meta["twTitle"] and "Build" not in meta["twTitle"] and "최용호" in meta["twTitle"], f"twitter:title = {meta['twTitle']!r}")
     check((not meta["avatar"]) and (not meta["bio"]) and (not meta["tagline"]), "히어로 미니멀: 아바타·바이오·태그라인 제거")
     check(not meta["soonCard"], "SOON 준비 중 카드 제거")
     check(meta["foldOpen"] is False, "리뷰 작성 폼은 기본 접힘")
+
+    # JSON-LD: 프로젝트 2개(거르삼 · CAU Major Pro)만, 옛 가는중인곳 흔적 0
+    ld = page.evaluate("""() => {
+        const el = document.querySelector('script[type="application/ld+json"]');
+        if (!el) return { ok: false, raw: '', names: [], urls: [] };
+        try {
+            const j = JSON.parse(el.textContent);
+            const list = (j['@graph'] || []).find(x => x['@type'] === 'ItemList') || {};
+            const items = list.itemListElement || [];
+            return { ok: true, raw: el.textContent, names: items.map(i => (i.item || {}).name), urls: items.map(i => (i.item || {}).url) };
+        } catch (e) { return { ok: false, raw: el.textContent, names: [], urls: [] }; }
+    }""")
+    check(ld["ok"], "JSON-LD 파싱 성공")
+    check(ld["names"] == ["거르삼", "CAU Major Pro"], f"JSON-LD 프로젝트 이름 = {ld['names']}")
+    check(ld["urls"] == [EXPECT_LINKS["georeusam"], EXPECT_LINKS["cau"]], f"JSON-LD 프로젝트 URL = {ld['urls']}")
+    check("가는중인곳" not in ld["raw"] and "place.choiyongho.kr" not in ld["raw"], "JSON-LD에 옛 가는중인곳·place 주소 없음")
 
     # 모노크롬 확인: 배경·카드·아바타·아이콘·글자색 전부 무채색(R=G=B)
     colors = page.evaluate(
@@ -157,13 +175,30 @@ with sync_playwright() as p:
         }))"""
     )
     check(len(cards) == 2, f"사이트 카드 2개 (실제 {len(cards)})")
-    check(cards[0]["tag"] == "A" and cards[0]["link"] == "place" and cards[0]["href"] == EXPECT_LINKS["place"]
-          and cards[0]["target"] == "_blank" and "noopener" in (cards[0]["rel"] or ""),
-          f"카드1 가는중인곳 링크 = {cards[0]['href']}")
+    check(cards[0]["tag"] == "A" and cards[0]["link"] == "georeusam" and cards[0]["href"] == EXPECT_LINKS["georeusam"]
+          and cards[0]["target"] == "_blank" and "noopener" in (cards[0]["rel"] or "")
+          and (cards[0]["title"] or "").strip() == "거르삼",
+          f"카드1 거르삼 링크 = {cards[0]['href']} ({cards[0]['title']!r})")
     check(cards[1]["tag"] == "A" and cards[1]["link"] == "cau" and cards[1]["href"] == EXPECT_LINKS["cau"]
-          and cards[1]["target"] == "_blank" and "noopener" in (cards[1]["rel"] or ""),
+          and cards[1]["target"] == "_blank" and "noopener" in (cards[1]["rel"] or "")
+          and (cards[1]["title"] or "").strip() == "CAU Major Pro",
           f"카드2 CAU Major Pro 링크 = {cards[1]['href']}")
     check("LIVE" in (cards[0]["pill"] or "") and "LIVE" in (cards[1]["pill"] or ""), "상태 pill: LIVE / LIVE")
+
+    # 거르삼 카드 클릭 → 새 창에서 https://rjfm3.choiyongho.kr 열림
+    try:
+        with ctx.expect_page(timeout=15000) as popup_info:
+            page.locator('.projects .card[data-link="georeusam"]').click()
+        popup = popup_info.value
+        popup.wait_for_load_state("domcontentloaded", timeout=20000)
+        popup_url = popup.url
+        check(popup_url.startswith(EXPECT_LINKS["georeusam"]), f"거르삼 카드 클릭 → 새 창 {popup_url}")
+        popup.close()
+    except Exception as e:
+        check(False, f"거르삼 카드 클릭 이동 실패: {e}")
+    page.bring_to_front()
+    page.wait_for_timeout(200)
+
 
     # ── 노출 이메일은 관리자 문의 1개뿐 ─────────────────────
     emails = sorted(set(EMAIL_RE.findall(m["text"])))
@@ -199,7 +234,7 @@ with sync_playwright() as p:
     check(contact["headings"] == ["Projects", "Review", "Contact"], f"섹션 제목 = {contact['headings']}")
     check(contact["starCount"] == 5, f"별점 버튼 5개 (실제 {contact['starCount']})")
     check(contact["maxLen"] == "300", f"리뷰 textarea maxlength = {contact['maxLen']}")
-    check(contact["projectOpts"] == ["전체", "가는중인곳", "CAU Major Pro"], f"프로젝트 선택지 = {contact['projectOpts']}")
+    check(contact["projectOpts"] == ["전체", "거르삼", "CAU Major Pro"], f"프로젝트 선택지 = {contact['projectOpts']}")
     check("© 2026 최용호 · choiyongho.kr" in contact["footer"], f"푸터 문구 = {contact['footer'].strip()!r}")
     check(contact["reviewMailHref"].startswith("mailto:" + ADMIN_EMAIL), "리뷰 메일 버튼 mailto 링크")
 
@@ -240,14 +275,14 @@ with sync_playwright() as p:
 
         page.click("#rvStars .rv-star[data-star='4']")
         page.fill("#rvNick", "테스터")
-        page.select_option("#rvProject", label="CAU Major Pro")
+        page.select_option("#rvProject", label="거르삼")
         page.fill("#rvText", review_text)
         page.wait_for_timeout(120)
         check(page.inner_text("#rvCount") == str(len(review_text)), f"글자 수 카운터 = {page.inner_text('#rvCount')}")
         mail_href = page.get_attribute("#rvMail", "href") or ""
         mail_decoded = urllib.parse.unquote(mail_href)
         check(mail_href.startswith("mailto:" + ADMIN_EMAIL + "?subject="), "리뷰 메일 링크 mailto 형식")
-        check("[choiyongho.kr 리뷰]" in mail_decoded and "CAU Major Pro" in mail_decoded and "E2E 공유 리뷰 검증" in mail_decoded,
+        check("[choiyongho.kr 리뷰]" in mail_decoded and "거르삼" in mail_decoded and "E2E 공유 리뷰 검증" in mail_decoded,
               f"리뷰 메일 제목·본문 미리 채움: {mail_decoded[:160]}")
 
         page.click("#rvSubmit")
@@ -281,7 +316,7 @@ with sync_playwright() as p:
         if new_item:
             created_ids.append(new_item["id"])
         one = new_item["text"] if new_item else ""
-        check("★★★★☆" in one and "테스터" in one and "CAU Major Pro" in one and review_text in one and "삭제" in one,
+        check("★★★★☆" in one and "테스터" in one and "거르삼" in one and review_text in one and "삭제" in one,
               f"리뷰 항목 내용 = {one!r}")
         expected_count = len(before_reviews) + 1
         check(rv["count"] == expected_count, f"리뷰 목록 {expected_count}개 (실제 {rv['count']})")
@@ -294,7 +329,7 @@ with sync_playwright() as p:
                   "내 리뷰 deleteToken 이 localStorage(choiyongho-review-tokens-v1)에 저장됨(값 비노출)")
             check(rv["delCount"] == rv["count"], f"내 리뷰(이 브라우저 작성) 모두 삭제 버튼 표시 ({rv['delCount']}/{rv['count']})")
             api_after = page.evaluate("() => fetch('/api/reviews', {cache:'no-store'}).then(r => r.json())")
-            check(any(r["id"] == new_item["id"] and r["text"] == review_text and r["rating"] == 4 and r["nickname"] == "테스터" and r["project"] == "CAU Major Pro" for r in api_after["reviews"]),
+            check(any(r["id"] == new_item["id"] and r["text"] == review_text and r["rating"] == 4 and r["nickname"] == "테스터" and r["project"] == "거르삼" for r in api_after["reviews"]),
                   "공용 DB에 새 리뷰 저장 확인(공개 필드)")
             check(all("deleteToken" not in r and "ipHash" not in r for r in api_after["reviews"]), "공용 GET 응답에 비밀값 없음")
             check(rv["textCleared"] and rv["starsOn"] == 0, "제출 후 입력 폼 초기화")

@@ -11,7 +11,7 @@
             최신순(최대 200개). deleteToken·ipHash 는 절대 내려보내지 않는다.
           → 200 { ok:true, mode:'local', site, count:0, reviews: [] } (환경변수 없음)
 
-   POST   /api/reviews  body: { rating, text, nickname?, project? }  project: 전체 | 가는중인곳 | CAU Major Pro (기본 전체)
+   POST   /api/reviews  body: { rating, text, nickname?, project? }  project: 전체 | 거르삼 | CAU Major Pro (기본 전체)
           → 201 { ok:true, mode:'shared', site, review:{...}, deleteToken }
             deleteToken 은 만든 사람에게 1회만 — 이후 삭제(DELETE)에만 사용.
           → 400/429/502/503 { ok:false, reason, message }
@@ -32,7 +32,8 @@ var crypto = require('node:crypto');
 var SITE_ID = 'hub';
 var SITE_NAME = 'choiyongho.kr';
 var NS = 'reviews:hub';                       // ← 같은 DB를 쓰는 cau(reviews:cau)와 키 네임스페이스 분리
-var PROJECTS = ['전체', '가는중인곳', 'CAU Major Pro'];
+var PROJECTS = ['전체', '거르삼', 'CAU Major Pro'];
+var PROJECT_ALIASES = { '가는중인곳': '거르삼' }; // 2026-12-26 프로젝트 이름 변경 전 저장된 리뷰 호환(읽기·쓰기 모두)
 var FIXED_PROJECT = null;                     // null이면 클라이언트가 보낸 project 사용 (허브 리뷰)
 var ADMIN_EMAIL = 'cyh050404@naver.com';
 
@@ -171,6 +172,7 @@ function cleanNick(v) {
 function pickProject(v) {
   if (FIXED_PROJECT) return FIXED_PROJECT;
   var s = String(v == null ? '' : v).trim();
+  if (PROJECT_ALIASES[s]) s = PROJECT_ALIASES[s];
   return PROJECTS.indexOf(s) >= 0 ? s : '전체';
 }
 

@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
   <title>최용호 · choiyongho.kr</title>
-  <meta name="description" content="최용호 — 가는중인곳(전국 놀거리·맛집 가이드), CAU Major Pro(중앙대 복수전공·전과 학점 계산기)." />
+  <meta name="description" content="최용호 — 거르삼(광고 없이 거른 맛집 3곳), CAU Major Pro(중앙대 복수전공·전과 학점 계산기)." />
   <meta name="author" content="최용호" />
   <meta name="robots" content="index,follow,max-image-preview:large" />
   <meta name="theme-color" id="themeColor" content="#FFFFFF" />
@@ -15,18 +15,18 @@
   <meta property="og:site_name" content="최용호" />
   <meta property="og:locale" content="ko_KR" />
   <meta property="og:title" content="최용호 · choiyongho.kr" />
-  <meta property="og:description" content="최용호 — 가는중인곳(전국 놀거리·맛집 가이드), CAU Major Pro(중앙대 복수전공·전과 학점 계산기)." />
+  <meta property="og:description" content="최용호 — 거르삼(광고 없이 거른 맛집 3곳), CAU Major Pro(중앙대 복수전공·전과 학점 계산기)." />
   <meta property="og:url" content="https://choiyongho.kr/" />
   <meta property="og:image" content="https://choiyongho.kr/og.png" />
   <meta property="og:image:type" content="image/png" />
   <meta property="og:image:width" content="1200" />
   <meta property="og:image:height" content="630" />
-  <meta property="og:image:alt" content="최용호 — 가는중인곳, CAU Major Pro" />
+  <meta property="og:image:alt" content="최용호 — 거르삼, CAU Major Pro" />
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" content="최용호 · choiyongho.kr" />
-  <meta name="twitter:description" content="최용호 — 가는중인곳(전국 놀거리·맛집 가이드), CAU Major Pro(중앙대 복수전공·전과 학점 계산기)." />
+  <meta name="twitter:description" content="최용호 — 거르삼(광고 없이 거른 맛집 3곳), CAU Major Pro(중앙대 복수전공·전과 학점 계산기)." />
   <meta name="twitter:image" content="https://choiyongho.kr/og.png" />
-  <meta name="twitter:image:alt" content="최용호 — 가는중인곳, CAU Major Pro" />
+  <meta name="twitter:image:alt" content="최용호 — 거르삼, CAU Major Pro" />
 
   <link rel="icon" type="image/svg+xml" href="/icon.svg" sizes="any" />
   <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
@@ -58,10 +58,10 @@
             "position": 1,
             "item": {
               "@type": "WebApplication",
-              "name": "가는중인곳",
-              "description": "동네만 찍으면 코스·맛집·놀거리 바로 추천",
-              "url": "https://place.choiyongho.kr",
-              "applicationCategory": "TravelApplication",
+              "name": "거르삼",
+              "description": "광고 없이 거른 맛집 3곳",
+              "url": "https://rjfm3.choiyongho.kr",
+              "applicationCategory": "LifestyleApplication",
               "operatingSystem": "Web",
               "inLanguage": "ko-KR"
             }
@@ -724,21 +724,20 @@
             🔗 카드 링크는 아래 스크립트의 LINKS 상수에서 한 곳에 관리합니다.
                (href는 JS 미동작 시를 위한 폴백 — 도메인 연결 후에는 LINKS만 바꾸면 됩니다)
           -->
-          <a class="card fade-up d2" data-link="place"
-             href="https://place.choiyongho.kr" target="_blank" rel="noopener noreferrer"
-             aria-label="가는중인곳 — 새 창에서 열기">
+          <a class="card fade-up d2" data-link="georeusam"
+             href="https://rjfm3.choiyongho.kr" target="_blank" rel="noopener noreferrer"
+             aria-label="거르삼 — 새 창에서 열기">
             <div class="icon-box" aria-hidden="true">
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
-                <circle cx="12" cy="12" r="9.5" />
-                <polygon points="16.2 7.8 14.1 14.1 7.8 16.2 9.9 9.9 16.2 7.8" />
+                <path d="M22 3H2l8 9.46V19l4 2v-8.54L22 3z" />
               </svg>
             </div>
             <div class="card-body">
               <div class="card-head">
-                <span class="card-title">가는중인곳</span>
+                <span class="card-title">거르삼</span>
                 <span class="pill pill--live">LIVE</span>
               </div>
-              <p class="card-sub">동네만 찍으면 코스·맛집·놀거리 바로 추천</p>
+              <p class="card-sub">광고 없이 거른 맛집 3곳</p>
             </div>
             <span class="arrow" aria-hidden="true">
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 5 7 7-7 7" /></svg>
@@ -802,7 +801,7 @@
                 <label class="rv-label" for="rvProject">프로젝트</label>
                 <select class="rv-select" id="rvProject">
                   <option value="전체">전체</option>
-                  <option value="가는중인곳">가는중인곳</option>
+                  <option value="거르삼">거르삼</option>
                   <option value="CAU Major Pro">CAU Major Pro</option>
                 </select>
               </div>
@@ -869,11 +868,11 @@
       /* ══════════════════════════════════════════════════════════
          🔗 사이트 주소 (여기 두 줄만 바꾸면 모든 카드 링크가 바뀝니다)
          도메인 연결 후:
-           place → https://place.choiyongho.kr
-           cau   → https://cau.choiyongho.kr
+           georeusam → https://rjfm3.choiyongho.kr
+           cau       → https://cau.choiyongho.kr
          ══════════════════════════════════════════════════════════ */
       var LINKS = {
-        place: 'https://place.choiyongho.kr',
+        georeusam: 'https://rjfm3.choiyongho.kr',
         cau: 'https://cau.choiyongho.kr'
       };
 
@@ -921,7 +920,8 @@
       var ADMIN_EMAIL = 'cyh050404@naver.com';
       var REVIEW_KEY = 'choiyongho-reviews-v1';              // 로컬 폴백(서버 DB 없을 때)만 사용
       var REVIEW_TOKENS_KEY = 'choiyongho-review-tokens-v1'; // 내가 남긴 리뷰의 deleteToken { id: token }
-      var PROJECTS = ['전체', '가는중인곳', 'CAU Major Pro'];
+      var PROJECTS = ['전체', '거르삼', 'CAU Major Pro'];
+      var PROJECT_ALIASES = { '가는중인곳': '거르삼' }; // 2026-12-26 이름 변경 전 저장된 리뷰 호환
       var SHARED_NOTE = '작성한 리뷰는 모든 방문자에게 함께 보여요';
       var LOCAL_NOTE = '작성한 리뷰는 현재 이 브라우저에 저장돼요';
       var reviews = [];
@@ -978,6 +978,7 @@
         if (!r || typeof r !== 'object') return null;
         var rating = Math.round(Number(r.rating) || 0);
         var project = String(r.project || '전체');
+        if (PROJECT_ALIASES[project]) project = PROJECT_ALIASES[project];
         var text = String(r.text == null ? '' : r.text).slice(0, 300);
         if (rating < 1 || rating > 5 || !text) return null;
         var createdAt = String(r.createdAt || '');
@@ -1003,6 +1004,7 @@
         return arr.filter(function (r) { return r && typeof r === 'object'; }).map(function (r) {
           var rating = Math.round(Number(r.rating) || 0);
           var project = String(r.project || '전체');
+          if (PROJECT_ALIASES[project]) project = PROJECT_ALIASES[project];
           var createdAt = r.createdAt ? String(r.createdAt) : (r.ts ? new Date(Number(r.ts)).toISOString() : '');
           return {
             id: String(r.id || ('r' + Date.now().toString(36) + Math.random().toString(36).slice(2, 7))),

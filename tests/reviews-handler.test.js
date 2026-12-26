@@ -86,6 +86,8 @@ test('GET shared: deleteToken·ipHash 제외, 최신순, 필드 스키마 정확
   assert.equal(r.json.count, 2);
   assert.deepEqual(r.json.reviews.map((x) => x.id), ['b', 'a']);
   assert.deepEqual(Object.keys(r.json.reviews[0]).sort(), ['createdAt', 'id', 'nickname', 'project', 'rating', 'text']);
+  // 2026-12-26 이름 변경: 예전 '가는중인곳'으로 저장된 리뷰는 '거르삼'으로 읽힌다 (원본 DB 레코드는 그대로)
+  assert.equal(r.json.reviews[1].project, '거르삼');
   const raw = JSON.stringify(r.json);
   assert.equal(raw.includes('secret-b'), false);
   assert.equal(raw.includes('hash-b'), false);
@@ -123,7 +125,7 @@ test('POST 성공: 201 + deleteToken 1회 반환, 저장 레코드에 ipHash·de
   setEnv();
   const store = makeStore();
   installFetch(store);
-  const r = await call('POST', { rating: 5, text: '<script>alert(1)</script> 좋아요', nickname: '테스터', project: '가는중인곳' });
+  const r = await call('POST', { rating: 5, text: '<script>alert(1)</script> 좋아요', nickname: '테스터', project: '거르삼' });
   assert.equal(r.status, 201);
   assert.equal(r.json.ok, true);
   assert.equal(r.json.mode, 'shared');
@@ -131,7 +133,7 @@ test('POST 성공: 201 + deleteToken 1회 반환, 저장 레코드에 ipHash·de
   assert.ok(r.json.deleteToken.length >= 32);
   assert.equal(r.json.review.rating, 5);
   assert.equal(r.json.review.nickname, '테스터');
-  assert.equal(r.json.review.project, '가는중인곳');
+  assert.equal(r.json.review.project, '거르삼');
   assert.equal(r.json.review.id, r.json.review.id.trim());
   assert.equal('deleteToken' in r.json.review, false);
   assert.equal('ipHash' in r.json.review, false);
@@ -159,6 +161,13 @@ test('POST project 검증: 허용되지 않은 값은 전체로, 생략도 전�
   const r3 = await call('POST', { rating: 4, text: '허브 리뷰3', project: 'CAU Major Pro' });
   assert.equal(r3.status, 201);
   assert.equal(r3.json.review.project, 'CAU Major Pro');
+  const r4 = await call('POST', { rating: 4, text: '허브 리뷰4', project: '거르삼' });
+  assert.equal(r4.status, 201);
+  assert.equal(r4.json.review.project, '거르삼');
+  // 옛 이름으로 들어와도 새 이름으로 저장(하위 호환)
+  const r5 = await call('POST', { rating: 4, text: '허브 리뷰5', project: '가는중인곳' });
+  assert.equal(r5.status, 201);
+  assert.equal(r5.json.review.project, '거르삼');
 });
 
 test('POST 성공: 제어문자 제거, 닉네임 기본값 익명', async () => {
