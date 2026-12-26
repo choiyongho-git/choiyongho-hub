@@ -105,7 +105,7 @@ with sync_playwright() as p:
             ogTitle: (document.querySelector('meta[property="og:title"]') || {}).content || '',
             twTitle: (document.querySelector('meta[name="twitter:title"]') || {}).content || '',
             avatar: !!document.querySelector('.avatar'),
-            bio: !!document.querySelector('.bio'),
+            bio: ((document.querySelector('.bio') || {}).textContent || '').trim(),
             tagline: !!document.querySelector('.tagline'),
             soonCard: !!document.querySelector('.card--soon'),
             foldOpen: (document.getElementById('rvFold') || {}).open,
@@ -118,7 +118,16 @@ with sync_playwright() as p:
               and meta[key].startswith("최용호"), f"메타 {key} 정리 = {meta[key]!r}")
     check("CYH" not in meta["ogTitle"] and "Build" not in meta["ogTitle"] and "최용호" in meta["ogTitle"], f"og:title = {meta['ogTitle']!r}")
     check("CYH" not in meta["twTitle"] and "Build" not in meta["twTitle"] and "최용호" in meta["twTitle"], f"twitter:title = {meta['twTitle']!r}")
-    check((not meta["avatar"]) and (not meta["bio"]) and (not meta["tagline"]), "히어로 미니멀: 아바타·바이오·태그라인 제거")
+    check((not meta["avatar"]) and (not meta["tagline"]), "히어로 미니멀: 아바타·태그라인 없음")
+    check(meta["bio"] == "일상의 불편함을 작고 빠른 웹으로 만듭니다.", f"히어로 한 줄 소개 = {meta['bio']!r}")
+    bio_pos = page.evaluate("""() => {
+        const h = document.querySelector('.hero h1'); const b = document.querySelector('.hero .bio');
+        if (!h || !b) return null;
+        const rh = h.getBoundingClientRect(), rb = b.getBoundingClientRect();
+        return { below: rb.top >= rh.bottom - 1, size: parseFloat(getComputedStyle(b).fontSize), h1: parseFloat(getComputedStyle(h).fontSize),
+                 centered: Math.abs(((rh.left + rh.right) / 2) - ((rb.left + rb.right) / 2)) < 4 };
+    }""")
+    check(bool(bio_pos) and bio_pos["below"] and bio_pos["centered"] and 12 <= bio_pos["size"] < bio_pos["h1"], f"bio 위치·크기 = {bio_pos}")
     check(not meta["soonCard"], "SOON 준비 중 카드 제거")
     check(meta["foldOpen"] is False, "리뷰 작성 폼은 기본 접힘")
 
@@ -231,7 +240,7 @@ with sync_playwright() as p:
     check(contact["email"].strip() == ADMIN_EMAIL, f"관리자 문의 이메일 = {contact['email'].strip()!r}")
     check(contact["mailto"] == "mailto:" + ADMIN_EMAIL, f"관리자 문의 메일 보내기 = {contact['mailto']!r}")
     check(contact["hasCopy"], "관리자 문의 복사 버튼 존재")
-    check(contact["headings"] == ["Projects", "Review", "Contact"], f"섹션 제목 = {contact['headings']}")
+    check(contact["headings"] == ["프로젝트", "리뷰", "연락처"], f"섹션 제목 = {contact['headings']}")
     check(contact["starCount"] == 5, f"별점 버튼 5개 (실제 {contact['starCount']})")
     check(contact["maxLen"] == "300", f"리뷰 textarea maxlength = {contact['maxLen']}")
     check(contact["projectOpts"] == ["전체", "거르삼", "CAU Major Pro"], f"프로젝트 선택지 = {contact['projectOpts']}")
@@ -401,7 +410,7 @@ with sync_playwright() as p:
             api_end = page.evaluate("() => fetch('/api/reviews', {cache:'no-store'}).then(r => r.json())")
             check(not any(r["id"] == new_item["id"] for r in api_end["reviews"]), "공용 DB에서 삭제 확인")
             if len(before_reviews) == 0:
-                check(after_del["summaryHidden"] and "아직 리뷰가 없어요" in after_del["text"], "전체 삭제 후 빈 상태")
+                check(after_del["summaryHidden"] and "첫 번째 피드백을 남겨주세요." in after_del["text"] and "0.0" not in after_del["text"], "전체 삭제 후 빈 상태")
             if page_b is not None:
                 page_b.reload(wait_until="networkidle")
                 page_b.wait_for_timeout(500)

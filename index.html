@@ -47,6 +47,7 @@
         "@type": "Person",
         "@id": "https://choiyongho.kr/#person",
         "name": "최용호",
+        "description": "일상의 불편함을 작고 빠른 웹으로 만듭니다.",
         "url": "https://choiyongho.kr/"
       },
       {
@@ -263,10 +264,11 @@
     /* ── 히어로 ─────────────────────────────── */
     .hero {
       display: flex;
+      flex-direction: column;
       align-items: center;
       justify-content: center;
       text-align: center;
-      padding: 34px 0 30px;
+      padding: 30px 0 28px;
     }
     .hero h1 {
       margin: 0;
@@ -274,6 +276,17 @@
       font-weight: 800;
       letter-spacing: -0.03em;
       line-height: 1.2;
+    }
+    .bio {
+      margin: var(--sp-2) 0 0;
+      max-width: 100%;
+      font-size: var(--fs-14);
+      font-weight: 500;
+      letter-spacing: -0.01em;
+      line-height: 1.55;
+      color: var(--text-sub);
+      word-break: keep-all;
+      text-wrap: balance;
     }
 
     /* ── 프로젝트 카드 ───────────────────────── */
@@ -285,10 +298,11 @@
     }
     .section-title {
       margin: 0;
-      font-size: var(--fs-11);
+      font-size: var(--fs-12);
       font-weight: 800;
-      letter-spacing: 0.18em;
-      text-transform: uppercase;
+      letter-spacing: 0.14em;
+      line-height: 1.3;
+      white-space: nowrap;
       color: var(--text-tertiary);
     }
     .section-line {
@@ -607,6 +621,7 @@
     }
     .rv-empty { margin: 0; padding: var(--sp-3) 2px var(--sp-1); text-align: center; font-size: var(--fs-12); color: var(--text-tertiary); }
     .rv-empty.rv-loading { padding: var(--sp-3) 2px 6px; }
+    .rv-empty.rv-empty-first { padding: var(--sp-4) 2px; font-size: var(--fs-13); font-weight: 600; color: var(--text-sub); line-height: 1.5; }
     .rv-errstate { display: flex; flex-direction: column; align-items: center; gap: var(--sp-2); padding: 10px 2px var(--sp-1); }
     .rv-retry { padding: 0 var(--sp-3); font-size: var(--fs-12); }
     .rv-summary[hidden],
@@ -615,6 +630,7 @@
     /* ── 관리자 문의 ─────────────────────────── */
     .contact-info { display: flex; flex-direction: column; gap: var(--sp-1); min-width: 0; }
     .contact-mail { font-size: var(--fs-16); font-weight: 800; letter-spacing: -0.01em; overflow-wrap: anywhere; }
+    .contact-noscript { margin: var(--sp-1) 0 0; font-size: var(--fs-12); font-weight: 500; color: var(--text-sub); }
     .contact-btns { display: grid; grid-template-columns: 1fr 1.3fr; gap: var(--sp-2); margin-top: var(--sp-3); }
 
     /* ── 토스트 ─────────────────────────────── */
@@ -678,8 +694,9 @@
     /* ── 데스크톱 ────────────────────────────── */
     @media (min-width: 768px) {
       .wrap { padding-top: 28px; padding-bottom: calc(48px + env(safe-area-inset-bottom)); }
-      .hero { padding: 44px 0 36px; }
+      .hero { padding: 40px 0 34px; }
       .hero h1 { font-size: 38px; }
+      .bio { margin-top: 10px; font-size: var(--fs-16); }
     }
 
     /* ── iOS Safari 포커스 자동 확대·가로 밀림 방지 (모바일 전용, 데스크톱 글자 크기 유지) ── */
@@ -711,11 +728,12 @@
     <main>
       <section class="hero" aria-label="소개">
         <h1 class="fade-up">최용호</h1>
+        <p class="bio fade-up d1">일상의 불편함을 작고 빠른 웹으로 만듭니다.</p>
       </section>
 
       <section aria-labelledby="projectsTitle">
         <div class="section-head fade-up d2">
-          <h2 class="section-title" id="projectsTitle">Projects</h2>
+          <h2 class="section-title" id="projectsTitle">프로젝트</h2>
           <span class="section-line" aria-hidden="true"></span>
         </div>
 
@@ -772,7 +790,7 @@
       <!-- ── 리뷰 ─────────────────────────────── -->
       <section aria-labelledby="reviewTitle" id="reviewSection" style="margin-top: 26px">
         <div class="section-head fade-up d4">
-          <h2 class="section-title" id="reviewTitle">Review</h2>
+          <h2 class="section-title" id="reviewTitle">리뷰</h2>
           <span class="section-line" aria-hidden="true"></span>
         </div>
 
@@ -822,15 +840,15 @@
 
           <div class="rv-foot">
             <p class="rv-note" id="rvNote">작성한 리뷰는 모든 방문자에게 함께 보여요</p>
-            <a class="btn-subtle" id="rvMail" href="mailto:cyh050404@naver.com">메일로 관리자께 보내기</a>
+            <a class="btn-subtle" id="rvMail" href="#reviewSection">메일로 관리자께 보내기</a>
           </div>
           </details>
 
           <div class="rv-summary" id="rvSummary" hidden>
             <div class="rv-avg">
-              <span class="rv-avg-score" id="rvAvgScore">0.0</span>
-              <span class="rv-avg-stars" id="rvAvgStars" aria-hidden="true">☆☆☆☆☆</span>
-              <span class="rv-avg-count" id="rvAvgCount">0개</span>
+              <span class="rv-avg-score" id="rvAvgScore"></span>
+              <span class="rv-avg-stars" id="rvAvgStars" aria-hidden="true"></span>
+              <span class="rv-avg-count" id="rvAvgCount"></span>
             </div>
           </div>
           <div class="rv-list" id="rvList" aria-live="polite"></div>
@@ -840,17 +858,18 @@
       <!-- ── 관리자 문의 ───────────────────────── -->
       <section aria-labelledby="contactTitle" id="contactSection" style="margin-top: 26px">
         <div class="section-head fade-up d4">
-          <h2 class="section-title" id="contactTitle">Contact</h2>
+          <h2 class="section-title" id="contactTitle">연락처</h2>
           <span class="section-line" aria-hidden="true"></span>
         </div>
-        <div class="contact-card fade-up d4">
+        <div class="contact-card fade-up d4" id="contactCard" data-u="cyh050404" data-d="naver.com">
           <div class="contact-info">
             <span class="rv-label">관리자 문의</span>
-            <span class="contact-mail" id="contactEmail">cyh050404@naver.com</span>
+            <span class="contact-mail" id="contactEmail"></span>
+            <noscript><p class="contact-noscript">이메일: cyh050404 (골뱅이) naver.com</p></noscript>
           </div>
           <div class="contact-btns">
             <button type="button" class="btn-subtle" id="copyEmail" aria-label="관리자 이메일 복사">복사</button>
-            <a class="btn-subtle" id="contactMail" href="mailto:cyh050404@naver.com">메일 보내기</a>
+            <a class="btn-subtle" id="contactMail" href="#contactSection">메일 보내기</a>
           </div>
         </div>
       </section>
@@ -917,11 +936,20 @@
          에서만 예전처럼 localStorage에 저장하고,
          보내고 싶은 리뷰는 언제든 메일로 관리자에게 바로 보낼 수 있어요.
          ══════════════════════════════════════════════════════════ */
-      var ADMIN_EMAIL = 'cyh050404@naver.com';
+      /* 관리자 이메일은 정적 HTML에 평문으로 두지 않고 #contactCard의 data-u + data-d 조합으로 JS에서 합쳐요.
+         (봇의 이메일 수집을 줄이면서 복사·mailto 동작은 그대로 유지) */
+      function adminEmailFromDom() {
+        var card = document.getElementById('contactCard');
+        var u = card ? String(card.getAttribute('data-u') || '').trim() : '';
+        var d = card ? String(card.getAttribute('data-d') || '').trim() : '';
+        return (u && d) ? (u + '@' + d) : '';
+      }
+      var ADMIN_EMAIL = adminEmailFromDom();
       var REVIEW_KEY = 'choiyongho-reviews-v1';              // 로컬 폴백(서버 DB 없을 때)만 사용
       var REVIEW_TOKENS_KEY = 'choiyongho-review-tokens-v1'; // 내가 남긴 리뷰의 deleteToken { id: token }
       var PROJECTS = ['전체', '거르삼', 'CAU Major Pro'];
       var SHARED_NOTE = '작성한 리뷰는 모든 방문자에게 함께 보여요';
+      var EMPTY_REVIEW_TEXT = '첫 번째 피드백을 남겨주세요.';
       var LOCAL_NOTE = '작성한 리뷰는 현재 이 브라우저에 저장돼요';
       var reviews = [];
       var reviewMode = 'loading'; // loading | shared | local | error
@@ -1071,8 +1099,9 @@
         }
         reviews.sort(function (a, b) { return b.ts - a.ts; });
         if (!reviews.length) {
+          /* 리뷰 0개: 0.0 ☆☆☆☆☆ 0개 대신 담백한 안내 한 줄만 */
           if (summary) summary.hidden = true;
-          list.innerHTML = '<p class="rv-empty">아직 리뷰가 없어요. 첫 리뷰를 남겨 주세요.</p>';
+          list.innerHTML = '<p class="rv-empty rv-empty-first">' + EMPTY_REVIEW_TEXT + '</p>';
           return;
         }
         var total = 0;
@@ -1168,7 +1197,17 @@
         ].join('\n');
         a.href = 'mailto:' + ADMIN_EMAIL + '?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(body);
       }
+      /* 첫 로드: data-u + data-d로 관리자 이메일을 화면에 렌더 (정적 소스 노출 0) */
+      function initContact() {
+        if (!ADMIN_EMAIL) return;
+        var show = document.getElementById('contactEmail');
+        if (show) show.textContent = ADMIN_EMAIL;
+        var mailBtn = document.getElementById('contactMail');
+        if (mailBtn) mailBtn.setAttribute('href', 'mailto:' + ADMIN_EMAIL);
+      }
+
       function copyEmail() {
+        if (!ADMIN_EMAIL) return;
         var ok = function () { showToast('복사됨'); };
         var fallback = function () {
           try {
@@ -1196,7 +1235,8 @@
         }
       }
 
-      /* 첫 로드: 공용 DB에서 리뷰 불러오기 (mode:'local'이면 브라우저 저장으로 폴백) */
+      /* 첫 로드: 관리자 이메일 렌더 + 공용 DB에서 리뷰 불러오기 (mode:'local'이면 브라우저 저장으로 폴백) */
+      initContact();
       applyModeNote();
       renderReviews();
       loadSharedReviews();
@@ -1263,6 +1303,19 @@
         var errEl = document.getElementById('rvError');
         if (errEl) { errEl.textContent = msg; errEl.hidden = false; }
       }
+      /* 최소 유효성 검사 — 공백만·2자 미만·링크 3개 이상·같은 글자 10번 이상 반복 차단 */
+      var LINK_RE = /(?:https?:\/\/|www\.)\S+/gi;
+      var REPEAT_RE = /(.)\1{9,}/;
+      function validateReviewText(raw) {
+        var value = String(raw == null ? '' : raw).trim().slice(0, 300);
+        var flat = value.replace(/[\u200B-\u200D\uFEFF]/g, '').replace(/\s+/g, ' ').trim();
+        if (!flat) return { ok: false, msg: '리뷰 내용을 입력해 주세요', value: value };
+        if (Array.from(flat).length < 2) return { ok: false, msg: '리뷰 내용을 2자 이상 입력해 주세요', value: value };
+        var links = flat.match(LINK_RE);
+        if (links && links.length > 2) return { ok: false, msg: '링크는 2개까지 넣을 수 있어요', value: value };
+        if (REPEAT_RE.test(flat)) return { ok: false, msg: '같은 글자를 너무 많이 반복했어요', value: value };
+        return { ok: true, msg: '', value: value };
+      }
       function hideReviewError() {
         var errEl = document.getElementById('rvError');
         if (errEl) errEl.hidden = true;
@@ -1274,16 +1327,17 @@
           e.preventDefault();
           if (reviewBusy) return;
           var errEl = document.getElementById('rvError');
-          var text = textEl ? textEl.value.trim().slice(0, 300) : '';
           if (!selectedRating) {
             showReviewError('별점을 먼저 선택해 주세요');
             return;
           }
-          if (!text) {
-            showReviewError('리뷰 내용을 입력해 주세요');
+          var checked = validateReviewText(textEl ? textEl.value : '');
+          if (!checked.ok) {
+            showReviewError(checked.msg);
             if (textEl) textEl.focus();
             return;
           }
+          var text = checked.value;
           if (errEl) errEl.hidden = true;
           var nick = nickEl && nickEl.value.trim() ? nickEl.value.trim().slice(0, 20) : '익명';
           var project = projEl ? projEl.value : '전체';

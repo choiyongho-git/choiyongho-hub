@@ -17,11 +17,13 @@
 - 아이콘은 이모지 대신 인라인 SVG(`currentColor`). 상태 필은 모노크롬 `LIVE`(반전)만 사용한다 (`SOON` 필·카드는 2026-12-24 제거).
 - 색·라운드·간격·글자 크기·그림자 등 모든 토큰은 `:root` 와 `html[data-theme="dark"]`의 CSS 변수에만 정의한다.
 - 파비콘 `icon.svg` + iOS 홈 화면용 `apple-touch-icon.png`(180×180), 공유 미리보기 `og.png`(1200×630). `<head>`에 JSON-LD(WebSite/Person) 포함.
-- **히어로**: `최용호` 제목(h1)만 두는 초미니멀 — 아바타·바이오·태그라인 배지 없음 (2026-12-24 정리).
+- **히어로**: `최용호` 제목(h1) + 바로 아래 한 줄 소개 `.bio`(`일상의 불편함을 작고 빠른 웹으로 만듭니다.`) — 아바타·태그라인 배지 없음 (2026-12-24 정리, 2026-12-26 한 줄 소개 추가).
+- 섹션 헤더: `.section-title`은 한국어 **`프로젝트` · `리뷰` · `연락처`** 로 통일.
 - 카드: `.projects` 안의 `a.card` 2개(거르삼 · CAU Major Pro, 모두 `LIVE`). 준비 중(`SOON`) 카드는 두지 않는다.
-- **리뷰 (`#reviewSection`)**: Projects 아래 모노크롬 카드. `★ 리뷰 남기기` 접이식 `#rvFold`가 **기본 접힘**(목록·평균은 펼치지 않아도 보임). 별점 1~5(★/☆), 닉네임(기본 익명), 프로젝트 선택(전체/거르삼/CAU Major Pro), 300자 리뷰. **공용 DB(Upstash Redis · `api/reviews.js`)** 에 저장해 모든 방문자가 실시간 공유: `GET/POST/DELETE /api/reviews` (키 `reviews:hub`, 최신 200개), `GET` 응답 필드는 `{ id, rating, nickname, project, text, createdAt }` 만(deleteToken·ipHash 비노출). 내가 남긴 리뷰의 `deleteToken` 은 `localStorage['choiyongho-review-tokens-v1']` 에만 저장해 **삭제 버튼은 내 리뷰에만** 표시. 안내 문구 `작성한 리뷰는 모든 방문자에게 함께 보여요` + `메일로 관리자께 보내기`(`mailto:cyh050404@naver.com`, 제목 `[choiyongho.kr 리뷰]`). 서버 env가 없는 환경(`mode:'local'`)에서만 `localStorage['choiyongho-reviews-v1']` 로 폴백.
+- **리뷰 (`#reviewSection`)**: Projects 아래 모노크롬 카드. `★ 리뷰 남기기` 접이식 `#rvFold`가 **기본 접힘**(목록·평균은 펼치지 않아도 보임). 별점 1~5(★/☆), 닉네임(기본 익명), 프로젝트 선택(전체/거르삼/CAU Major Pro), 300자 리뷰. **공용 DB(Upstash Redis · `api/reviews.js`)** 에 저장해 모든 방문자가 실시간 공유: `GET/POST/DELETE /api/reviews` (키 `reviews:hub`, 최신 200개), `GET` 응답 필드는 `{ id, rating, nickname, project, text, createdAt }` 만(deleteToken·ipHash 비노출). 내가 남긴 리뷰의 `deleteToken` 은 `localStorage['choiyongho-review-tokens-v1']` 에만 저장해 **삭제 버튼은 내 리뷰에만** 표시. 안내 문구 `작성한 리뷰는 모든 방문자에게 함께 보여요` + `메일로 관리자께 보내기`. 서버 env가 없는 환경(`mode:'local'`)에서만 `localStorage['choiyongho-reviews-v1']` 로 폴백.
+- **리뷰 빈 상태·유효성**: 리뷰가 **0개**면 평균 요약(`#rvSummary`)을 숨기고 `첫 번째 피드백을 남겨주세요.` 한 줄만 보여준다(0.0 · ☆☆☆☆☆ · 0개 미노출). 1개 이상일 때만 평균 별점·개수 표시. 제출 전 클라이언트·서버 양쪽에서 공백만 · 2자 미만 · 링크 3개 이상 · 같은 글자 10회 이상 반복 · 제로폭 공백만 은 차단.
 - **리뷰 API (`api/reviews.js`)**: Vercel Serverless Function(의존성 0, `fetch`로 Upstash REST). env `KV_REST_API_URL`·`KV_REST_API_TOKEN`(Vercel Upstash 연동 자동 주입, DB `yongho-reviews-db` 공용) / 선택 알림 훅 `NOTIFY_WEBHOOK_URL`(새 리뷰 JSON POST) 또는 `RESEND_API_KEY`(→ `NOTIFY_TO_EMAIL`, 기본 `cyh050404@naver.com` 로 메일). IP 해시 기준 10초에 1개·1시간에 10개 제한, `X-Delete-Token` 검증 후 삭제.
-- **관리자 문의 (`#contactSection`)**: Review 아래·푸터 위 카드. `cyh050404@naver.com` + `복사`(토스트 `복사됨`) / `메일 보내기`(`mailto:`).
+- **관리자 문의 (`#contactSection`)**: Review 아래·푸터 위 카드. 정적 HTML에 이메일을 평문으로 두지 않고 `#contactCard` 의 `data-u` + `data-d` 조합을 JS가 합쳐 `#contactEmail` 텍스트와 `mailto:` 링크를 만든다(봇 수집 방지 — `mailto:`·복사·토스트 `복사됨` UX 그대로, JS 꺼진 환경은 `(골뱅이)` 표기 안내).
 
 ## 바꾸는 곳 (한 곳 원칙)
 
@@ -29,7 +31,8 @@
 |---|---|
 | 서비스 URL (`georeusam`, `cau`, …) | `index.html` 스크립트 맨 위 `LINKS` 상수 **한 곳**. 카드 `href`는 JS 미동작 폴백이므로 같이 맞춰 둔다. |
 | 프로젝트 카드 추가/수정 | `index.html` `.projects` 안의 카드 블록 + `LINKS` 한 줄 |
-| 히어로·메타 문구 | `index.html` `.hero` (h1 `최용호`만) · `<head>` title/description/OG/Twitter |
+| 히어로·메타 문구 | `index.html` `.hero` (h1 `최용호` + `.bio` 한 줄 소개) · `<head>` title/description/OG/Twitter |
+| 관리자 이메일 | `index.html` `#contactCard` 의 `data-u` + `data-d` (JS가 합쳐 렌더 — 평문 금지) |
 | 색상·다크 테마 | `index.html` `<style>` 상단 CSS 변수 (무채색만 유지 — 컬러 값 넣지 말 것) |
 | 메타·OG·canonical | `index.html` `<head>` (현재 `https://choiyongho.kr/` 기준) |
 

@@ -1,5 +1,42 @@
 # AUDIT_LOG — choiyongho.kr 6단계 전수 감사 · 추가 단계(UI 단순화) · 자동 수정
 
+---
+
+## 🎨 polish-hub-and-fix-georeusam — 허브 UI/문구/스팸 방지 보완 (2026-12-26 · `polish-hub-and-fix-georeusam` 브랜치, `main` 미변경)
+
+> 브랜치: `polish-hub-and-fix-georeusam` (origin에 푸시) · 코드 변경 `577ff81` · 이 AUDIT_LOG 커밋이 마지막
+> 검증: `node --test tests/reviews-handler.test.js` **17/17 PASS** · `tests/verify.py`(로컬 목 API 서버) **ALL PASS** · 로컬 Playwright 모의 검증 **328/328 PASS** · 실제 공유 DB(★5 익명 `굿` 1개) **무변경**
+
+### 1) 수정 요약 (UI · 문구 · 스팸 방지)
+
+| 항목 | 내용 |
+|---|---|
+| 한 줄 소개 | 히어로 `# 최용호` 바로 아래 `.bio` — `일상의 불편함을 작고 빠른 웹으로 만듭니다.` (모바일 14px · 데스크톱 16px, `--text-sub`, 가운데 정렬, `text-wrap: balance`). `.hero`를 세로 flex로 바꿈. JSON-LD Person에 `description` 추가. 검/흰 모노크롬과 카드 2장 구성 유지 |
+| 섹션 제목 | `Projects`/`Review`/`Contact` → **`프로젝트`** / **`리뷰`** / **`연락처`** (`.section-title` 12px · 자간 0.14em · 대문자 변환 제거) |
+| 리뷰 0개 빈 상태 | 리뷰가 0개면 `#rvSummary`(평균·별·개수)를 숨기고 **`첫 번째 피드백을 남겨주세요.`** 한 줄만 표시. `#rvAvgScore/Stars/Count` 초기값을 빈 문자열로 두어 0.0·☆☆☆☆☆·0개가 DOM에 남지 않음. 1개 이상일 때만 평균 별점·개수 표시 |
+| 리뷰 유효성(클라이언트) | 공백·제로폭 공백(`\u200B-\u200D\uFEFF`)만 → 차단 · **2자 미만** 차단 · **링크 3개 이상**(`https?://`·`www.`) 차단 · **같은 글자 10회 이상 연속 반복** 차단 (문구: 「리뷰 내용을 2자 이상 입력해 주세요」 「링크는 2개까지 넣을 수 있어요」 「같은 글자를 너무 많이 반복했어요」) |
+| 리뷰 유효성(서버 `api/reviews.js`) | `cleanText`가 제로폭 공백 제거 · 2자 미만 400 `invalid_text` · 링크 3개 이상 400 `too_many_links` (기존 10초/1시간 IP 속도 제한 유지) |
+| 이메일 스팸 방지 | `#contactCard` 에 **`data-u="cyh050404"` + `data-d="naver.com"`** 만 두고 JS가 합쳐 `#contactEmail` 텍스트·`#contactMail` `mailto:`·리뷰 메일 링크를 만듦. **정적 `index.html`에 평문 이메일 0건**(`grep` 확인) · 복사·토스트 `복사됨`·`mailto:` UX 그대로 · JS 꺼진 환경은 `<noscript>` 간결 안내 `cyh050404 (골뱅이) naver.com` |
+| 문서·테스트 | `AGENTS.md`·`README.md` 현재 구조로 갱신 · `tests/reviews-handler.test.js`에 스팸 검증 테스트 추가 · `tests/verify.py` 기대값(bio·한국어 제목·빈 상태 문구) 갱신 |
+
+### 2) 검증 기록
+- `node --check api/reviews.js` · 인라인 스크립트 `node --check` OK · `node --test tests/reviews-handler.test.js` 17/17
+- `tests/verify.py http://127.0.0.1:4320` (로컬 메모리 목 API 서버 — 실제 Upstash 미접촉): **ALL PASS**
+- 로컬 Playwright(375/390/430/1280 × 라이트·다크, `page.route`로 `/api/reviews` 모킹): 리뷰 0개 빈 상태 · 1개+ 평균/개수 · 작성→삭제 · 에러+다시 시도 · 유효성 5종 · 이메일 JS 렌더 · 가로 overflow 0 · 콘솔 에러 0 · 모노크롬 · 터치 44px → **328/328 PASS**
+- 스크린샷: `/workspace/screenshots/polish-hub-georeusam/hub-390-light-empty-review.png`(0개 모킹) · `hub-390-light.png`(1개+) · `hub-390-dark-empty-review.png` · `hub-1280-light-empty-review.png`
+- 리포트: `/workspace/_scratch/polish/hub_local_report.json`
+
+### 3) 커밋 · 복구
+- `577ff81` ✨ 허브: 한 줄 소개·섹션 제목 한국어 통일·리뷰 0개 빈 상태·유효성 검사·이메일 JS 조합 렌더 → `AUDIT_LOG` 기록 커밋(이 커밋)
+- `main`·라이브는 그대로(변경/머지 없음). Vercel 프리뷰에서 확인 후 `main` 머지 여부는 용호님 결정.
+```bash
+cd /workspace/choiyongho-hub
+git checkout main                 # 작업 전으로 복구 (main은 건드리지 않았음)
+git checkout polish-hub-and-fix-georeusam && git log --oneline -3
+```
+
+---
+
 > 작업 브랜치: `nightly-audit` (origin/nightly-audit에 푸시) → 모든 검증 통과 후 `main`에 머지·배포
 > 라이브 배포 커밋: `main` `aa628f8` (`nightly-audit` `a156890` → `aa628f8`) · 배포 후 라이브 검증 ALL PASS
 > 작업 기준 시각: 2026-12-24 (Asia/Seoul)
