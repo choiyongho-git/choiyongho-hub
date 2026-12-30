@@ -164,7 +164,7 @@ with sync_playwright() as p:
                 body: { bg: g(document.body, 'backgroundColor'), fg: g(document.body, 'color') },
                 card: pick('a.card'), icon: pick('a.card .icon-box'), pillLive: pick('.pill--live'),
                 reviewCard: pick('.review-card'), reviewFold: pick('.rv-fold > summary'), reviewSubmit: pick('.btn-primary'), reviewStar: pick('.rv-star'),
-                contactCard: pick('.contact-card'), contactMail: pick('.contact-mail'), copyBtn: pick('#copyEmail')
+                contactCard: pick('.contact-card'), contactMail: pick('#contactMail'), copyBtn: pick('#copyEmail')
             };
         }"""
     )
@@ -491,7 +491,7 @@ with sync_playwright() as p:
                 body: { bg: g(document.body, 'backgroundColor'), fg: g(document.body, 'color') },
                 card: pick('a.card'), icon: pick('a.card .icon-box'), pillLive: pick('.pill--live'),
                 reviewCard: pick('.review-card'), reviewFold: pick('.rv-fold > summary'), reviewSubmit: pick('.btn-primary'), reviewStar: pick('.rv-star'),
-                contactCard: pick('.contact-card'), contactMail: pick('.contact-mail'), copyBtn: pick('#copyEmail')
+                contactCard: pick('.contact-card'), contactMail: pick('#contactMail'), copyBtn: pick('#copyEmail')
             };
         }"""
     )
