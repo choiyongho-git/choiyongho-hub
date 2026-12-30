@@ -1,7 +1,7 @@
 # choiyongho.kr — 최용호 통합 자기소개 허브
 
 최용호의 인스타그램 바이오·개인 소개용 **원페이지 허브**입니다.
-히어로는 이름 **`최용호`** 와 바로 아래 한 줄 소개 **`일상의 불편함을 작고 빠른 웹으로 만듭니다.`**, `거르삼`, `CAU Major Pro` 두 실제 서비스 카드를 연결합니다. (2026-12-26 `가는중인곳` → `거르삼` 교체 · 한 줄 소개·섹션 제목 `프로젝트`/`리뷰`/`연락처` 통일)
+히어로는 이름 **`최용호`** 와 바로 아래 한 줄 소개 **`일상의 불편함을 작고 빠른 웹으로 만듭니다.`**, `거르삼`, `CAU Major Pro`, `페르소나` 세 실제 서비스 카드를 연결합니다. (2026-12-26 `가는중인곳` → `거르삼` 교체 · 한 줄 소개·섹션 제목 `프로젝트`/`리뷰`/`연락처` 통일 · 2026-12-30 `페르소나` 카드 추가)
 
 디자인은 **블랙 & 화이트 모노크롬**(라이트 `#FFFFFF`/`#0A0A0A`, 다크 `#0A0A0A`/`#FFFFFF`, 무채색 그레이만 사용)입니다.
 
@@ -22,7 +22,7 @@
 | `index.html` | 허브 전체 (스타일·스크립트·카드 마크업 모두 포함) |
 | `icon.svg` | 파비콘 (블랙 바탕 흰색 CYH 모노그램) |
 | `apple-touch-icon.png` | iOS 홈 화면 추가용 터치 아이콘 (180×180, `icon.svg`와 동일 디자인) |
-| `og.png` | SNS·인스타 링크 미리보기 이미지 (1200×630, 히어로 `최용호` + LIVE 카드 2개) |
+| `og.png` | SNS·인스타 링크 미리보기 이미지 (1200×630, 히어로 `최용호` + LIVE 카드 3개) |
 | `robots.txt` / `sitemap.xml` | 검색엔진용 (canonical `https://choiyongho.kr/`) |
 | `vercel.json` | 캐시 헤더 등 Vercel 정적 설정 |
 | `tests/verify.py` | Playwright 라이브 검증 스크립트 (390×844 · 1280×800, 콘솔 에러·가로 넘침·테마 토글·모노크롬·리뷰/관리자 문의) |
@@ -70,19 +70,21 @@
    | `place` | `CNAME` | `b3dc39a9e6416011.vercel-dns-017.com.` | `yongho` → 가는중인곳 `place.choiyongho.kr` (허브에서는 2026-12-26부터 거르삼으로 교체) |
    | `cau` | `CNAME` | `b2a9a9e15cb41c9e.vercel-dns-017.com.` | `caumajor-pro-cyh` → CAU Major Pro `cau.choiyongho.kr` |
    | `rjfm3` | `CNAME` | GitHub Pages (`top3-eats` 저장소 `CNAME`) | 거르삼 `rjfm3.choiyongho.kr` (2026-12-26 연결) |
+   | `persona` | `CNAME` | `85dbf5a0a6aa3f61.vercel-dns-017.com.` | 페르소나 `persona.choiyongho.kr` (Vercel 프로젝트, 2026-12-30 확인) |
 
    - 값은 Vercel 각 프로젝트의 **Settings → Domains → DNS Records**에 실제로 표시된 프로젝트 전용 값입니다. (마지막 `.`까지 그대로 입력)
    - 기존에 `@`에 다른 `A`/`AAAA` 레코드가 있으면 지우고 위 `A`만 남깁니다.
    - 반영 후 Vercel Domains 화면에서 **Refresh status** → `Valid Configuration`이 뜨면 완료(HTTPS 인증서 자동 발급).
-2. **`index.html`의 `LINKS` 두 줄 (교체 완료)**
+2. **`index.html`의 `LINKS` 세 줄 (교체 완료)**
    ```js
    var LINKS = {
      georeusam: 'https://rjfm3.choiyongho.kr',
-     cau:       'https://cau.choiyongho.kr'
+     cau:       'https://cau.choiyongho.kr',
+     persona:   'https://persona.choiyongho.kr'
    };
    ```
    (같은 파일 카드의 `href` 폴백 값도 같이 바꿔 두면 JS 없이도 동작합니다.)
-3. 주소 모두 HTTPS로 열리는지 확인: `https://choiyongho.kr`, `https://rjfm3.choiyongho.kr`, `https://cau.choiyongho.kr`
+3. 주소 모두 HTTPS로 열리는지 확인: `https://choiyongho.kr`, `https://rjfm3.choiyongho.kr`, `https://cau.choiyongho.kr`, `https://persona.choiyongho.kr`
 
 ## 배포
 
