@@ -5,6 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
   <title>최용호 · choiyongho.kr</title>
   <meta name="description" content="최용호 — 거르삼(광고 없이 거른 맛집 3곳), CAU Major Pro(중앙대 복수전공·전과 학점 계산기), 페르소나(상대에 맞게 말투 전환)." />
+  <meta name="keywords" content="최용호, choiyongho.kr, 거르삼, CAU Major Pro, 페르소나, 중앙대 복수전공 학점계산기" />
   <meta name="author" content="최용호" />
   <meta name="robots" content="index,follow,max-image-preview:large" />
   <meta name="theme-color" id="themeColor" content="#FFFFFF" />
@@ -40,8 +41,15 @@
         "@id": "https://choiyongho.kr/#website",
         "name": "최용호 · choiyongho.kr",
         "url": "https://choiyongho.kr/",
+        "description": "최용호 — 거르삼(광고 없이 거른 맛집 3곳), CAU Major Pro(중앙대 복수전공·전과 학점 계산기), 페르소나(상대에 맞게 말투 전환).",
         "inLanguage": "ko-KR",
-        "author": { "@id": "https://choiyongho.kr/#person" }
+        "author": { "@id": "https://choiyongho.kr/#person" },
+        "publisher": { "@id": "https://choiyongho.kr/#person" },
+        "hasPart": [
+          { "@id": "https://rjfm3.choiyongho.kr/#app" },
+          { "@id": "https://cau.choiyongho.kr/#app" },
+          { "@id": "https://persona.choiyongho.kr/#app" }
+        ]
       },
       {
         "@type": "Person",
@@ -59,6 +67,7 @@
             "position": 1,
             "item": {
               "@type": "WebApplication",
+              "@id": "https://rjfm3.choiyongho.kr/#app",
               "name": "거르삼",
               "description": "광고 없이 거른 맛집 3곳",
               "url": "https://rjfm3.choiyongho.kr",
@@ -72,6 +81,7 @@
             "position": 2,
             "item": {
               "@type": "WebApplication",
+              "@id": "https://cau.choiyongho.kr/#app",
               "name": "CAU Major Pro",
               "description": "중앙대 복수전공·전과 학점·재수강·포기 계산기",
               "url": "https://cau.choiyongho.kr",
@@ -85,6 +95,7 @@
             "position": 3,
             "item": {
               "@type": "WebApplication",
+              "@id": "https://persona.choiyongho.kr/#app",
               "name": "페르소나",
               "description": "상대에 맞게, 말투 전환",
               "url": "https://persona.choiyongho.kr",
