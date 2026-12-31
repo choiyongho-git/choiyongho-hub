@@ -1,0 +1,359 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>이용 안내 · choiyongho.kr</title>
+  <meta name="description" content="최용호의 웹 서비스 이용 안내 — 거르삼(광고 없이 거른 맛집 3곳), CAU Major Pro(중앙대 복수전공·전과 학점 계산기), 페르소나(상대에 맞게 말투 전환)의 소개, 사용법, 자주 묻는 질문." />
+  <meta name="author" content="최용호" />
+  <meta name="robots" content="index,follow" />
+  <meta name="theme-color" id="themeColor" content="#FFFFFF" />
+  <link rel="canonical" href="https://choiyongho.kr/guide.html" />
+  <link rel="icon" type="image/svg+xml" href="/icon.svg" sizes="any" />
+  <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
+  <script>
+    try {
+      if (localStorage.getItem('choiyongho-theme') === 'dark') {
+        document.documentElement.setAttribute('data-theme', 'dark');
+      }
+    } catch (e) {}
+  </script>
+  <style>
+    /* ── choiyongho.kr 문서 페이지 — 허브와 같은 검·흰 모노크롬 토큰 ── */
+    :root {
+      color-scheme: light;
+      --bg: #FFFFFF;
+      --surface: #F5F5F5;
+      --border: #E5E5E5;
+      --border-strong: #D4D4D4;
+      --text: #0A0A0A;
+      --text-sub: #525252;
+      --text-tertiary: #666666;
+      --focus: #0A0A0A;
+      --r-sm: 12px;
+      --r-md: 14px;
+      --r-lg: 20px;
+      --tap: 44px;
+      --dur: .2s;
+    }
+    html[data-theme="dark"] {
+      color-scheme: dark;
+      --bg: #0A0A0A;
+      --surface: #171717;
+      --border: #2A2A2A;
+      --border-strong: #3F3F3F;
+      --text: #FFFFFF;
+      --text-sub: #A3A3A3;
+      --text-tertiary: #8E8E8E;
+      --focus: #FFFFFF;
+    }
+    *, *::before, *::after { box-sizing: border-box; }
+    html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+    html, body { margin: 0; padding: 0; overflow-x: clip; overscroll-behavior-x: none; }
+    body {
+      min-height: 100vh;
+      min-height: 100dvh;
+      background: var(--bg);
+      color: var(--text);
+      font-family: "Pretendard", -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo",
+        "Noto Sans KR", "Noto Sans CJK KR", "Malgun Gothic", "Segoe UI", Roboto,
+        "Helvetica Neue", "Liberation Sans", Arial, sans-serif;
+      line-height: 1.5;
+      word-break: keep-all;
+      -webkit-font-smoothing: antialiased;
+      transition: background-color var(--dur) ease, color var(--dur) ease;
+    }
+    a { color: inherit; }
+    button { font: inherit; }
+    button, a, summary { touch-action: manipulation; }
+
+    .doc { width: 100%; max-width: 680px; margin: 0 auto; padding: 8px 20px calc(40px + env(safe-area-inset-bottom)); }
+    .doc-topbar { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+    .doc-back { display: inline-flex; align-items: center; gap: 6px; min-height: var(--tap); font-size: 13px; font-weight: 700; color: var(--text-sub); text-decoration: none; }
+    .doc-back:hover { color: var(--text); }
+    .doc-label { font-size: 11px; font-weight: 700; letter-spacing: .08em; color: var(--text-tertiary); }
+
+    .doc-hero { padding: 10px 0 18px; border-bottom: 1px solid var(--border); }
+    .doc-hero h1 { margin: 0 0 8px; font-size: 30px; font-weight: 800; letter-spacing: -.03em; line-height: 1.25; }
+    .doc-lede { margin: 0; font-size: 15.5px; line-height: 1.7; color: var(--text-sub); }
+
+    .doc-sec { margin-top: 32px; }
+    .doc-sec h2 { display: flex; align-items: baseline; gap: 8px; margin: 0 0 10px; font-size: 18px; font-weight: 800; letter-spacing: -.02em; line-height: 1.4; }
+    .doc-sec h2 .num { font-size: 12px; font-weight: 800; color: var(--text-tertiary); letter-spacing: 0; }
+    .doc-sec h3 { margin: 18px 0 6px; font-size: 15px; font-weight: 800; line-height: 1.5; }
+    p, li { font-size: 15px; line-height: 1.75; color: var(--text-sub); overflow-wrap: anywhere; }
+    p { margin: 0 0 10px; }
+    ul, ol { margin: 0 0 12px; padding-left: 20px; }
+    li { margin: 4px 0; }
+    strong { color: var(--text); font-weight: 700; }
+    .inline-link { color: var(--text); text-decoration: underline; text-underline-offset: 3px; font-weight: 600; }
+    .note { margin: 12px 0; padding: 12px 14px; border-left: 3px solid var(--text); background: var(--surface); border-radius: 0 var(--r-md) var(--r-md) 0; font-size: 14px; line-height: 1.7; color: var(--text-sub); }
+    .note p { margin: 0 0 6px; font-size: 14px; }
+    .note p:last-child { margin-bottom: 0; }
+
+    .svc { margin-top: 16px; padding: 18px; border: 1px solid var(--border); border-radius: var(--r-lg); background: var(--surface); }
+    .svc-head { display: flex; align-items: baseline; justify-content: space-between; gap: 10px; flex-wrap: wrap; margin-bottom: 6px; }
+    .svc-head h3 { margin: 0; font-size: 17px; font-weight: 800; letter-spacing: -.02em; color: var(--text); }
+    .svc-tag { font-size: 11px; font-weight: 700; letter-spacing: .04em; color: var(--text-tertiary); }
+    .svc-go { display: inline-flex; align-items: center; min-height: var(--tap); font-size: 13.5px; font-weight: 700; color: var(--text); text-decoration: underline; text-underline-offset: 3px; overflow-wrap: anywhere; }
+    .svc dl { margin: 8px 0 0; }
+    .svc dt { font-size: 12px; font-weight: 800; color: var(--text-tertiary); letter-spacing: .02em; margin-top: 12px; }
+    .svc dd { margin: 2px 0 0; font-size: 14.5px; line-height: 1.7; color: var(--text-sub); }
+    .svc dd ol, .svc dd ul { margin: 4px 0 0; padding-left: 18px; }
+    .svc dd li { font-size: 14.5px; }
+
+    details.faq { border-top: 1px solid var(--border); }
+    details.faq:last-of-type { border-bottom: 1px solid var(--border); }
+    details.faq summary { position: relative; display: flex; align-items: center; min-height: var(--tap); padding: 12px 28px 12px 0; font-size: 15px; font-weight: 700; color: var(--text); line-height: 1.5; cursor: pointer; list-style: none; }
+    details.faq summary::-webkit-details-marker { display: none; }
+    details.faq summary::after { content: '+'; position: absolute; right: 6px; top: 50%; transform: translateY(-50%); font-size: 18px; font-weight: 600; color: var(--text-tertiary); }
+    details.faq[open] summary::after { content: '−'; }
+    details.faq .faq-a { padding: 0 0 14px; }
+    details.faq .faq-a p { margin: 0 0 6px; font-size: 14.5px; }
+
+    .contact-box { margin-top: 14px; padding: 18px; background: var(--surface); border: 1px solid var(--border); border-radius: var(--r-lg); }
+    .contact-box p { margin: 0 0 12px; font-size: 14px; }
+    .contact-btns { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+    .btn { min-height: var(--tap); padding: 0 12px; border-radius: var(--r-md); border: 1.5px solid var(--text); background: var(--text); color: var(--bg); font-size: 14px; font-weight: 700; cursor: pointer; -webkit-tap-highlight-color: transparent; }
+    .btn.ghost { background: transparent; color: var(--text); border-color: var(--border-strong); }
+    .btn:active { transform: scale(.98); }
+
+    .doc-nav { margin-top: 34px; padding-top: 14px; border-top: 1px solid var(--border); display: flex; flex-wrap: wrap; gap: 0 16px; font-size: 13px; font-weight: 600; }
+    .doc-nav a { display: inline-flex; align-items: center; min-height: var(--tap); color: var(--text-sub); text-decoration: underline; text-underline-offset: 3px; }
+    .doc-nav a:hover { color: var(--text); }
+    .doc-foot { margin: 6px 0 0; font-size: 12px; color: var(--text-tertiary); letter-spacing: .02em; }
+
+    :focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
+
+    .toast {
+      position: fixed; left: 50%; bottom: calc(24px + env(safe-area-inset-bottom));
+      transform: translate(-50%, 12px); background: var(--text); color: var(--bg);
+      font-size: 13px; font-weight: 700; padding: 10px 18px; border-radius: 999px;
+      opacity: 0; pointer-events: none; transition: opacity .2s ease, transform .2s ease; z-index: 50;
+      max-width: calc(100vw - 40px); text-align: center;
+    }
+    .toast.show { opacity: 1; transform: translate(-50%, 0); }
+
+    @media (min-width: 768px) {
+      .doc { padding-top: 22px; }
+      .doc-hero h1 { font-size: 34px; }
+    }
+    @media (max-width: 359px) {
+      .contact-btns { grid-template-columns: 1fr; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { transition-duration: 0.01ms !important; animation-duration: 0.01ms !important; }
+    }
+  </style>
+</head>
+<body>
+  <div class="doc">
+    <header class="doc-topbar">
+      <a class="doc-back" href="/">← choiyongho.kr</a>
+      <span class="doc-label">GUIDE</span>
+    </header>
+
+    <main>
+      <div class="doc-hero">
+        <h1>이용 안내</h1>
+        <p class="doc-lede">일상의 불편함을 작고 빠른 웹으로 만듭니다. choiyongho.kr에서 만나볼 수 있는 세 서비스 — <strong>거르삼</strong>, <strong>CAU Major Pro</strong>, <strong>페르소나</strong> — 의 소개와 사용 방법을 한곳에 정리했습니다. 세 서비스 모두 <strong>회원가입 없이 무료</strong>로 바로 쓸 수 있습니다.</p>
+      </div>
+
+      <section class="doc-sec" aria-labelledby="svcTitle">
+        <h2 id="svcTitle"><span class="num">01</span>서비스 한눈에 보기</h2>
+
+        <div class="svc">
+          <div class="svc-head">
+            <h3>거르삼 — 광고 없이 거른 맛집 3곳</h3>
+            <span class="svc-tag">맛집 큐레이션</span>
+          </div>
+          <dl>
+            <dt>해결하는 문제</dt>
+            <dd>광고·체험단 후기 사이에서 어디가 정말 괜찮은 곳인지 고르기 어렵습니다. 거르삼은 미쉐린·블루리본·백년가게·지자체 공인·주요 방송 등 <strong>공개 출처가 교차 검증된 전국 899곳</strong>만 모아, 지역과 상황에 맞는 3곳을 골라 줍니다.</dd>
+            <dt>쓰는 법</dt>
+            <dd>
+              <ol>
+                <li>홈에서 <strong>지역</strong>을 고르고, 원하면 <strong>상황</strong>(혼밥·데이트·모임·노포·가성비·특별한 날)을 선택합니다.</li>
+                <li><strong>3곳 추천받기</strong>를 누르면 검증된 3곳이 나옵니다. 마음에 들면 <strong>저장</strong>, 다른 곳을 보려면 <strong>다른 3곳 보기</strong>를 누릅니다.</li>
+                <li>식당을 누르면 대표 메뉴·가격, 영업시간·브레이크타임·휴무, 주차·예약, 주소 복사, 네이버지도 바로 열기, 출처와 확인일을 볼 수 있습니다.</li>
+              </ol>
+            </dd>
+            <dt>그 밖의 화면</dt>
+            <dd><strong>전체 목록</strong>에서 이름·지역·음식·메뉴로 검색하거나 인증 필터로 좁힐 수 있고, <strong>지도 모음</strong> 탭에서는 8개 권역별 네이버지도 링크와 CSV 파일을 받을 수 있습니다. 저장한 곳은 <strong>저장함</strong>에 모입니다.</dd>
+          </dl>
+          <a class="svc-go" href="https://rjfm3.choiyongho.kr">거르삼 열기 ↗</a>
+        </div>
+
+        <div class="svc">
+          <div class="svc-head">
+            <h3>CAU Major Pro — 중앙대 복전·전과 학점 계산기</h3>
+            <span class="svc-tag">학점·전략 계산기</span>
+          </div>
+          <dl>
+            <dt>해결하는 문제</dt>
+            <dd>중앙대학교 복수전공(복전)·전과를 준비할 때 평점 기준, 최소 이수학점, 재수강·취득학점 포기 규정이 여러 문서에 흩어져 있어 직접 계산하기 번거롭습니다. CAU Major Pro는 <strong>96개 학과의 최소 이수학점 기준표와 3,112과목 전공 과목 DB</strong>를 바탕으로 내 학점과 부족한 학점을 한눈에 계산해 줍니다.</dd>
+            <dt>쓰는 법</dt>
+            <dd>
+              <ol>
+                <li>복수전공 또는 전과 모드를 고르고, 내 학과와 희망 학과(최대 3개)를 선택합니다.</li>
+                <li>평균평점과 취득학점 두 숫자만 넣으면 <strong>3초 입력</strong>으로 합격 진단과 남은 학점이 바로 계산됩니다. 더 정확하게는 과목별 추가 또는 <strong>성적표 사진·PDF</strong> 올리기(OCR)를 씁니다.</li>
+                <li><strong>🎯 준비·전략</strong> 탭에서 남은 학점 플랜과 재수강 필요량을, <strong>📈 커트라인</strong> 탭에서 공개된 최근 커트라인을 확인합니다.</li>
+                <li><strong>🏳️ 취득학점 포기·재수강 계산</strong>에서 과목별 [포기]·[재수강]을 직접 골라 평점·취득학점이 어떻게 바뀌는지 미리 볼 수 있습니다.</li>
+              </ol>
+            </dd>
+            <dt>꼭 알아 둘 점</dt>
+            <dd>평균평점은 4.5 만점 기준이며 <strong>소수 셋째 자리에서 버림</strong>(예: 3.849 → 3.84), 백분위는 55 + 평균평점 × 10입니다. 입력한 성적·과목은 <strong>내 브라우저(localStorage)에만 저장</strong>되고 서버로 전송되지 않습니다. 공식 확인은 학과 사무실·중앙대 포털에서 해 주세요. <strong>비공식 참고용 도구</strong>입니다.</dd>
+          </dl>
+          <a class="svc-go" href="https://cau.choiyongho.kr">CAU Major Pro 열기 ↗</a>
+        </div>
+
+        <div class="svc">
+          <div class="svc-head">
+            <h3>페르소나 — 상대에 맞게, 말투 전환</h3>
+            <span class="svc-tag">한국어 말투 변환기</span>
+          </div>
+          <dl>
+            <dt>해결하는 문제</dt>
+            <dd>교수님께 보내는 메일, 팀장님께 드리는 보고, 집주인에게 하는 연락 — 같은 내용이라도 상대에 맞는 말투를 고르기 어렵습니다. 페르소나는 상대와 예의 정도를 정하면 자연스러운 한국어 문장으로 바꿔 줍니다.</dd>
+            <dt>쓰는 법</dt>
+            <dd>
+              <ol>
+                <li><strong>상대</strong>를 입력하면(예: 교수님, 팀장님, 집주인, 친구) 그에 맞는 예의 단계를 자동으로 추천합니다. 슬라이더로 <strong>1 반말 ~ 5 극존칭</strong>을 직접 고를 수도 있습니다.</li>
+                <li><strong>하고싶은 말</strong>을 적고 <strong>전환</strong>을 누르면 결과가 편집 가능한 칸에 나옵니다. <strong>[수업명]</strong>·<strong>[이름]</strong> 같은 빈칸은 그 자리에서 채우면 됩니다.</li>
+                <li><strong>더 정중하게</strong>·<strong>더 짧게</strong>·<strong>더 단호하게</strong> 칩으로 톤을 다듬고, <strong>복사</strong>를 눌러 현재 문장을 복사합니다.</li>
+              </ol>
+            </dd>
+            <dt>꼭 알아 둘 점</dt>
+            <dd>입력한 문장은 변환을 위해서만 처리되며 서버에 별도로 저장하지 않습니다. 결과는 필요에 따라 직접 고쳐 쓰세요.</dd>
+          </dl>
+          <a class="svc-go" href="https://persona.choiyongho.kr">페르소나 열기 ↗</a>
+        </div>
+      </section>
+
+      <section class="doc-sec" aria-labelledby="commonTitle">
+        <h2 id="commonTitle"><span class="num">02</span>세 사이트가 함께 쓰는 기능</h2>
+        <ul>
+          <li><strong>라이트·다크 모드</strong> — 각 사이트 우측 상단 버튼으로 바꿀 수 있고, 선택은 내 브라우저에만 저장됩니다.</li>
+          <li><strong>리뷰</strong> — choiyongho.kr과 CAU Major Pro 하단에서 별점 리뷰를 남길 수 있습니다. 남긴 리뷰는 모든 방문자에게 공개되며, 내가 남긴 리뷰는 내 브라우저에서 삭제할 수 있습니다. 거르삼 리뷰는 현재 내 기기에만 저장됩니다.</li>
+          <li><strong>관리자 문의</strong> — 각 사이트 하단의 <strong>이메일 복사</strong>·<strong>메일 보내기</strong> 버튼으로 문의할 수 있습니다. 페이지에는 메일 주소가 평문으로 표시되지 않습니다.</li>
+        </ul>
+        <div class="note">
+          <p>개인정보를 어떻게 다루는지는 <a class="inline-link" href="/privacy.html">개인정보처리방침</a>에서 확인할 수 있습니다.</p>
+        </div>
+      </section>
+
+      <section class="doc-sec" aria-labelledby="faqTitle">
+        <h2 id="faqTitle"><span class="num">03</span>자주 묻는 질문</h2>
+
+        <details class="faq">
+          <summary>회원가입이나 로그인이 필요한가요?</summary>
+          <div class="faq-a"><p>아니요. 세 서비스 모두 회원가입·로그인 없이 바로 쓸 수 있습니다.</p></div>
+        </details>
+        <details class="faq">
+          <summary>이용 요금이 있나요?</summary>
+          <div class="faq-a"><p>아니요. 모두 무료로 제공합니다.</p></div>
+        </details>
+        <details class="faq">
+          <summary>사이트에 광고가 있나요?</summary>
+          <div class="faq-a"><p>현재는 광고를 게재하지 않습니다. 향후 광고를 도입하면 개인정보처리방침을 먼저 갱신해 안내합니다.</p></div>
+        </details>
+        <details class="faq">
+          <summary>내가 입력한 학점 정보가 다른 사람에게 보이나요?</summary>
+          <div class="faq-a"><p>아니요. CAU Major Pro에 입력한 성적·과목 정보는 내 브라우저 저장소에만 보관되며 서버로 전송되지 않습니다. 같은 브라우저가 아닌 다른 사람에게는 보이지 않습니다.</p></div>
+        </details>
+        <details class="faq">
+          <summary>리뷰는 누구나 볼 수 있나요? 지우고 싶으면요?</summary>
+          <div class="faq-a"><p>choiyongho.kr과 CAU Major Pro에 남긴 리뷰는 모든 방문자에게 공개됩니다. 내가 남긴 리뷰는 리뷰 목록의 삭제 버튼으로 바로 지울 수 있고, 그 밖의 경우에는 문의 버튼으로 삭제를 요청할 수 있습니다. 거르삼 리뷰는 현재 내 기기에만 저장됩니다.</p></div>
+        </details>
+        <details class="faq">
+          <summary>거르삼에 없는 식당은 왜 안 나오나요?</summary>
+          <div class="faq-a"><p>거르삼은 광고·체험단이 아니라 미쉐린·블루리본·백년가게·지자체 공인·방송 등 공개 출처로 검증된 식당만 수록합니다. 폐업이 확인된 곳, 근거가 약한 단발성 언급은 제외했습니다.</p></div>
+        </details>
+        <details class="faq">
+          <summary>문의는 어떻게 하나요?</summary>
+          <div class="faq-a"><p>아래 <strong>관리자 문의</strong> 버튼으로 메일을 보내주세요. 확인하는 대로 답변드립니다.</p></div>
+        </details>
+      </section>
+
+      <section class="doc-sec" aria-labelledby="contactTitle">
+        <h2 id="contactTitle"><span class="num">04</span>문의</h2>
+        <div class="contact-box" aria-label="관리자 문의">
+          <p><strong>관리자 문의</strong><br />서비스 이용 중 불편한 점이나 제안을 보내 주세요.</p>
+          <div class="contact-btns">
+            <button type="button" class="btn ghost" id="copyEmail" aria-label="관리자 이메일 복사">이메일 복사</button>
+            <button type="button" class="btn" id="mailAdmin">메일 보내기</button>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <nav class="doc-nav" aria-label="안내 문서">
+      <a href="/">홈</a>
+      <a href="/privacy.html">개인정보처리방침</a>
+      <a href="/guide.html" aria-current="page">이용 안내</a>
+    </nav>
+    <p class="doc-foot">© <span id="year">2026</span> 최용호 · choiyongho.kr</p>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite" aria-atomic="true"></div>
+
+  <script>
+    (function () {
+      'use strict';
+      /* 관리자 이메일은 HTML에 평문으로 두지 않고 클릭 시에만 조합한다 */
+      function adminEmail() { return ['cyh050404', 'naver.com'].join('@'); }
+
+      var toastEl = document.getElementById('toast');
+      var toastTimer = null;
+      function showToast(msg) {
+        if (!toastEl) return;
+        toastEl.textContent = msg;
+        toastEl.classList.add('show');
+        if (toastTimer) clearTimeout(toastTimer);
+        toastTimer = setTimeout(function () { toastEl.classList.remove('show'); }, 2200);
+      }
+
+      function legacyCopy(text) {
+        try {
+          var ta = document.createElement('textarea');
+          ta.value = text;
+          ta.setAttribute('readonly', '');
+          ta.style.position = 'fixed';
+          ta.style.top = '-1000px';
+          ta.style.opacity = '0';
+          document.body.appendChild(ta);
+          ta.select();
+          ta.setSelectionRange(0, ta.value.length);
+          var ok = document.execCommand('copy');
+          document.body.removeChild(ta);
+          return ok;
+        } catch (e) { return false; }
+      }
+
+      var copyBtn = document.getElementById('copyEmail');
+      var mailBtn = document.getElementById('mailAdmin');
+      if (copyBtn) {
+        copyBtn.addEventListener('click', function () {
+          var addr = adminEmail();
+          var done = function (ok) {
+            showToast(ok ? '복사했어요' : '복사가 안 돼요 — 직접 확인해 주세요');
+          };
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            navigator.clipboard.writeText(addr).then(function () { done(true); }, function () { done(legacyCopy(addr)); });
+          } else {
+            done(legacyCopy(addr));
+          }
+        });
+      }
+      if (mailBtn) {
+        mailBtn.addEventListener('click', function () {
+          location.href = 'mailto:' + adminEmail() + '?subject=' + encodeURIComponent('[choiyongho.kr] 문의');
+        });
+      }
+
+      var yearEl = document.getElementById('year');
+      if (yearEl) yearEl.textContent = String(new Date().getFullYear());
+    })();
+  </script>
+</body>
+</html>
