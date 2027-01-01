@@ -194,6 +194,9 @@ test('POST project 검증: 허용되지 않은 값은 전체로, 생략도 전�
   const r6 = await call('POST', { rating: 5, text: '허브 리뷰6', project: '페르소나' });
   assert.equal(r6.status, 201);
   assert.equal(r6.json.review.project, '페르소나');
+  const r7 = await call('POST', { rating: 5, text: '허브 리뷰7', project: 'S3' });
+  assert.equal(r7.status, 201);
+  assert.equal(r7.json.review.project, 'S3');
 });
 
 test('POST 성공: 제어문자 제거, 닉네임 기본값 익명', async () => {
