@@ -263,7 +263,7 @@ with sync_playwright() as p:
     check(contact["starCount"] == 5, f"별점 버튼 5개 (실제 {contact['starCount']})")
     check(contact["maxLen"] == "300", f"리뷰 textarea maxlength = {contact['maxLen']}")
     check(contact["projectOpts"] == ["전체", "거르삼", "CAU Major Pro", "페르소나", "S3"], f"프로젝트 선택지 = {contact['projectOpts']}")
-    check("© 2026 최용호 · choiyongho.kr" in contact["footer"], f"푸터 문구 = {contact['footer'].strip()!r}")
+    check(f"© {time.strftime('%Y')} 최용호 · choiyongho.kr" in contact["footer"], f"푸터 문구 = {contact['footer'].strip()!r}")
     check(contact["reviewMailHref"] == "" and contact["reviewMailTag"] == "BUTTON", "리뷰 메일 버튼은 클릭 시에만 mailto 조합(href 평문 없음)")
 
     # ── 관리자 문의: 복사 버튼 → 토스트 '복사했어요' + 클립보드 ──
