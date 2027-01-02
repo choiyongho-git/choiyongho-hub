@@ -93,10 +93,11 @@ with sync_playwright() as p:
     for word in ["거르삼", "광고 없이 거른 맛집 3곳", "CAU Major Pro", "LIVE", "중앙대 복수전공·전과 학점·재수강·포기 계산기",
                  "페르소나", "상대에 맞게, 말투 전환",
                  "S3", "Solo · Simple · Select — 혼자 놀기 3가지 랜덤 추천",
-                 "주식 브리프", "한·미 전 종목 요약 · DART 3년 실적 · 실시간 지표"]:
+                 "주막", "주식 막막할 때 들르는 곳"]:
         check(word in m["text"], f"문구 노출: {word}")
     for gone in ["일상에서 필요한 걸 직접 만들고 있어요.", "CYH · BUILD & MAKE", "다음 프로젝트 준비 중", "SOON", "곧 추가될 서비스",
-                 "가는중인곳", "동네만 찍으면 코스·맛집·놀거리 바로 추천", "place.choiyongho.kr"]:
+                 "가는중인곳", "동네만 찍으면 코스·맛집·놀거리 바로 추천", "place.choiyongho.kr",
+                 "주식 브리프", "한·미 전 종목 요약 · DART 3년 실적 · 실시간 지표"]:
         check(gone not in m["text"], f"제거된 문구 미노출: {gone!r}")
     for bad in FORBIDDEN:
         check(bad not in m["text"], f"개인정보 미노출: {bad!r}")
@@ -120,7 +121,7 @@ with sync_playwright() as p:
     check(meta["title"] == "최용호 · choiyongho.kr", f"title = {meta['title']!r}")
     for key in ["desc", "og", "tw"]:
         check("일상에서 필요한 걸 직접 만들고 있어요" not in meta[key] and "거르삼" in meta[key] and "CAU Major Pro" in meta[key]
-              and "페르소나" in meta[key] and "S3" in meta[key] and "주식 브리프" in meta[key]
+              and "페르소나" in meta[key] and "S3" in meta[key] and "주막" in meta[key]
               and "가는중인곳" not in meta[key] and "place.choiyongho.kr" not in meta[key]
               and meta[key].startswith("최용호"), f"메타 {key} 정리 = {meta[key]!r}")
     check("CYH" not in meta["ogTitle"] and "Build" not in meta["ogTitle"] and "최용호" in meta["ogTitle"], f"og:title = {meta['ogTitle']!r}")
@@ -138,7 +139,7 @@ with sync_playwright() as p:
     check(not meta["soonCard"], "SOON 준비 중 카드 제거")
     check(meta["foldOpen"] is False, "리뷰 작성 폼은 기본 접힘")
 
-    # JSON-LD: 프로젝트 5개(거르삼 · CAU Major Pro · 페르소나 · S3 · 주식 브리프)만, 옛 가는중인곳 흔적 0
+    # JSON-LD: 프로젝트 5개(거르삼 · CAU Major Pro · 페르소나 · S3 · 주막)만, 옛 가는중인곳 흔적 0
     ld = page.evaluate("""() => {
         const el = document.querySelector('script[type="application/ld+json"]');
         if (!el) return { ok: false, raw: '', names: [], urls: [] };
@@ -150,7 +151,7 @@ with sync_playwright() as p:
         } catch (e) { return { ok: false, raw: el.textContent, names: [], urls: [] }; }
     }""")
     check(ld["ok"], "JSON-LD 파싱 성공")
-    check(ld["names"] == ["거르삼", "CAU Major Pro", "페르소나", "S3", "주식 브리프"], f"JSON-LD 프로젝트 이름 = {ld['names']}")
+    check(ld["names"] == ["거르삼", "CAU Major Pro", "페르소나", "S3", "주막"], f"JSON-LD 프로젝트 이름 = {ld['names']}")
     check(ld["urls"] == [EXPECT_LINKS["georeusam"], EXPECT_LINKS["cau"], EXPECT_LINKS["persona"], EXPECT_LINKS["s3"], EXPECT_LINKS["stock"]], f"JSON-LD 프로젝트 URL = {ld['urls']}")
     check("가는중인곳" not in ld["raw"] and "place.choiyongho.kr" not in ld["raw"], "JSON-LD에 옛 가는중인곳·place 주소 없음")
 
@@ -210,8 +211,8 @@ with sync_playwright() as p:
           f"카드4 S3 링크 = {cards[3]['href']} ({cards[3]['title']!r})")
     check(cards[4]["tag"] == "A" and cards[4]["link"] == "stock" and cards[4]["href"] == EXPECT_LINKS["stock"]
           and cards[4]["target"] == "_blank" and "noopener" in (cards[4]["rel"] or "")
-          and (cards[4]["title"] or "").strip() == "주식 브리프",
-          f"카드5 주식 브리프 링크 = {cards[4]['href']} ({cards[4]['title']!r})")
+          and (cards[4]["title"] or "").strip() == "주막",
+          f"카드5 주막 링크 = {cards[4]['href']} ({cards[4]['title']!r})")
 
     # 거르삼 카드 클릭 → 새 창에서 https://rjfm3.choiyongho.kr 열림
     try:
@@ -268,7 +269,7 @@ with sync_playwright() as p:
     check(contact["headings"] == ["프로젝트", "리뷰", "연락처"], f"섹션 제목 = {contact['headings']}")
     check(contact["starCount"] == 5, f"별점 버튼 5개 (실제 {contact['starCount']})")
     check(contact["maxLen"] == "300", f"리뷰 textarea maxlength = {contact['maxLen']}")
-    check(contact["projectOpts"] == ["전체", "거르삼", "CAU Major Pro", "페르소나", "S3", "주식 브리프"], f"프로젝트 선택지 = {contact['projectOpts']}")
+    check(contact["projectOpts"] == ["전체", "거르삼", "CAU Major Pro", "페르소나", "S3", "주막"], f"프로젝트 선택지 = {contact['projectOpts']}")
     check(f"© {time.strftime('%Y')} 최용호 · choiyongho.kr" in contact["footer"], f"푸터 문구 = {contact['footer'].strip()!r}")
     check(contact["reviewMailHref"] == "" and contact["reviewMailTag"] == "BUTTON", "리뷰 메일 버튼은 클릭 시에만 mailto 조합(href 평문 없음)")
 
